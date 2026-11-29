@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha:** 2026-11-29 · **Fase actual:** 00 (infraestructura) — cerrada técnicamente; PR #1 abierta, sin fusionar. La arquitectura fue aprobada por el director (Orden 003); mejoras de la Orden 003 aplicadas en la misma PR, a la espera de nueva revisión.
+**Fecha:** 2026-11-29 · **Fase actual:** 00 (infraestructura) — cerrada técnicamente; PR #1 abierta, sin fusionar. Arquitectura aprobada (Orden 003); Orden 004 (cierre definitivo de infraestructura) aplicada en la misma PR, a la espera de la decisión de fusión del director.
 
 ## Hecho
 - Repo remoto privado `compuforero-web/francisco-julian-olaya` (accesible; estaba vacío). `main` inicial vacío + rama `claude/fase-00-infraestructura` con el historial conservado (commit original `0da741d`).
@@ -17,11 +17,17 @@
 - **D. Arquitectura 2.5D híbrida:** registrada, sin implementar (`ARQUITECTURA_ARTISTICA.md`, D-008).
 - **Pruebas:** 63 positivas y negativas, 63 pasaron (`09-auditoria/pruebas-orden003.txt`). Drive probado solo con almacén simulado.
 
+## Orden 004 (cierre definitivo de infraestructura)
+- **Aprobaciones de la dirección registradas:** Remotion 4.0.547 autorizado bajo licencia gratuita (GLOBALT E.U., marca GLOBALT_ROBOTICS, 1 empleado declarado); MP4 de prueba de 5 s aprobado (SHA-256 `6f2b45cf…ff9e4`). Ver `MANIFIESTO_ASSETS.json`, `09-auditoria/AUDITORIA_DIRECTOR_FASE00.md`, `00-direccion/LICENCIAS.md`. Datos empresariales declarados; Claude no los verificó documentalmente.
+- **Correcciones de `tools/drive.py`:** (1) se valida cada componente de la ruta de destino, incluso con carpetas inexistentes: **el código anterior podía escribir fuera del proyecto** vía un enlace simbólico (defecto real, ya corregido); (2) `Rclone.existe` distingue «no existe» (códigos 3/4) de errores de autenticación, conexión o permisos, y estos detienen la escritura; (3) tras subir se verifica el SHA-256 remoto y el manifiesto solo se marca `subido_verificado` si coincide; (4) precisado que la descarga valida todo antes de aplicar pero **no es transaccional**.
+- **Pruebas:** 91 pasaron, 0 fallaron (`09-auditoria/pruebas-orden004.txt`). Las 28 nuevas incluyen regresión; contra el `drive.py` anterior fallan 11, así que detectan los defectos.
+
 ## Limitaciones
-1. Licencia de Remotion condicionada por tipo/tamaño de organización; uso provisional (D-001, D-006).
-2. rclone no instalado en el entorno de Claude; el camino real con Google Drive no está probado (solo almacén simulado). El MP4 y el bundle se entregan como archivos descargables, no por Drive.
-3. Sin audio/voz en off evaluados. Tipografía provisional (DejaVu Sans).
-4. Alternativa Motion Canvas (MIT) no probada.
+1. Licencia de Remotion: autorizada por la dirección (D-012). Vigilar el tope de 3 empleados y el cambio de licencia en Remotion 5.
+2. **Prueba real de Google Drive: PENDIENTE de integración externa (Edwin).** rclone no está instalado en el entorno de Claude; Drive se probó solo con almacén simulado y rclone simulado.
+3. La descarga no es transaccional (D-016): un fallo del sistema durante la escritura puede dejarla parcial. El MP4 y el bundle se entregan como archivos descargables, no por Drive.
+4. Sin audio/voz en off evaluados. Tipografía provisional (DejaVu Sans).
+5. Alternativa Motion Canvas (MIT) no probada.
 
 ## Siguiente
-Nueva revisión del director de la PR #1 y fusión. No iniciar fase 01 hasta su aprobación.
+Decisión de fusión de la PR #1 por el director. No iniciar la fase 01 (investigación histórica) hasta su autorización. Integración externa: prueba real con Google Drive.

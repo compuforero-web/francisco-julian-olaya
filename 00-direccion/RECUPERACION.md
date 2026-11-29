@@ -29,4 +29,4 @@ No depende del contexto de ninguna conversación anterior.
 Cada carpeta numerada contiene `.gitkeep` para que exista en Git aunque esté vacía.
 
 ## Pruebas de los controles
-`tools/pruebas/ejecutar_pruebas.sh` ejecuta 63 pruebas positivas y negativas (Drive simulado y verificador). Último informe: `09-auditoria/pruebas-orden003.txt`.
+`tools/pruebas/ejecutar_pruebas.sh` ejecuta 91 pruebas positivas, negativas y de regresión (Drive simulado, rclone simulado y verificador). Último informe: `09-auditoria/pruebas-orden004.txt`.
