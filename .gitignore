@@ -30,6 +30,7 @@ rclone.conf
 # Excepciones documentadas
 !09-auditoria/*.json
 !09-auditoria/fotogramas/*.png
+!09-auditoria/legibilidad/*.png
 # Temporales
 .DS_Store
 tmp/

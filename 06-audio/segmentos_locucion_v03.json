@@ -1,0 +1,68 @@
+{
+  "descripcion": "Segmentos de la PROPUESTA v0.3 de Claude (no sustituye GUION_V02). Tiempos sobre 60 s: 00:00-00:46 historia, 00:46-00:54 epilogo, 00:54-01:00 tarjeta final sin locucion. Huecos asignados segun mediciones a 150 ppm. Alternativas de epilogo: A y B (propuestas de la adenda 006-A), C (recomendada por Claude).",
+  "segmentos": [
+    {
+      "id": "p1",
+      "grupo": "principal",
+      "inicio_s": 0,
+      "fin_s": 6,
+      "texto": "En La Mesa, una historia de más de dos siglos conserva el nombre de un niño."
+    },
+    {
+      "id": "p2",
+      "grupo": "principal",
+      "inicio_s": 6,
+      "fin_s": 16,
+      "texto": "En 1816, la Reconquista española perseguía a los patriotas. Entre ellos, José Antonio Olaya."
+    },
+    {
+      "id": "p3",
+      "grupo": "principal",
+      "inicio_s": 16,
+      "fin_s": 24,
+      "texto": "Su hijo, Francisco Julián, tenía doce años, según el informe de Daniel Arias Argáez."
+    },
+    {
+      "id": "p4",
+      "grupo": "principal",
+      "inicio_s": 24,
+      "fin_s": 32,
+      "texto": "Según ese informe, buscaban a su padre. El niño se negó a revelar dónde se ocultaba."
+    },
+    {
+      "id": "p5",
+      "grupo": "principal",
+      "inicio_s": 32,
+      "fin_s": 42,
+      "texto": "Un impreso oficial realista de 1816 registra, bajo el 7 de octubre, los nombres de Olaya y Quijano."
+    },
+    {
+      "id": "p6",
+      "grupo": "principal",
+      "inicio_s": 42,
+      "fin_s": 46,
+      "texto": "Hoy, La Mesa los recuerda."
+    },
+    {
+      "id": "eA",
+      "grupo": "epilogo_a",
+      "inicio_s": 46.0,
+      "fin_s": 54.0,
+      "texto": "Otros relatos le atribuyen hazañas militares. Las circunstancias exactas de su muerte aún presentan interrogantes históricos."
+    },
+    {
+      "id": "eB",
+      "grupo": "epilogo_b",
+      "inicio_s": 46.0,
+      "fin_s": 54.0,
+      "texto": "Los documentos discrepan sobre su rango y la fecha de su muerte."
+    },
+    {
+      "id": "eC",
+      "grupo": "epilogo_c",
+      "inicio_s": 46.0,
+      "fin_s": 54.0,
+      "texto": "Las acusaciones militares de un impreso realista no están corroboradas. La fecha exacta sigue en estudio."
+    }
+  ]
+}

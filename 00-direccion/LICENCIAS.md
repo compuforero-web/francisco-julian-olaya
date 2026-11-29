@@ -15,3 +15,10 @@ Uso gratuito (incluso comercial) si se es: individuo; organización con fines de
 **Confirmación empresarial (Orden 004, 2026-11-29):** la dirección declara que la razón social es GLOBALT E.U. (marca GLOBALT_ROBOTICS), con un único empleado registrado, Edwin Forero, y autoriza conservar Remotion 4.0.547 bajo las condiciones de la licencia gratuita (categoría: organización con fines de lucro de hasta 3 empleados). Claude no verificó estos datos documentalmente; constan en `MANIFIESTO_ASSETS.json` (bloque `empresa`) y en `09-auditoria/AUDITORIA_DIRECTOR_FASE00.md`.
 
 **Condiciones a vigilar:** que la organización no supere 3 empleados ni cambie de naturaleza, y revisar la licencia antes de actualizar a Remotion 5. No se paga nada ni se contrata servicio alguno.
+
+## Herramientas de voz evaluadas (Orden 006)
+| Herramienta | Versión | Licencia | Uso |
+|---|---|---|---|
+| mespeak (eSpeak NG en JS) | 2.0.2 | GPL | Solo prueba provisional de duración (`tools/locucion`); no es voz final |
+| Piper (`piper-tts`) | 1.8.0 | GPL-3.0-or-later | Motor instalado en pruebas; voces **no** descargadas (host bloqueado); cada voz tiene su propia licencia |
+Ver `06-audio/EVALUACION_VOCES.md`. La licencia del audio generado no está verificada; confirmar antes de cualquier uso comercial.

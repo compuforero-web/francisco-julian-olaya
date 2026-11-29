@@ -1,0 +1,8 @@
+{
+  "name": "fjo-locucion",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Prueba provisional de locucion para medir duracion (eSpeak NG via mespeak, GPL). NO es voz final.",
+  "scripts": { "sintetizar": "node sintetizar.js" },
+  "dependencies": { "mespeak": "2.0.2" }
+}

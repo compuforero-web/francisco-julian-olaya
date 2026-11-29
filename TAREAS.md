@@ -22,5 +22,16 @@
 - [ ] Verificar edad, fecha, lugar, responsables, Andrés Quijano y tradición oral (matriz §3)
 - [ ] Aprobación del director antes de cualquier guion
 
+## Orden 006 — Revisión narrativa y preproducción sonora (adenda 006-A)
+- [x] Auditoría del guion V02 frente al dictamen (`02-guion/AUDITORIA_GUION_V02.md`)
+- [x] Propuesta V03 condensada 46 s + epílogo + tarjeta final (`02-guion/PROPUESTA_V03_CLAUDE.md`), sin sustituir V02
+- [x] Evaluación de voces gratuitas (`06-audio/EVALUACION_VOCES.md`) y prueba provisional de locución con duración medida (`06-audio/PRUEBA_LOCUCION.md`)
+- [x] Evaluación de legibilidad de la tarjeta final, incluido celular (`09-auditoria/LEGIBILIDAD_TARJETA_FINAL.md`)
+- [ ] **Director:** elegir epílogo (A/B/C o propio); aclarar si las imputaciones militares de H01 apuntan a Francisco Julián, a su padre o a ambos; verificar en el facsímil BHA 222 p. 465 si el impreso consigna la muerte y el nombre de pila
+- [ ] **Director:** decidir locutor humano o TTS; si TTS, autorizar `huggingface.co` o aportar voces
+- [ ] Aprobar recorte de fuentes en la tarjeta final y la etiqueta permanente de IA
+- [ ] Medir la locución real del locutor elegido (el punto de equilibrio es ≈ 140 ppm)
+- [ ] Al componer la entrega final, usar el crédito «Una producción de GLOBALT EU» (`PruebaTecnica.tsx` conserva «GLOBALT_ROBOTICS» porque su render de 5 s ya está aprobado como prueba técnica)
+
 ## Fases siguientes (sin iniciar; esperan dirección)
 01 investigación · 02 guion · 03 storyboard · 04 personajes · 05 escenarios · 06 audio · 07 animación · 08 render · 09 auditoría · 10 entrega

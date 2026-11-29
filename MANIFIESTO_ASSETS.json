@@ -46,6 +46,20 @@
         "sha256_aprobado": "6f2b45cff8f55ec34db1884996916d6382482cef273a0544f8d7db7c7deff9e4",
         "registro": "09-auditoria/AUDITORIA_DIRECTOR_FASE00.md"
       }
+    },
+    {
+      "id": "06-audio-prueba-locucion-provisional-espeak-150ppm",
+      "fase": "01",
+      "ruta_local": "06-audio/prueba-locucion-provisional-espeak-150ppm.wav",
+      "ruta_drive": "06-audio/prueba-locucion-provisional-espeak-150ppm.wav",
+      "sha256": "839b4b70897538e08b7d1e8bf27e960f127a5a1150b76fff7772c8497a86744f",
+      "bytes": 5760078,
+      "estado": "local_temporal_no_subido",
+      "tipo": "locucion_provisional_temporizacion",
+      "aprobado_por_direccion": false,
+      "sobrescritura_autorizada": false,
+      "nota": "Voz robótica eSpeak NG (es-la) solo para medir duración; NO es voz final ni se aprueba. Archivo efímero del entorno de Claude; se ofrece como descarga. Parámetros: 06-audio/medicion_locucion.json",
+      "sha256_remoto_verificado": false
     }
   ]
 }

@@ -32,5 +32,8 @@
 ## Fase 01 — Orden 005 (2026-11-29)
 Revisión independiente entregada en rama `claude/fase-01-investigacion` (PR sin fusionar), **con bloqueo**: no se pudo leer ninguna fuente (DNS `ENOTFOUND` en 12 URL de 10 dominios; `curl` denegado por el clasificador de permisos y no reintentado). No se confirmó ningún dato histórico; `FUENTES.md` sigue sin filas. Entregables: `01-investigacion/REVISION_INDEPENDIENTE.md` (matriz de verificación y fuentes candidatas), `00-direccion/INFORME_ACTUAL.md`, `00-direccion/informes/005.md`. Sin imágenes, audio, guion ni personajes.
 
+## Fase 01 — Orden 006 y adenda 006-A (2026-11-29)
+Rama `claude/fase-01-investigacion` sincronizada con `main` mediante merge no destructivo (se conservan `EXPERIMENTO_POST_ENTREGA.md` y los archivos de dirección). Entregado, sin sustituir el guion de dirección: auditoría de V02, propuesta V03 (46 s historia + 8 s epílogo + 6 s fuentes y crédito «Una producción de GLOBALT EU»), evaluación de voces, prueba provisional de locución con duración real medida (historia 43,2 s y epílogo 8,05 s a 150 ppm; punto de equilibrio ≈ 140 ppm) y evaluación de legibilidad de la tarjeta final. Límites: no se puede escuchar audio (solo se verificó la duración); voces neuronales inaccesibles (`huggingface.co` bloqueado); Drive real sigue pendiente. Sin personajes ni escenarios.
+
 ## Siguiente
-Dirección decide cómo desbloquear el acceso (permitir los 10 dominios en la red de la sesión o aportar los textos) y si se repite la lectura. Drive real sigue pendiente: no generar recursos definitivos hasta probarlo. No hay guion aprobado.
+Decisiones del director listadas en `TAREAS.md` (epílogo, locutor/TTS, tarjeta final, verificación del facsímil). PR #2 sin fusionar. Drive real pendiente; no generar recursos definitivos hasta probarlo.
