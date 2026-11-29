@@ -18,6 +18,7 @@
 | D-014 | 2026-11-29 | Drive: se valida cada componente de la ruta de destino (también carpetas inexistentes). Defecto corregido: el código anterior podía escribir fuera del proyecto a través de un enlace simbólico cuya carpeta final no existía | Seguridad | Orden 004 |
 | D-015 | 2026-11-29 | `Rclone.existe` solo trata los códigos 3/4 como «no existe»; cualquier otro error detiene la escritura. Tras subir se verifica el SHA-256 remoto y el manifiesto solo se actualiza si coincide | Evitar sobrescrituras por errores confundidos con «no existe» y marcar como subido lo no comprobado | Orden 004 |
 | D-016 | 2026-11-29 | La descarga valida todo antes de aplicar, pero NO es transaccional: un fallo durante la escritura puede dejarla parcial (se informa y se repite `bajar`). Corrige la afirmación «todo o nada» de la Orden 003 | Precisión | Orden 004 |
+| D-017 | 2026-11-29 | Los resultados de un buscador no se registran en FUENTES.md ni se tratan como hechos: solo constan como «candidatas no leídas» hasta una lectura directa con autor, fecha, página y cita | Orden 005; evitar datos históricos no comprobados | Claude (aplicando CLAUDE.md); pendiente ratificar director |
 
 ## Licencia
 Ver `00-direccion/LICENCIAS.md` (texto verificado de Remotion 4.0.547).

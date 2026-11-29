@@ -29,5 +29,8 @@
 4. Sin audio/voz en off evaluados. Tipografía provisional (DejaVu Sans).
 5. Alternativa Motion Canvas (MIT) no probada.
 
+## Fase 01 — Orden 005 (2026-11-29)
+Revisión independiente entregada en rama `claude/fase-01-investigacion` (PR sin fusionar), **con bloqueo**: no se pudo leer ninguna fuente (DNS `ENOTFOUND` en 12 URL de 10 dominios; `curl` denegado por el clasificador de permisos y no reintentado). No se confirmó ningún dato histórico; `FUENTES.md` sigue sin filas. Entregables: `01-investigacion/REVISION_INDEPENDIENTE.md` (matriz de verificación y fuentes candidatas), `00-direccion/INFORME_ACTUAL.md`, `00-direccion/informes/005.md`. Sin imágenes, audio, guion ni personajes.
+
 ## Siguiente
-Orden 005 publicada en 00-direccion/ORDEN_ACTUAL.md. Claude realiza revisión histórica independiente en rama de fase 01; ChatGPT dirige investigación y contraste. Protocolo de informes vigente. No generar recursos definitivos hasta verificar Drive real.
+Dirección decide cómo desbloquear el acceso (permitir los 10 dominios en la red de la sesión o aportar los textos) y si se repite la lectura. Drive real sigue pendiente: no generar recursos definitivos hasta probarlo. No hay guion aprobado.

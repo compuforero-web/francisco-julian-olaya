@@ -1,6 +1,6 @@
 # Fuentes
 
-Registro obligatorio de toda fuente histórica. **Vacío a propósito en la fase 00**: no se ha incorporado información histórica.
+Registro obligatorio de toda fuente histórica. **Sin filas históricas** a la fecha: ninguna fuente histórica ha sido leída directamente.
 
 | ID | Dato respaldado | Fuente (autor, título, URL/archivo, fecha de consulta) | Confiabilidad | Aprobado por dirección |
 |---|---|---|---|---|
@@ -8,3 +8,6 @@ Registro obligatorio de toda fuente histórica. **Vacío a propósito en la fase
 ## Fuentes técnicas (fase 00)
 - Remotion: https://www.remotion.dev (licencia: https://www.remotion.dev/license)
 - FFmpeg: https://ffmpeg.org (LGPL/GPL según compilación; libx264 es GPL)
+
+## Orden 005 (2026-11-29)
+Ninguna fuente histórica se consultó directamente (acceso web bloqueado: ver `01-investigacion/REVISION_INDEPENDIENTE.md`, §1). Por eso **no se añade ninguna fila a la tabla de arriba**. Las referencias que el buscador devolvió están en la sección 4 de ese documento como candidatas **no leídas** y no respaldan ningún dato.
