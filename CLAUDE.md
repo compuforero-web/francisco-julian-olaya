@@ -17,3 +17,6 @@ Leer primero ESTADO_PROYECTO.md, TAREAS.md y DECISIONES.md.
 
 ## Créditos
 Edwin Forero - GLOBALT_ROBOTICS.
+
+## Comunicación permanente
+Leer `00-direccion/PROTOCOLO_COMUNICACION.md` y `00-direccion/ORDEN_ACTUAL.md` desde main antes de ejecutar. Publicar informes en la rama y PR según ese protocolo; Edwin no necesita copiar informes.
