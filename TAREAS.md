@@ -9,7 +9,8 @@
 - [x] Repo privado `compuforero-web/francisco-julian-olaya` y rama subida
 - [x] Pull Request de la fase 00 abierta (sin fusionar)
 - [x] Bundle verificado, pruebas repetidas, 3 fotogramas, recuperación y licencias documentadas
-- [ ] Edwin configura remote rclone `fjo-drive` y sube el render de prueba
+- [x] Orden 003: Drive seguro, verificador por perfiles, aclaración de determinismo, arquitectura 2.5D registrada, pruebas positivas/negativas (63/63)
+- [ ] Edwin configura remote rclone `fjo-drive`, prueba el camino real con Drive y sube el render de prueba
 - [ ] Edwin confirma elegibilidad de licencia Remotion (LICENCIAS.md)
 - [ ] Auditoría del director y fusión de la PR → fase 01
 

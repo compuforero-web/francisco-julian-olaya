@@ -13,7 +13,7 @@ Leer primero ESTADO_PROYECTO.md, TAREAS.md y DECISIONES.md.
 - Al terminar cada fase: detenerse y esperar auditoría.
 
 ## Especificación técnica del producto
-60 s exactos = 1440 fotogramas · 1920×1080 · 24 FPS · H.264 `yuv420p` · español. Verificar con `tools/verificar_render.sh <archivo> 60 24 1920 1080`.
+60 s exactos = 1440 fotogramas · 1920×1080 · 24 FPS · H.264 `yuv420p` · español. Más audio AAC 48 kHz. Verificar con `tools/verificar_render.sh --perfil final <archivo>` (perfil `prueba` para pruebas técnicas). Ver 00-direccion/VERIFICACION.md.
 
 ## Créditos
 Edwin Forero - GLOBALT_ROBOTICS.

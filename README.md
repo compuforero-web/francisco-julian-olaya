@@ -18,10 +18,11 @@ Requisitos: Node ≥ 20, FFmpeg/FFprobe, Chromium (o el que descargue Remotion).
 cd 07-animacion && npm ci
 npx remotion render src/index.ts PruebaTecnica ../08-render/prueba-tecnica-5s.mp4 \
   --codec=h264 --crf=18 --pixel-format=yuv420p
-cd .. && tools/verificar_render.sh 08-render/prueba-tecnica-5s.mp4
+cd .. && tools/verificar_render.sh --perfil prueba 08-render/prueba-tecnica-5s.mp4
 ```
 En contenedores sin Chromium propio añadir `--browser-executable=<ruta> --chromium-options="--no-sandbox"`.
 
 ## Para continuar en una sesión nueva
 Leer en este orden: `CLAUDE.md` → `ESTADO_PROYECTO.md` → `TAREAS.md` → `DECISIONES.md`.
+Verificación de renders: `00-direccion/VERIFICACION.md`. Arquitectura artística: `00-direccion/ARQUITECTURA_ARTISTICA.md`.
 Los recursos pesados viven en Google Drive (`00-direccion/DRIVE.md` y `00-direccion/RECUPERACION.md`), nunca en GitHub.
