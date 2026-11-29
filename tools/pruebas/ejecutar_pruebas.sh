@@ -76,7 +76,7 @@ esperar "rechaza uso sin perfil" 1 V "$PRUEBA"
 
 echo; echo "=== A. Drive seguro (almacén simulado) ==="
 mkproj() { local p="$1"; mkdir -p "$p/tools"; cp "$REPO/tools/drive.py" "$REPO/tools/drive.sh" "$p/tools/"
-  for d in 04-personajes 05-escenarios 06-audio 08-render 10-entrega 00-direccion; do mkdir -p "$p/$d"; done
+  local c; for c in 04-personajes 05-escenarios 06-audio 08-render 10-entrega 00-direccion; do mkdir -p "$p/$c"; done
   echo '{"version":1,"assets":[]}' > "$p/MANIFIESTO_ASSETS.json"; }
 A="$T/A"; B="$T/B"; STORE="$T/store"; mkdir -p "$STORE"
 mkproj "$A"; mkproj "$B"
@@ -150,7 +150,7 @@ cond "no se materializaron .sh, .exe ni el enlace" bash -c "[ ! -e '$B/06-audio/
 cond "sí se bajó el archivo legítimo" test -f "$B/06-audio/voz.wav"
 head -c 300 /dev/urandom > "$STORE/fjo-simulado/06-audio/extra.wav"
 rm -f "$B/06-audio/voz.wav"
-esperar "rechaza bajar archivo no registrado (operación atómica)" 1 DB bajar 06-audio
+esperar "rechaza bajar archivo no registrado (no se aplica nada: se valida todo antes)" 1 DB bajar 06-audio
 cond "no se materializó nada por el rechazo" test ! -e "$B/06-audio/voz.wav"
 rm "$STORE/fjo-simulado/06-audio/extra.wav"
 
@@ -172,6 +172,101 @@ esperar "rechaza registrar nuevo SHA de recurso aprobado sin autorización" 1 DA
 echo "--- negativas: herramientas"
 if command -v rclone >/dev/null; then echo "OMITIDA: rclone está instalado"; else
   esperar "sin rclone ni almacén simulado: falla con código 2" 2 bash -c "cd '$A' && env -u FJO_ALMACEN_SIMULADO tools/drive.sh listar 06-audio"; fi
+
+echo; echo "=== Regresión Orden 004 ==="
+mget() { python3 - "$1" "$2" "$3" <<'P'
+import json,sys
+m=json.load(open(sys.argv[1]))
+print(next((a.get(sys.argv[3]) for a in m["assets"] if a["ruta_local"]==sys.argv[2]), "NO-EXISTE"))
+P
+}
+echo "--- 1. Escapes por enlaces en rutas de destino que aún no existen"
+mkdir -p "$A/08-render/sub/deep"; head -c 500 /dev/urandom > "$A/08-render/sub/deep/x.mp4"
+DA registrar 08-render/sub/deep/x.mp4 >/dev/null; DA subir 08-render >/dev/null 2>&1
+cond "el almacén recibió la ruta anidada" test -f "$STORE/fjo-simulado/08-render/sub/deep/x.mp4"
+mkd() { local dir_nuevo="$T/$1"; mkproj "$dir_nuevo"; cp "$A/MANIFIESTO_ASSETS.json" "$dir_nuevo/MANIFIESTO_ASSETS.json"; echo "$dir_nuevo"; }
+DD() { ( cd "$1" && shift && FJO_ALMACEN_SIMULADO="$STORE" tools/drive.sh "$@" ); }
+D1="$(mkd D1)"; mkdir "$T/fuera1"; ln -s "$T/fuera1" "$D1/08-render/sub"
+esperar "rechaza destino: 'sub' es enlace a carpeta existente (sin 'deep')" 1 DD "$D1" bajar 08-render
+cond "no se escribió nada fuera del proyecto (enlace a carpeta existente)" bash -c "[ -z \"\$(ls -A '$T/fuera1')\" ]"
+D2="$(mkd D2)"; ln -s "$T/no_existe_destino" "$D2/08-render/sub"
+esperar "rechaza destino: 'sub' es enlace colgante" 1 DD "$D2" bajar 08-render
+cond "no se creó la carpeta apuntada por el enlace colgante" test ! -e "$T/no_existe_destino"
+D3="$(mkd D3)"; mkdir "$D3/08-render/sub"; mkdir "$T/fuera3"; ln -s "$T/fuera3" "$D3/08-render/sub/deep"
+esperar "rechaza destino: enlace en un componente intermedio existente" 1 DD "$D3" bajar 08-render
+cond "no se escribió nada fuera (componente intermedio)" bash -c "[ -z \"\$(ls -A '$T/fuera3')\" ]"
+D4="$(mkd D4)"; echo archivo > "$D4/08-render/sub"
+esperar "rechaza destino: un archivo ocupa el lugar de una carpeta" 1 DD "$D4" bajar 08-render
+D5="$(mkd D5)"
+esperar "acepta destino anidado legítimo que aún no existe" 0 DD "$D5" bajar 08-render
+cond "el archivo anidado se materializó dentro del proyecto" test -f "$D5/08-render/sub/deep/x.mp4"
+
+echo "--- 2. Rclone.existe distingue 'no existe' de errores; 3. verificación tras subir"
+mkdir -p "$T/bin"; cat > "$T/bin/rclone" <<'STUB'
+#!/usr/bin/env bash
+# rclone SIMULADO para pruebas (no es Google Drive): remote fjo-drive: -> $STUB_DIR
+cmd="$1"; shift
+loc() { echo "$STUB_DIR/${1#fjo-drive:}"; }
+case "$cmd" in
+  listremotes) echo "fjo-drive:" ;;
+  lsf)
+    case "$STUB_MODE" in
+      auth) echo "Failed to create file system: couldn't login: invalid_grant" >&2; exit 1 ;;
+      conexion) echo "dial tcp: lookup www.googleapis.com: no such host" >&2; exit 7 ;;
+      permisos) echo "googleapi: Error 403: insufficientPermissions" >&2; exit 1 ;;
+    esac
+    args=(); for a in "$@"; do case "$a" in -*) ;; *) args+=("$a") ;; esac; done
+    d="$(loc "${args[0]}")"; [ -d "$d" ] || { echo "directory not found" >&2; exit 3; }
+    ( cd "$d" && find . -type f | sed 's|^\./||' ) ;;
+  copyto)
+    src="$1"; dst="$2"
+    case "$src" in
+      fjo-drive:*) cp "$(loc "$src")" "$dst" ;;
+      *) mkdir -p "$(dirname "$(loc "$dst")")"; cp "$src" "$(loc "$dst")"
+         if [ "$STUB_MODE" = corrompe ]; then echo X >> "$(loc "$dst")"; fi ;;
+    esac ;;
+esac
+exit 0
+STUB
+chmod +x "$T/bin/rclone"
+E="$T/E"; mkproj "$E"; head -c 800 /dev/urandom > "$E/06-audio/a.wav"; head -c 800 /dev/urandom > "$E/06-audio/b.wav"
+DR() { local modo="$1"; shift; ( cd "$E" && env PATH="$T/bin:$PATH" STUB_DIR="$T/drive_stub" STUB_MODE="$modo" tools/drive.sh "$@" ); }
+( cd "$E" && tools/drive.sh registrar 06-audio/a.wav && tools/drive.sh registrar 06-audio/b.wav ) >/dev/null
+M="$E/MANIFIESTO_ASSETS.json"; mkdir -p "$T/drive_stub"
+cond "estado inicial: local_pendiente_de_subir" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
+python3 - "$M" <<'P'
+import json,sys
+m=json.load(open(sys.argv[1]))
+for a in m['assets']: a['aprobado_por_direccion']=True
+json.dump(m,open(sys.argv[1],'w'),indent=2)
+P
+esperar "errores de AUTENTICACIÓN al comprobar existencia detienen la escritura (rc=2)" 2 DR auth subir 06-audio
+cond "con error de autenticación no se subió nada" bash -c "[ -z \"\$(find '$T/drive_stub' -type f)\" ]"
+esperar "error de CONEXIÓN detiene la escritura (rc=2)" 2 DR conexion subir 06-audio
+esperar "error de PERMISOS detiene la escritura (rc=2)" 2 DR permisos subir 06-audio
+cond "tras los errores no se subió nada" bash -c "[ -z \"\$(find '$T/drive_stub' -type f)\" ]"
+cond "tras los errores el manifiesto sigue sin marcar como subido" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
+esperar "archivo inexistente (rclone código 3) se trata como 'no existe' y sube (rc=0)" 0 DR ok subir 06-audio
+cond "subida real con rclone simulado: archivo remoto presente" test -f "$T/drive_stub/GLOBALT_ROBOTICS/francisco-julian-olaya/06-audio/a.wav"
+cond "manifiesto: a.wav estado = subido_verificado" test "$(mget "$M" 06-audio/a.wav estado)" = subido_verificado
+cond "manifiesto: a.wav sha256_remoto_verificado = True" test "$(mget "$M" 06-audio/a.wav sha256_remoto_verificado)" = True
+esperar "recurso aprobado que ya existe en Drive se detecta y se rechaza (rc=1)" 1 DR ok subir 06-audio
+rm -rf "$T/drive_stub"; mkdir "$T/drive_stub"
+python3 - "$M" <<'P'
+import json,sys
+m=json.load(open(sys.argv[1]))
+for a in m['assets']: a.update(aprobado_por_direccion=False, estado='local_pendiente_de_subir', sha256_remoto_verificado=False)
+json.dump(m,open(sys.argv[1],'w'),indent=2)
+P
+esperar "copia remota corrupta: la subida falla por SHA-256 (rc=3)" 3 DR corrompe subir 06-audio
+cond "copia remota corrupta: el manifiesto NO se marca como verificado" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
+cond "copia remota corrupta: sha256_remoto_verificado sigue False" test "$(mget "$M" 06-audio/a.wav sha256_remoto_verificado)" = False
+rm -rf "$T/drive_stub"; mkdir "$T/drive_stub"; DR ok subir 06-audio >/dev/null 2>&1
+rm -f "$E/06-audio/a.wav" "$E/06-audio/b.wav"
+esperar "bajar con rclone simulado verifica y materializa (rc=0)" 0 DR ok bajar 06-audio
+cond "bajar con rclone simulado: archivos presentes" bash -c "[ -f '$E/06-audio/a.wav' ] && [ -f '$E/06-audio/b.wav' ]"
+echo contenido-nuevo >> "$E/06-audio/a.wav"; ( cd "$E" && tools/drive.sh registrar 06-audio/a.wav ) >/dev/null
+cond "al cambiar el hash, registrar restablece el estado de verificación" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
 
 echo; echo "RESUMEN: $PASS pasaron, $FAIL fallaron"
 [ "$FAIL" = 0 ]

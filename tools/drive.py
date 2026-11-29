@@ -4,6 +4,10 @@
 Uso: tools/drive.sh subir|bajar|listar <carpeta>   |   tools/drive.sh registrar <archivo>
 Controles: carpetas autorizadas, sin rutas absolutas/'..'/enlaces simbólicos, formatos permitidos,
 SHA-256 contra MANIFIESTO_ASSETS.json y no sobrescritura de recursos aprobados.
+Descarga: valida TODOS los recursos antes de aplicar ninguno, pero NO es transaccional: un fallo del
+sistema durante la escritura puede dejar la descarga aplicada solo en parte (se informa cuáles).
+Subida: tras cada subida se descarga de vuelta y se compara el SHA-256; el manifiesto solo se marca
+como verificado si coincide.
 Almacén simulado para pruebas: FJO_ALMACEN_SIMULADO=<directorio>.
 Códigos de salida: 0 correcto · 1 rechazado/uso · 2 herramienta o remote no disponible · 3 SHA-256 no coincide.
 """
@@ -60,6 +64,28 @@ def validar_carpeta(arg):
     if os.path.islink(ruta) or (os.path.exists(ruta) and os.path.realpath(ruta) != ruta):
         raise Rechazo(f"la carpeta es un enlace simbólico o sale del proyecto: {arg}")
     return arg, ruta
+
+
+def ruta_destino_segura(rel):
+    """Valida CADA componente de la ruta de destino (aunque las carpetas finales aún no existan):
+    ningún componente existente puede ser un enlace simbólico ni un archivo donde se necesita carpeta,
+    y lo existente debe resolver dentro del proyecto."""
+    partes = rel.split("/")
+    acum = RAIZ
+    for i, parte in enumerate(partes):
+        acum = os.path.join(acum, parte)
+        if not os.path.lexists(acum):
+            break  # lo que sigue todavía no existe: no puede ser un enlace
+        if os.path.islink(acum):
+            raise Rechazo(f"{rel}: el componente {os.path.relpath(acum, RAIZ)!r} del destino es un enlace simbólico")
+        if i < len(partes) - 1 and not os.path.isdir(acum):
+            raise Rechazo(f"{rel}: el componente {os.path.relpath(acum, RAIZ)!r} existe y no es una carpeta")
+    existente = acum if os.path.lexists(acum) else os.path.dirname(acum)
+    real = os.path.realpath(existente)
+    if real != RAIZ and not real.startswith(RAIZ + os.sep):
+        raise Rechazo(f"{rel}: el destino resuelve fuera del proyecto")
+    if os.path.lexists(os.path.join(RAIZ, *partes)) and not os.path.isfile(os.path.join(RAIZ, *partes)):
+        raise Rechazo(f"{rel}: el destino existe y no es un archivo regular")
 
 
 def archivos_locales(carpeta, ruta):
@@ -139,6 +165,9 @@ class Simulado:
     def bajar(self, rel, destino):
         shutil.copyfile(self._p(rel), destino)
 
+    def sha256_remoto(self, rel, tmpdir):
+        return sha256(self._p(rel))
+
 
 class Rclone:
     def __init__(self):
@@ -159,15 +188,43 @@ class Rclone:
             raise Faltante(f"rclone falló: {r.stderr.strip()[:200]}")
         return sorted(f"{carpeta}/{n}" for n in r.stdout.splitlines() if n), []
 
+    def _run(self, args, que):
+        try:
+            return subprocess.run(["rclone", *args], capture_output=True, text=True)
+        except OSError as e:
+            raise Faltante(f"no se pudo ejecutar rclone al {que}: {e}")
+
     def existe(self, rel):
-        r = subprocess.run(["rclone", "lsf", self._r(rel)], capture_output=True, text=True)
-        return r.returncode == 0 and bool(r.stdout.strip())
+        """True/False solo si rclone lo confirma. Cualquier otro resultado (autenticación, red,
+        permisos...) detiene la operación: nunca se interpreta un error como 'no existe'."""
+        padre, nombre = rel.rsplit("/", 1)
+        r = self._run(["lsf", "--files-only", self._r(padre)], "comprobar existencia")
+        if r.returncode == 0:
+            return nombre in r.stdout.splitlines()
+        if r.returncode in (3, 4):  # 3 = directorio no encontrado, 4 = archivo no encontrado
+            return False
+        raise Faltante(f"no se pudo comprobar si {rel} existe en Drive (rclone código {r.returncode}: "
+                       f"{r.stderr.strip()[:200]}); se detiene la operación de escritura")
 
     def subir(self, local, rel):
-        subprocess.run(["rclone", "copyto", local, self._r(rel)], check=True)
+        r = self._run(["copyto", local, self._r(rel)], "subir")
+        if r.returncode != 0:
+            raise Faltante(f"rclone no pudo subir {rel} (código {r.returncode}): {r.stderr.strip()[:200]}")
 
     def bajar(self, rel, destino):
-        subprocess.run(["rclone", "copyto", self._r(rel), destino], check=True)
+        r = self._run(["copyto", self._r(rel), destino], "descargar")
+        if r.returncode != 0:
+            raise Faltante(f"rclone no pudo descargar {rel} (código {r.returncode}): {r.stderr.strip()[:200]}")
+
+    def sha256_remoto(self, rel, tmpdir):
+        """Verifica el archivo remoto descargándolo de vuelta (válido aunque Drive no ofrezca SHA-256)."""
+        tmp = os.path.join(tmpdir, "verificacion")
+        try:
+            self.bajar(rel, tmp)
+            return sha256(tmp)
+        finally:
+            if os.path.lexists(tmp):
+                os.remove(tmp)
 
 
 def almacen():
@@ -186,7 +243,7 @@ def subir(carpeta):
     carpeta, ruta = validar_carpeta(carpeta)
     if not os.path.isdir(ruta):
         raise Rechazo(f"la carpeta no existe localmente: {carpeta}")
-    _, por_rel = cargar_manifiesto()
+    m, por_rel = cargar_manifiesto()
     archivos, omitidos = archivos_locales(carpeta, ruta)
     alm = almacen()
     errores = []
@@ -198,14 +255,31 @@ def subir(carpeta):
         if sha256(os.path.join(RAIZ, rel)) != a["sha256"]:
             errores.append(ShaError(f"{rel}: SHA-256 local distinto al del manifiesto"))
             continue
-        if aprobado(a) and not sobrescritura_ok(a) and alm.existe(rel):
+        if aprobado(a) and not sobrescritura_ok(a) and alm.existe(rel):  # un error de rclone aborta aquí
             errores.append(Rechazo(f"{rel}: recurso aprobado ya existe en Drive; sobrescribir requiere 'sobrescritura_autorizada' del director"))
     if errores:
         fallar(errores)
-    for rel in archivos:
-        alm.subir(os.path.join(RAIZ, rel), rel)
-        print("SUBIDO", rel)
-    print(f"Listo: {len(archivos)} subidos, {omitidos} omitidos por formato no permitido")
+    verificados = []
+    stg = os.path.join(RAIZ, f".fjo-staging-{os.getpid()}")
+    os.makedirs(stg)
+    try:
+        for rel in archivos:
+            alm.subir(os.path.join(RAIZ, rel), rel)
+            try:
+                remoto = alm.sha256_remoto(rel, stg)
+            except Rechazo as e:
+                raise Faltante(f"{rel}: subido pero NO verificado ({e}); el manifiesto no se actualiza")
+            if remoto != por_rel[rel]["sha256"]:
+                raise ShaError(f"{rel}: la copia remota NO coincide con el SHA-256 del manifiesto tras subirla; el manifiesto no se actualiza")
+            verificados.append(rel)
+            print("SUBIDO Y VERIFICADO", rel)
+    finally:
+        shutil.rmtree(stg, ignore_errors=True)
+        if verificados:  # solo lo comprobado se marca en el manifiesto
+            for rel in verificados:
+                por_rel[rel].update(estado="subido_verificado", sha256_remoto_verificado=True)
+            guardar_manifiesto(m)
+    print(f"Listo: {len(verificados)} subidos y verificados, {omitidos} omitidos por formato no permitido")
 
 
 def bajar(carpeta):
@@ -236,14 +310,12 @@ def bajar(carpeta):
                 errores.append(ShaError(f"{rel}: SHA-256 descargado distinto al del manifiesto"))
                 continue
             dest = os.path.join(RAIZ, *rel.split("/"))
-            padre = os.path.dirname(dest)
-            if os.path.lexists(padre) and os.path.realpath(padre) != padre:
-                errores.append(Rechazo(f"{rel}: el destino pasa por un enlace simbólico"))
+            try:
+                ruta_destino_segura(rel)
+            except Rechazo as e:
+                errores.append(e)
                 continue
             if os.path.lexists(dest):
-                if os.path.islink(dest):
-                    errores.append(Rechazo(f"{rel}: el destino es un enlace simbólico"))
-                    continue
                 if sha256(dest) == a["sha256"]:
                     print("SIN CAMBIOS", rel)
                     continue
@@ -253,10 +325,18 @@ def bajar(carpeta):
             plan.append((tmp, dest, rel))
         if errores:
             fallar(errores)
-        for tmp, dest, rel in plan:
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            os.replace(tmp, dest)
-            print("BAJADO", rel)
+        aplicados = 0
+        try:
+            for tmp, dest, rel in plan:
+                ruta_destino_segura(rel)  # se repite justo antes de escribir
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                ruta_destino_segura(rel)  # y tras crear las carpetas
+                os.replace(tmp, dest)
+                aplicados += 1
+                print("BAJADO", rel)
+        except (OSError, Rechazo) as e:
+            raise Rechazo(f"fallo al aplicar la descarga ({e}); aplicados {aplicados} de {len(plan)}; "
+                          "el resto NO se aplicó. La aplicación no es transaccional: revisar el estado y repetir 'bajar'")
         print(f"Listo: {len(plan)} bajados, {omitidos} omitidos por formato no permitido")
     finally:
         shutil.rmtree(stg, ignore_errors=True)
@@ -291,6 +371,8 @@ def registrar(arg):
     if a:
         if aprobado(a) and a["sha256"] != h and not sobrescritura_ok(a):
             raise Rechazo(f"{arg}: recurso aprobado; cambiar su SHA-256 requiere 'sobrescritura_autorizada'")
+        if a["sha256"] != h:
+            a.update(estado="local_pendiente_de_subir", sha256_remoto_verificado=False)
         a.update(sha256=h, bytes=os.path.getsize(p))
     else:
         m["assets"].append({"id": re.sub(r"[^a-z0-9]+", "-", os.path.splitext(arg)[0].lower()).strip("-"),
