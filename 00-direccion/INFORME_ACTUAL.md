@@ -1,72 +1,65 @@
-# Informe — Orden 006 y adenda 006-A: revisión narrativa y preproducción sonora
+# Informe — Orden 007: preproducción (animatic, voz y almacenamiento)
 
 **Fecha:** 2026-11-29 · **Autor:** Claude Code · **Rama:** `claude/fase-01-investigacion` · **PR:** #2 (sin fusionar)
-**Commit de trabajo (previo a este informe):** `feb0e499a0c552b6b570dc810220616923940e30`
-El informe de la Orden 005 se conserva en `00-direccion/informes/005.md`.
+**Commit de trabajo (previo a este informe):** `3c4a06d191045ea8597e90f6d286d2d177cff9c5`
+Informes anteriores: `informes/005.md`, `informes/006.md`.
 
 ## Resumen
-Se ejecutaron las ocho actividades. **El guion V02 queda intacto**; todo lo mío son propuestas. Lo que el director debe decidir está en §7.
-- **V02 no cabe en 46 s** con ritmo sobrio: 53,8 s a 150 ppm; solo entra a ≥175 ppm sin holgura.
-- **Propuesta V03:** historia 43,2 s a 150 ppm (holgura 2,8 s), epílogo recomendado 8,05 s, tarjeta final de 6 s.
-- **Riesgo en V02 (línea 34–44):** el dictamen respalda «constan Olaya y Quijano bajo 7 de octubre» en un impreso **realista**; V02 dice «un registro de la época consigna su muerte». Puede afirmar más de lo respaldado.
-- **Las opciones de epílogo A y B de la adenda tienen problemas** que expongo en §4 (A: «hazañas» sin fuente; B: la discrepancia de rango no está respaldada). Recomiendo C.
-- **Voz:** no hay voz gratuita verificada con acento colombiano; las neuronales no se pudieron bajar (`huggingface.co` bloqueado). Se recomienda locutor humano. La prueba de eSpeak solo mide tiempo.
-- **Tarjeta final:** legible en la variante A; con 27 palabras en 6 s la lectura completa es justa (6,8–9 s de referencia). Recomiendo recortar a ≈20 palabras.
+- **Animatic provisional de 60 s** en dos variantes, solo formas y tarjetas, con voz de temporización: **literal** (cortes de V04) y **ajustado P1** (propuesta). Ambas pasan `verificar_render.sh --perfil final` (14/14).
+- **Tiempos de V04 a ritmo sobrio (150 ppm):** no encajan con los cortes literales. **b2** necesita 9,19 s en 8 s (+1,19 s) y el **epílogo** 9,50 s en 8 s (+1,50 s), aunque en conjunto sobran 4,8 s de los 54 (b3, b4, b5 y b6 sobran 1,2–2,4 s cada uno). **Recortar palabras no basta** (8,3–9,0 s). Propongo **P1: solo mover cortes** (historia 44 s, epílogo 10 s, tarjeta 6 s), sin tocar texto; requiere su aprobación.
+- **Piper:** procedimiento reproducible y script listos para el equipo de Edwin; **no descargué ni escuché ninguna voz**.
+- **Drive real:** procedimiento y script con archivo desechable listos; **no se ha ejecutado**: depende de Edwin.
+- 114 pruebas del repositorio: 114 pasan, 0 fallan.
 
 ## Orden, alcance y sincronización
-Orden 006 (`ORDEN_ACTUAL.md`, `ordenes/006.md`) y adenda 006-A (`ordenes/006-A.md`), que prevalece: 46 s historia + 8 s epílogo + 6 s fuentes y crédito «Una producción de GLOBALT EU»; GLOBALT_ROBOTICS fuera de los créditos audiovisuales.
-Sincronización: la rama avanzó por *fast-forward* a `origin` (dictamen, guion V02, órdenes) y se fusionó `origin/main` con merge no destructivo (`8b2478b`), sin conflictos; se conservan `EXPERIMENTO_POST_ENTREGA.md` y todos los archivos de dirección. No se tocó la PR #1 ni otros repositorios. Sin RunPod, sin servicios de pago, sin credenciales.
+Orden 007 (`ORDEN_ACTUAL.md`, `ordenes/007.md`). La rama avanzó por *fast-forward* a `origin` (V04 y auditoría de dirección) y se fusionó `origin/main` (`3905f84`), sin conflictos; se conservan adendas, `EXPERIMENTO_POST_ENTREGA.md` y los archivos de dirección. No se tocó ningún otro repositorio ni servidor; sin RunPod, sin servicios de pago, sin credenciales. Lectura de `GUION_V04.md` y `AUDITORIA_DIRECCION_006.md`; `GUION_V04.md` queda intacto.
 
 ## Archivos
 | Archivo | Contenido |
 |---|---|
-| `02-guion/AUDITORIA_GUION_V02.md` | Auditoría frase por frase contra el dictamen, coherencia, duración, pronunciación |
-| `02-guion/PROPUESTA_V03_CLAUDE.md` | Versión condensada 46+8+6 s, alternativas de epílogo, guion para locutor |
-| `06-audio/EVALUACION_VOCES.md`, `PRUEBA_LOCUCION.md` | Opciones de voz y prueba de locución |
-| `06-audio/segmentos_locucion_v03.json`, `medicion_locucion.json` | Textos por hueco y mediciones (130/150/175 ppm) |
-| `tools/locucion/` | `sintetizar.js`, `medir_locucion.py`, `reporte_medicion.py` (reproducible; `mespeak` 2.0.2 fijado) |
-| `09-auditoria/LEGIBILIDAD_TARJETA_FINAL.md`, `legibilidad/` | Evaluación y 4 imágenes + verificación del render de 6 s |
-| `07-animacion/src/TarjetaFinalPrueba.tsx`, `Root.tsx` | Composición provisional de la tarjeta (144 fotogramas) |
-| `MANIFIESTO_ASSETS.json` | Pista provisional registrada como `local_temporal_no_subido` (SHA-256 `839b4b70…6744f`) |
-| `CLAUDE.md`, `LICENCIAS.md`, `FUENTES.md`, `DECISIONES.md` (D-018 a D-021), `ESTADO_PROYECTO.md`, `TAREAS.md`, `.gitignore` | Actualizados |
-No se versionan binarios: el WAV está ignorado por Git y se entrega como descarga.
+| `03-storyboard/ANIMATIC_V04.md` | Qué muestra cada bloque, tiempos de voz por variante, legibilidad, cómo regenerarlo |
+| `07-animacion/src/AnimaticV04.tsx`, `Root.tsx`, `datos/` | Composición Remotion, datos canónicos de V04 (`guion_v04.json`), propuesta P1 y propiedades de cada variante |
+| `tools/animatic/preparar_animatic.py` | Calcula huecos, tiempos de voz, avisos y la pista de audio |
+| `02-guion/EVALUACION_TIEMPOS_V04.md` | Medición por bloque a 130/150/175 ppm, diagnóstico, opciones P1–P4, trazabilidad a fuentes |
+| `06-audio/segmentos_locucion_v04.json`, `medicion_locucion_v04.json` | Textos por hueco y mediciones (`tools/locucion/reporte_v04.py`) |
+| `06-audio/PRUEBA_PIPER_LOCAL.md`, `tools/voces/` | Procedimiento y script de Piper (versiones, revisión, SHA-256, fichas) |
+| `00-direccion/PRUEBA_DRIVE_REAL.md`, `tools/pruebas/drive_real.sh`, `rclone_simulado.sh` | Procedimiento y script de la prueba real de Drive |
+| `09-auditoria/animatic/`, `verificacion_animatic_*.txt`, `pruebas-orden007.txt` | Hojas de contacto, verificaciones e informe de pruebas |
+| `FUENTES.md`, `LICENCIAS.md`, `DECISIONES.md` (D-022 a D-026), `ESTADO_PROYECTO.md`, `TAREAS.md`, `MANIFIESTO_ASSETS.json`, `.gitignore`, `tools/pruebas/ejecutar_pruebas.sh` | Actualizados |
+Los MP4 y WAV no se versionan: se entregan como descarga y están registrados como `local_temporal_no_subido`.
 
 ## Comandos y pruebas
-- `git fetch`, `git merge --ff-only origin/claude/fase-01-investigacion`, `git merge origin/main`.
-- `pip install piper-tts` (venv aislado) y descarga de una voz con `piper.download_voices`: **403 de política** en `huggingface.co`; no se rodeó.
-- `npm install mespeak@2.0.2`; síntesis a 130, 150 y 175 ppm; `ffprobe`/`ffmpeg` para duración, pico y silencios.
-- `npx tsc` OK; `npx remotion still/render` de la tarjeta; `tools/verificar_render.sh --perfil prueba --duracion 6`: **APROBADO** (144 fotogramas, 6,000 s).
-- Regeneración del render de 5 s aprobado: **SHA-256 idéntico** al del manifiesto (`6f2b45cf…ff9e4`) en una sesión y contenedor distintos; sigue sin haber garantía entre plataformas.
-- `tools/pruebas/ejecutar_pruebas.sh`: **91 pasaron, 0 fallaron** (sin regresiones).
+- `git fetch`, `merge --ff-only` y `merge origin/main`.
+- `node sintetizar.js` (130/150/175 ppm) y `medir_locucion.py`/`reporte_v04.py` para V04 y para cinco textos alternativos.
+- `preparar_animatic.py` (literal y ajustado) → `npx remotion render … AnimaticV04` (≈2 min cada uno) → `ffmpeg` (AAC 48 kHz) → `tools/verificar_render.sh --perfil final`: **APROBADO, 14 OK, 0 FALLA** en ambas.
+- Inspección visual de fotogramas (8 por variante más los de aviso).
+- `tools/pruebas/ejecutar_pruebas.sh`: **114 pasaron, 0 fallaron**: las 91 anteriores más 23 nuevas (Piper con servidor de voces y `piper` simulados, autoensayo de `drive_real.sh` contra `rclone` simulado, lógica de tiempos del animatic).
 
-## Resultados por actividad
-1. **Auditoría de coherencia:** 6 líneas de V02 revisadas: 2 OK, 2 OK con ajuste, 1 riesgo (34–44), 1 sin fila de fuente (contexto de la Reconquista); el crédito de 55–60 queda superado.
-2. **Versión condensada:** de 111 a 83 palabras; ver tabla en `PROPUESTA_V03_CLAUDE.md`.
-3. **Epílogo:** tres opciones evaluadas; recomendada C («Las acusaciones militares de un impreso realista no están corroboradas. La fecha exacta sigue en estudio.»), 8,05 s. No afirma contradicción de edad.
-4. **Voces gratuitas:** ver `EVALUACION_VOCES.md`; nada verificado con acento colombiano.
-5. **Prueba de locución:** pista provisional eSpeak NG `es-la`, 150 ppm, 60,000 s, pico −4 dB.
-6. **Duración real:** historia 43,2 s (130 ppm: 49,8 s; 175 ppm: 36,7 s); epílogo C 9,4 / 8,05 / 6,9 s; punto de equilibrio ≈140 ppm. Estimación por sílabas coincide ±5–7 %.
-7. **Legibilidad de fuentes y crédito:** variante A legible; B no. Detalle y tabla por celular en `LEGIBILIDAD_TARJETA_FINAL.md`.
-8. **Recomendaciones:** §7; V02 no se sustituye.
+## Resultados
+| Actividad | Resultado |
+|---|---|
+| Animatic | Dos variantes; la literal muestra 3 avisos de desajuste, la ajustada ninguno |
+| Tiempos de V04 | 150 ppm: historia 39,66 s, epílogo 9,50 s; punto de equilibrio ≈143 ppm; a 130 ppm no cabe ni en conjunto (57,1 s) |
+| Piper | Script con revisión exacta, SHA-256, ficha de licencia y mediciones; validado con simulaciones |
+| Drive real | Script de 16 comprobaciones, ensayado con rclone simulado; falla correctamente con autenticación errónea y copia corrupta |
 
 ## Limitaciones
-- **No pude verificar el dictamen** (acceso web bloqueado para mí): audité contra lo que el dictamen *dice* haber leído. No confirmé el facsímil de BHA 222 p. 465.
-- **No puedo escuchar audio:** verifiqué duración, pico y silencios, no pronunciación ni entonación. La voz es robótica y su «ppm» no equivale a un locutor humano.
-- Valores de referencia de lectura (≈238 ppm) y de tamaño mínimo móvil (≈11–12 px CSS) son de memoria y no los verifiqué aquí.
-- Las voces neuronales y sus licencias no se pudieron evaluar; lo dicho sobre Kokoro, XTTS y MMS es de memoria y está marcado como tal.
-- La legibilidad se evaluó en pantalla de escritorio, no en celulares reales.
-- Drive real sigue pendiente (integración externa).
+- **No pude verificar** las fuentes: la trazabilidad (`EVALUACION_TIEMPOS_V04.md` §4 y filas H01–H04 de `FUENTES.md`) transcribe lo que declara dirección.
+- **No puedo escuchar audio**; la voz es robótica y sirve para temporizar. Las voces Piper no se descargaron (`huggingface.co` bloqueado, 403 de política) ni se escucharon; sus licencias son las que declara dirección.
+- Las pruebas de Piper y Drive validan los **scripts**, no las voces ni Google Drive.
+- Valores de referencia de lectura y tamaño móvil mínimo son de memoria y no los verifiqué.
+- La legibilidad de tarjeta y etiqueta se calculó y se vio en pantalla de escritorio, no en celulares reales. **La etiqueta de IA a 30 px queda ≈6 px CSS en celular vertical.**
+- Tipografía provisional; formas y tarjetas no sustituyen ningún diseño.
 
 ## Errores míos (corregidos)
-- La primera redacción del texto principal duraba 49,8 s a 150 ppm; se condensó.
-- Una primera pista mezcló las tres variantes de epílogo (solapadas) y saturaba a 0 dB; se regeneró con la variante C y −4 dB.
-- Una cifra del documento (9,07 s) estaba mal; es 9,47 s.
-- Dos pruebas mías fallaron por defectos de la prueba, no del código; no afectan al repositorio.
+- Lancé el render con `/usr/bin/time`, que no existe: no se renderizó nada y lo repetí.
+- Los subtítulos vivían dentro de la secuencia de cada bloque y se cortaban cuando la voz rebasaba el hueco; los pasé al nivel raíz.
+- El rótulo del bloque 5 se solapaba con el documento; reubicado. Esto obligó a renderizar de nuevo ambas variantes.
+- En una prueba de Piper reutilicé hashes tras alterar una ficha simulada y obtuve un 3 correcto pero inesperado; reordené el caso.
 
-## Pendientes y decisiones del director (§7)
-1. Elegir epílogo (A, B, C o propio) y aclarar si las imputaciones militares de H01 apuntan a Francisco Julián, a su padre o a ambos.
-2. Verificar en el facsímil BHA 222 p. 465 si el impreso consigna la muerte y el nombre de pila; de ser así, se puede endurecer la línea 32–42.
-3. Elegir locutor humano o TTS; si TTS, autorizar `huggingface.co` o aportar voces.
-4. Aprobar el recorte de fuentes en la tarjeta y la etiqueta permanente de IA.
-5. Medir la locución real del locutor elegido.
-6. Crédito: la composición final debe usar «Una producción de GLOBALT EU»; `PruebaTecnica.tsx` conserva el texto antiguo porque su render de 5 s ya está aprobado como prueba técnica.
+## Pendientes y decisiones
+1. **Director:** P1 u otra opción de tiempos; si la etiqueta de IA también va sobre la tarjeta final y su tamaño (≥40 px para vertical).
+2. **Edwin:** ejecutar `tools/voces/probar_piper.sh ~/prueba_piper` y subir los informes (`06-audio/PRUEBA_PIPER_LOCAL.md`).
+3. **Edwin:** instalar rclone, configurar `fjo-drive` y ejecutar `tools/pruebas/drive_real.sh` (`00-direccion/PRUEBA_DRIVE_REAL.md`).
+4. Una persona debe escuchar las voces; verificar licencias y revisión exacta antes de distribuir audio.
+5. Inspección real en celulares; medir la locución del locutor definitivo.
