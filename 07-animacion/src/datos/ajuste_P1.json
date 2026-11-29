@@ -1,0 +1,7 @@
+{
+  "descripcion": "Propuesta P1 (Claude, NO aprobada): mismos textos de V04, solo se mueven los cortes. Historia 0-44 s, epílogo 44-54 s (dentro del rango 5-10 s de la adenda 006-A), tarjeta 54-60 s. Calculado con la síntesis provisional a 150 ppm.",
+  "huecos": {
+    "b1": [0.0, 5.0], "b2": [5.0, 14.75], "b3": [14.75, 22.5], "b4": [22.5, 30.75],
+    "b5": [30.75, 40.25], "b6": [40.25, 44.0], "b7": [44.0, 54.0], "b8": [54.0, 60.0]
+  }
+}

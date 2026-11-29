@@ -202,33 +202,7 @@ esperar "acepta destino anidado legítimo que aún no existe" 0 DD "$D5" bajar 0
 cond "el archivo anidado se materializó dentro del proyecto" test -f "$D5/08-render/sub/deep/x.mp4"
 
 echo "--- 2. Rclone.existe distingue 'no existe' de errores; 3. verificación tras subir"
-mkdir -p "$T/bin"; cat > "$T/bin/rclone" <<'STUB'
-#!/usr/bin/env bash
-# rclone SIMULADO para pruebas (no es Google Drive): remote fjo-drive: -> $STUB_DIR
-cmd="$1"; shift
-loc() { echo "$STUB_DIR/${1#fjo-drive:}"; }
-case "$cmd" in
-  listremotes) echo "fjo-drive:" ;;
-  lsf)
-    case "$STUB_MODE" in
-      auth) echo "Failed to create file system: couldn't login: invalid_grant" >&2; exit 1 ;;
-      conexion) echo "dial tcp: lookup www.googleapis.com: no such host" >&2; exit 7 ;;
-      permisos) echo "googleapi: Error 403: insufficientPermissions" >&2; exit 1 ;;
-    esac
-    args=(); for a in "$@"; do case "$a" in -*) ;; *) args+=("$a") ;; esac; done
-    d="$(loc "${args[0]}")"; [ -d "$d" ] || { echo "directory not found" >&2; exit 3; }
-    ( cd "$d" && find . -type f | sed 's|^\./||' ) ;;
-  copyto)
-    src="$1"; dst="$2"
-    case "$src" in
-      fjo-drive:*) cp "$(loc "$src")" "$dst" ;;
-      *) mkdir -p "$(dirname "$(loc "$dst")")"; cp "$src" "$(loc "$dst")"
-         if [ "$STUB_MODE" = corrompe ]; then echo X >> "$(loc "$dst")"; fi ;;
-    esac ;;
-esac
-exit 0
-STUB
-chmod +x "$T/bin/rclone"
+mkdir -p "$T/bin"; cp "$REPO/tools/pruebas/rclone_simulado.sh" "$T/bin/rclone"; chmod +x "$T/bin/rclone"
 E="$T/E"; mkproj "$E"; head -c 800 /dev/urandom > "$E/06-audio/a.wav"; head -c 800 /dev/urandom > "$E/06-audio/b.wav"
 DR() { local modo="$1"; shift; ( cd "$E" && env PATH="$T/bin:$PATH" STUB_DIR="$T/drive_stub" STUB_MODE="$modo" tools/drive.sh "$@" ); }
 ( cd "$E" && tools/drive.sh registrar 06-audio/a.wav && tools/drive.sh registrar 06-audio/b.wav ) >/dev/null
@@ -267,6 +241,69 @@ esperar "bajar con rclone simulado verifica y materializa (rc=0)" 0 DR ok bajar 
 cond "bajar con rclone simulado: archivos presentes" bash -c "[ -f '$E/06-audio/a.wav' ] && [ -f '$E/06-audio/b.wav' ]"
 echo contenido-nuevo >> "$E/06-audio/a.wav"; ( cd "$E" && tools/drive.sh registrar 06-audio/a.wav ) >/dev/null
 cond "al cambiar el hash, registrar restablece el estado de verificación" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
+
+echo; echo "=== Orden 007: Piper (servidor simulado), Drive real (autoensayo) y tiempos del animatic ==="
+echo "--- Piper: flujo completo con voces y piper SIMULADOS (valida el script, no las voces)"
+MP="$T/mockpiper"
+for vz in "ald medium unlicense" "claude high apache-2.0"; do set -- $vz; mkdir -p "$MP/resolve/main/es/es_MX/$1/$2"
+  head -c 3000 /dev/urandom > "$MP/resolve/main/es/es_MX/$1/$2/es_MX-$1-$2.onnx"; echo '{"audio":{"sample_rate":22050}}' > "$MP/resolve/main/es/es_MX/$1/$2/es_MX-$1-$2.onnx.json"
+  printf "# Model card\nDataset license: %s\n" "$3" > "$MP/resolve/main/es/es_MX/$1/$2/MODEL_CARD"; done
+mkdir -p "$T/fakepiper/piper"; cat > "$T/fakepiper/piper/__main__.py" <<'FAKE'
+import sys, wave, argparse
+a = argparse.ArgumentParser(); a.add_argument("-m"); a.add_argument("-c"); a.add_argument("-f"); o = a.parse_args()
+t = sys.stdin.read(); n = int(22050 * max(1, len(t)) * 0.065)
+w = wave.open(o.f, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x00" * n); w.close()
+FAKE
+PP() { PYTHONPATH="$T/fakepiper" python3 -I "$REPO/tools/voces/probar_piper.py" "$@"; }
+esperar "Piper: descarga, hashes, fichas y síntesis (rc=0)" 0 PP --salida "$T/pp1" --base "file://$MP"
+cond "Piper: informe JSON y Markdown generados" bash -c "[ -f '$T/pp1/informe_piper.json' ] && [ -f '$T/pp1/informe_piper.md' ] && [ -f '$T/pp1/hashes_obtenidos.json' ]"
+cond "Piper: 13 WAV por voz (7 bloques + 6 frases de pronunciación)" bash -c "[ \$(ls '$T/pp1/audio' | grep -c 'es_MX-ald-medium') = 13 ]"
+cond "Piper: las dos fichas de licencia coinciden con lo declarado" python3 -c "
+import json,sys; d=json.load(open('$T/pp1/informe_piper.json')); sys.exit(0 if all(v['ficha']['coincide_con_lo_declarado'] for v in d['voces']) and not d['errores'] else 1)"
+cond "Piper: detecta desborde del epílogo en el hueco literal y no en P1" python3 -c "
+import json,sys; d=json.load(open('$T/pp1/informe_piper.json')); r=d['voces'][0]['sintesis']['resumen']; sys.exit(0 if 'b7' in r['desbordes_literal'] and 'b7' not in r['desbordes_P1'] else 1)"
+python3 - "$T/pp1/hashes_obtenidos.json" "$T/hex.json" <<'P'
+import json,sys; h=json.load(open(sys.argv[1])); h["es_MX-ald-medium"]["onnx"]="0"*64; json.dump(h,open(sys.argv[2],"w"))
+P
+esperar "Piper: hash esperado distinto → rc=3" 3 PP --salida "$T/pp2" --base "file://$MP" --hashes-esperados "$T/hex.json" --sin-sintesis
+esperar "Piper: reutilizar los hashes obtenidos → rc=0" 0 PP --salida "$T/pp3" --base "file://$MP" --hashes-esperados "$T/pp1/hashes_obtenidos.json" --sin-sintesis
+cp -r "$MP" "$T/mockpiper2"; printf "# Model card\nDataset license: mit\n" > "$T/mockpiper2/resolve/main/es/es_MX/claude/high/MODEL_CARD"
+esperar "Piper: ficha que no menciona la licencia declarada → rc=3" 3 PP --salida "$T/pp4" --base "file://$T/mockpiper2" --sin-sintesis
+esperar "Piper: origen inalcanzable → rc=2 (no se rodea)" 2 PP --salida "$T/pp5" --base "file://$T/no_existe" --sin-sintesis
+
+echo "--- Drive real: autoensayo del script contra rclone SIMULADO (no es Google Drive)"
+mkdir -p "$T/stub7"
+esperar "drive_real.sh con rclone simulado correcto (rc=0)" 0 env PATH="$T/bin:$PATH" STUB_DIR="$T/stub7" STUB_MODE=ok "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_ok.txt"
+cond "drive_real.sh: 16 pasaron, 0 fallaron" grep -q "RESUMEN: 16 pasaron, 0 fallaron" "$T/inf_ok.txt"
+cond "drive_real.sh: borró el subárbol desechable" bash -c "[ -z \"\$(find '$T/stub7' -type f)\" ]"
+esperar "drive_real.sh con errores de autenticación simulados no aprueba (rc=1)" 1 env PATH="$T/bin:$PATH" STUB_DIR="$T/stub7" STUB_MODE=auth "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_auth.txt"
+esperar "drive_real.sh con copia remota corrupta no aprueba (rc=1)" 1 env PATH="$T/bin:$PATH" STUB_DIR="$T/stub7" STUB_MODE=corrompe "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_corr.txt"
+esperar "drive_real.sh sin rclone: falla con rc=2" 2 env -i PATH="/usr/bin:/bin" HOME="$T" bash "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_sin.txt"
+
+echo "--- Animatic: lógica de tiempos (desbordes y huecos) con audios sintéticos"
+AN="$T/an"; mkdir -p "$AN/w"
+ffmpeg -v error -y -f lavfi -i "sine=frequency=300:sample_rate=22050:duration=7" "$AN/w/m1.wav"
+ffmpeg -v error -y -f lavfi -i "sine=frequency=400:sample_rate=22050:duration=4" "$AN/w/m2.wav"
+cat > "$AN/g.json" <<'JSON'
+{"fps":24,"duracion_s":20,"etiqueta_ia":"IA","credito":"X","segmentos":[
+ {"id":"m1","nombre":"Uno","grupo":"principal","inicio_s":0,"fin_s":6,"texto":"uno","visual":""},
+ {"id":"m2","nombre":"Dos","grupo":"principal","inicio_s":6,"fin_s":12,"texto":"dos","visual":""},
+ {"id":"m3","nombre":"Tarjeta","grupo":"tarjeta","inicio_s":12,"fin_s":20,"texto":"","visual":""}]}
+JSON
+echo '{"huecos":{"m1":[0,7.5],"m2":[7.5,12],"m3":[12,20]}}' > "$AN/aj.json"
+echo '{"huecos":{"m1":[0,7.5],"m2":[8.0,12],"m3":[12,20]}}' > "$AN/aj_malo.json"
+PA() { python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --ajuste "$AN/aj.json" "$@"; }
+esperar "animatic literal: genera datos y audio (rc=0)" 0 PA --variante literal --props "$AN/lit.json" --audio "$AN/lit.wav"
+cond "animatic literal: 2 avisos (voz que rebasa + voz tardía)" python3 -c "
+import json,sys; d=json.load(open('$AN/lit.json')); sys.exit(0 if len(d['avisos'])==2 and abs(d['avisos'][0]['exceso_s']-1.0)<0.01 else 1)"
+cond "animatic literal: la voz de m2 espera a la anterior (7,3 s)" python3 -c "
+import json,sys; d=json.load(open('$AN/lit.json')); b={x['id']:x for x in d['bloques']}; sys.exit(0 if abs(b['m2']['voz_inicio_s']-7.3)<0.01 else 1)"
+cond "animatic: la pista de audio dura 20 s, estéreo 48 kHz" bash -c "[ \"\$(ffprobe -v error -show_entries stream=sample_rate,channels,duration -of csv=p=0 '$AN/lit.wav')\" = '48000,2,20.000000' ]"
+esperar "animatic ajustado: sin avisos (rc=0)" 0 PA --variante ajustado --props "$AN/ajd.json" --audio "$AN/ajd.wav"
+cond "animatic ajustado: 0 avisos" python3 -c "
+import json,sys; sys.exit(0 if len(json.load(open('$AN/ajd.json'))['avisos'])==0 else 1)"
+esperar "animatic: huecos discontinuos se rechazan (rc=1)" 1 python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --ajuste "$AN/aj_malo.json" --variante ajustado --props "$AN/x.json" --audio "$AN/x.wav"
+esperar "animatic: variante ajustado sin --ajuste se rechaza" 1 python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --variante ajustado --props "$AN/y.json" --audio "$AN/y.wav"
 
 echo; echo "RESUMEN: $PASS pasaron, $FAIL fallaron"
 [ "$FAIL" = 0 ]

@@ -1,0 +1,97 @@
+{
+ "variante": "ajustado",
+ "titulo": "V04 ajustado P1 (propuesta, no aprobada)",
+ "fps": 24,
+ "duracion_s": 60,
+ "etiquetaIa": "Recreación histórica con apoyo de IA",
+ "credito": "Una producción de GLOBALT EU",
+ "bloques": [
+  {
+   "id": "b1",
+   "nombre": "Gancho",
+   "grupo": "principal",
+   "inicio_s": 0.0,
+   "fin_s": 5.0,
+   "texto": "¿Por qué La Mesa recuerda a un niño de hace más de dos siglos?",
+   "visual": "Paisaje simbólico de La Mesa (formas)",
+   "voz_inicio_s": 0.0,
+   "voz_fin_s": 4.559
+  },
+  {
+   "id": "b2",
+   "nombre": "Contexto 1816",
+   "grupo": "principal",
+   "inicio_s": 5.0,
+   "fin_s": 14.75,
+   "texto": "En 1816, la Reconquista española perseguía a los patriotas. Entre ellos, José Antonio Olaya.",
+   "visual": "Colinas en capas (formas)",
+   "voz_inicio_s": 5.0,
+   "voz_fin_s": 14.186
+  },
+  {
+   "id": "b3",
+   "nombre": "Padre e hijo",
+   "grupo": "principal",
+   "inicio_s": 14.75,
+   "fin_s": 22.5,
+   "texto": "Según el informe de Daniel Arias Argáez, su hijo Francisco Julián tenía apenas doce años.",
+   "visual": "Dos siluetas abstractas, no definitivas",
+   "voz_inicio_s": 14.75,
+   "voz_fin_s": 21.632
+  },
+  {
+   "id": "b4",
+   "nombre": "La búsqueda",
+   "grupo": "principal",
+   "inicio_s": 22.5,
+   "fin_s": 30.75,
+   "texto": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato.",
+   "visual": "Haz de luz barriendo colinas (formas, sin violencia)",
+   "voz_inicio_s": 22.5,
+   "voz_fin_s": 30.102
+  },
+  {
+   "id": "b5",
+   "nombre": "El registro",
+   "grupo": "principal",
+   "inicio_s": 30.75,
+   "fin_s": 40.25,
+   "texto": "Un registro realista consigna la ejecución de Olaya y Andrés Quijano el siete de octubre de 1816.",
+   "visual": "Marcador de facsímil BHA 222 p. 465 (reproducción de 1932 de un impreso de 1816)",
+   "voz_inicio_s": 30.75,
+   "voz_fin_s": 39.384
+  },
+  {
+   "id": "b6",
+   "nombre": "Memoria hoy",
+   "grupo": "principal",
+   "inicio_s": 40.25,
+   "fin_s": 44.0,
+   "texto": "Hoy, La Mesa conserva su memoria.",
+   "visual": "Plaza simbólica (formas)",
+   "voz_inicio_s": 40.25,
+   "voz_fin_s": 43.049
+  },
+  {
+   "id": "b7",
+   "nombre": "Epílogo documental",
+   "grupo": "epilogo",
+   "inicio_s": 44.0,
+   "fin_s": 54.0,
+   "texto": "El registro realista lo presenta como teniente. Su trayectoria militar y la fecha exacta de su muerte siguen en discusión.",
+   "visual": "Tarjeta documental sobria",
+   "voz_inicio_s": 44.0,
+   "voz_fin_s": 53.5
+  },
+  {
+   "id": "b8",
+   "nombre": "Tarjeta final",
+   "grupo": "tarjeta",
+   "inicio_s": 54.0,
+   "fin_s": 60.0,
+   "texto": "",
+   "visual": "Tarjeta estática: fuentes abreviadas y crédito"
+  }
+ ],
+ "avisos": []
+}

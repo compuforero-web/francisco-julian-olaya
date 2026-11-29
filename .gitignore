@@ -31,6 +31,7 @@ rclone.conf
 !09-auditoria/*.json
 !09-auditoria/fotogramas/*.png
 !09-auditoria/legibilidad/*.png
+!09-auditoria/animatic/*.png
 # Temporales
 .DS_Store
 tmp/
@@ -38,3 +39,5 @@ tmp/
 .fjo-staging-*/
 __pycache__/
 *.pyc
+*.onnx
+.venv/

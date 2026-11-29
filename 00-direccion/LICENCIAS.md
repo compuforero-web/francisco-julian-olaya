@@ -22,3 +22,10 @@ Uso gratuito (incluso comercial) si se es: individuo; organización con fines de
 | mespeak (eSpeak NG en JS) | 2.0.2 | GPL | Solo prueba provisional de duración (`tools/locucion`); no es voz final |
 | Piper (`piper-tts`) | 1.8.0 | GPL-3.0-or-later | Motor instalado en pruebas; voces **no** descargadas (host bloqueado); cada voz tiene su propia licencia |
 Ver `06-audio/EVALUACION_VOCES.md`. La licencia del audio generado no está verificada; confirmar antes de cualquier uso comercial.
+
+## Voces Piper candidatas (Orden 007)
+| Voz | Licencia del dataset (declarada por dirección) | Estado |
+|---|---|---|
+| `es_MX-ald-medium` | Unlicense | **Sin verificar por Claude**; `tools/voces/probar_piper.py` guarda la ficha y comprueba que la mencione |
+| `es_MX-claude-high` | Apache-2.0 | Ídem |
+El motor `piper-tts` 1.8.0 es GPL-3.0-or-later (verificado). Antes de distribuir audio generado: revisión exacta del repositorio de voces y condiciones, como pide dirección. Procedimiento: `06-audio/PRUEBA_PIPER_LOCAL.md`.
