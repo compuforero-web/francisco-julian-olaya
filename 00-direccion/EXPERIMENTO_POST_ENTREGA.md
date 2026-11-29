@@ -1,0 +1,6 @@
+# Experimento posterior a la entrega — decisión del productor
+Fecha: 2026-11-29.
+Disparador: una vez aprobado y entregado el microdocumental original de 60 segundos, recordar a Edwin la prueba comparativa antes de cerrar el proyecto. No iniciar ni contratar RunPod antes de autorización expresa. No modificar la orden 005 ni interrumpir la producción actual.
+Versión A: producción actual ChatGPT + Claude + Remotion + FFmpeg, animación híbrida 2.5D, sin gasto adicional previsto. Versión B: reproducir el mismo microdocumental con RunPod, ComfyUI, PyTorch y Wan 2.2, conservando guion, narración, referencias de personajes, duración y montaje de referencia. Presupuesto piloto sugerido 60.000–100.000 COP, no autorizado todavía; revisar tarifas y licencias antes de contratar.
+Evaluar calidad cinematográfica 20%, movimiento 15%, consistencia 15%, fidelidad histórica 10%, impacto emocional 10%, tiempo 10%, costos 10%, facilidad de corrección 5%, potencial comercial 5%. Registrar horas humanas y GPU, intentos, segundos aprovechables, gastos de almacenamiento y coste total; realizar comparación a ciegas si hay evaluadores disponibles. Conservar ambas versiones y sus informes. Decidir inversión futura según resultados.
+Estado: diferido hasta entrega de versión A. Créditos: Edwin Forero - GLOBALT_ROBOTICS.
