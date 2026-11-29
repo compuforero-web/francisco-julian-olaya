@@ -35,3 +35,5 @@ rclone.conf
 tmp/
 # Temporales de tools/drive.sh
 .fjo-staging-*/
+__pycache__/
+*.pyc
