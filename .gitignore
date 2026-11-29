@@ -33,3 +33,5 @@ rclone.conf
 # Temporales
 .DS_Store
 tmp/
+# Temporales de tools/drive.sh
+.fjo-staging-*/

@@ -1,7 +1,8 @@
 {
   "version": 1,
   "proyecto": "francisco-julian-olaya",
-  "politica": "Ningún archivo multimedia pesado se sube a GitHub. Se almacena en Google Drive y se registra aquí con su hash SHA-256.",
+  "politica": "Ningún archivo multimedia pesado se sube a GitHub. Se almacena en Google Drive y se registra aquí con su hash SHA-256. tools/drive.sh solo transfiere archivos registrados cuyo hash coincide. Un recurso con aprobado_por_direccion=true no se sobrescribe salvo que el director ponga sobrescritura_autorizada=true.",
+  "nota_sha256": "El hash identifica el archivo generado, no el resultado de volver a renderizar en otro entorno (no hay garantía de hashes idénticos entre plataformas).",
   "drive": {
     "remote_rclone": "fjo-drive",
     "carpeta_raiz": "GLOBALT_ROBOTICS/francisco-julian-olaya",
@@ -18,7 +19,8 @@
       "bytes": 380788,
       "estado": "local_pendiente_de_subir",
       "tipo": "render_provisional",
-      "aprobado_por_direccion": false
+      "aprobado_por_direccion": false,
+      "sobrescritura_autorizada": false
     }
   ]
 }
