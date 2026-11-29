@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha:** 2026-11-29 · **Fase actual:** 00 (infraestructura) — cerrada técnicamente; PR #1 abierta, sin fusionar. Arquitectura aprobada (Orden 003); Orden 004 (cierre definitivo de infraestructura) aplicada en la misma PR, a la espera de la decisión de fusión del director.
+**Fecha:** 2026-11-29 · **Fase actual:** 01 (investigación histórica). Fase 00 de código aprobada y PR #1 fusionada; Drive real pendiente.
 
 ## Hecho
 - Repo remoto privado `compuforero-web/francisco-julian-olaya` (accesible; estaba vacío). `main` inicial vacío + rama `claude/fase-00-infraestructura` con el historial conservado (commit original `0da741d`).
@@ -30,4 +30,4 @@
 5. Alternativa Motion Canvas (MIT) no probada.
 
 ## Siguiente
-Decisión de fusión de la PR #1 por el director. No iniciar la fase 01 (investigación histórica) hasta su autorización. Integración externa: prueba real con Google Drive.
+Orden 005 publicada en 00-direccion/ORDEN_ACTUAL.md. Claude realiza revisión histórica independiente en rama de fase 01; ChatGPT dirige investigación y contraste. Protocolo de informes vigente. No generar recursos definitivos hasta verificar Drive real.
