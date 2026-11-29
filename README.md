@@ -24,4 +24,4 @@ En contenedores sin Chromium propio añadir `--browser-executable=<ruta> --chrom
 
 ## Para continuar en una sesión nueva
 Leer en este orden: `CLAUDE.md` → `ESTADO_PROYECTO.md` → `TAREAS.md` → `DECISIONES.md`.
-Los recursos pesados viven en Google Drive (`00-direccion/DRIVE.md`), nunca en GitHub.
+Los recursos pesados viven en Google Drive (`00-direccion/DRIVE.md` y `00-direccion/RECUPERACION.md`), nunca en GitHub.
