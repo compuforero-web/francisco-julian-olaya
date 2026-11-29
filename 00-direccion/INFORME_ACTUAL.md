@@ -1,60 +1,48 @@
-# Informe — Orden 008: producción visual, diseño y storyboard
+# Informe — Orden 009: corrección editorial y preparación de producción de arte
 
 **Fecha:** 2026-11-29 · **Autor:** Claude Code · **Rama:** `claude/fase-01-investigacion` · **PR:** #2 (sin fusionar)
-**Commit de trabajo (previo a este informe):** `f9a8f662b2891272dfcf3f1439f11ed467117656`
-Informes anteriores: `informes/005.md`, `006.md`, `007.md`.
+**Commit de trabajo (previo a este informe):** `b4803e2c022deaa1228a48ee86a76d8f22ba136c`
+Informes anteriores: `informes/005.md` a `008.md`.
 
 ## Resumen
-- **Orden y sincronización:** leída `ORDEN_ACTUAL.md` (008) desde `main` y el protocolo; la rama se sincronizó con `origin/main` y con `origin/claude/fase-01-investigacion` por merge sin conflictos. Leídos `GUION_V04.md`, `AUDITORIA_DIRECCION_007.md`, `EVALUACION_PIPER_PRODUCTOR.md`, `EVALUACION_CHATTERBOX.md`, `EVALUACION_TIEMPOS_V04.md`, `DICTAMEN_DIRECCION.md`, `FUENTES.md` y `ARQUITECTURA_ARTISTICA.md`.
-- **Entregado (todo propuesta pendiente de dirección, sin imágenes ni voz generadas):** biblia visual, fichas de personajes, escenarios, storyboard de **17 planos / 1440 fotogramas** con montaje P1 (0, 5, 14,75, 22,5, 30,75, 40,25, 44, 54, 60 s), **34 recursos** con prompts, semillas, tamaños y criterios, esquema visual del storyboard y plan de locución con Chatterbox.
-- **Drive:** ruta unificada a `fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya`. El 16/16 es **reportado por el productor**; Claude no lo reprodujo.
-- **Pruebas:** 131 pasaron, 0 fallaron (114 anteriores + 17 nuevas).
+- **Error crítico de P12 corregido:** «Francisco Julián Olaya · Andrés Quijano»; el padre no figura como ejecutado en ese registro. Reconozco el error: lo introduje yo en la Orden 008 y mi informe no lo detectó. Añadí una **prueba negativa de identidad** y el comprobador ahora exige ese nombre siempre que un plano nombre a Quijano.
+- **Revisión de todos los textos contra `GUION_V04.md`:** encontré otra desviación mía (b7 sin «realista») y la corregí. El comprobador compara ahora b1–b7 literalmente con el guion. **`GUION_V04.md` no se tocó.**
+- **P16:** «La fecha exacta sigue en estudio» (sin plural de fuentes). **P17:** 144 fotogramas (6 s) sin fundido de entrada ni salida a negro previa. **P15:** «teniente» atribuido al registro realista.
+- **Criterios aprobados como provisionales:** paleta, capas y etiqueta. **Las 144 pruebas no equivalen a verificación artística**; así consta en biblia, paquete e informe.
+- **Primer paquete de producción artística PAQ-01** (C01 y E05, 7 recursos): instrucciones, dimensiones, alfa, prompts, integración 2.5D, criterios y verificador técnico. Dirección (ChatGPT) genera y aprueba; yo no generé nada.
+- **Pruebas:** 144 pasaron, 0 fallaron (131 anteriores + 13 nuevas).
 
 ## Restricciones cumplidas
-No se contrató ningún servicio, no se instaló Chatterbox, no se usó RunPod, no se fusionó la PR #2, no se tocó ningún otro repositorio ni remoto, no se generó ninguna imagen de IA ni voz, no se modificó `GUION_V04.md`, 44/10/6 sigue provisional y el crédito es «Una producción de GLOBALT EU».
+Sin servicios contratados, sin RunPod, sin instalar Chatterbox, sin fusionar la PR #2, sin tocar otros repositorios, sin generar imágenes ni voz, `GUION_V04.md` intacto, 44/10/6 provisional, crédito «Una producción de GLOBALT EU».
 
-## Archivos
-| Archivo | Contenido |
+## Cambios por observación de la auditoría
+| Observación | Cambio |
 |---|---|
-| `03-storyboard/BIBLIA_VISUAL.md` | Intención, reglas de prudencia, paleta, luz, cámara 2.5D, continuidad, supuestos visuales V-01…V-07 |
-| `04-personajes/FICHAS_PERSONAJES.md` | C01 niño de 12 años (recreación interpretativa), C02 padre, C03–C05; vestuario; criterios |
-| `05-escenarios/ESCENARIOS.md` | E01–E09, iluminación, criterios |
-| `03-storyboard/STORYBOARD_V04_P1.md` (generado) | Plano por plano: fotogramas, plano, ángulo, cámara, capas, luz, transición, rótulos, continuidad, prudencia |
-| `03-storyboard/esquemas/hoja_storyboard.png` | Esquema de composición (no es arte final) |
-| `03-storyboard/PROMPTS_RECURSOS.md` (generado) | Prompt global, negativo, prompt y semilla por recurso |
-| `03-storyboard/LISTA_RECURSOS.md` (generado) | Tamaños, alfa, profundidad, paralaje, criterios comunes, plantilla de registro |
-| `03-storyboard/datos/{estilo,storyboard_v04_p1,recursos}.json` | Datos canónicos |
-| `tools/storyboard/generar_storyboard.py` | Valida y genera los documentos derivados |
-| `06-audio/PLAN_LOCUCION_CHATTERBOX.md` | Plan por bloques, parámetros, pronunciación, tomas, criterios y validación de licencia |
-| `00-direccion/LICENCIAS.md`, `DRIVE.md`, `MANIFIESTO_ASSETS.json`, `FUENTES.md`, `DECISIONES.md` (D-027 a D-030) | Actualizados |
-| `tools/drive.py`, `tools/pruebas/drive_real.sh`, `ejecutar_pruebas.sh`, `09-auditoria/pruebas-orden008.txt` | Ruta de Drive, pruebas nuevas e informe |
+| P12 identidad | Datos canónicos y documentos regenerados; prueba negativa |
+| b7 literal | `storyboard_v04_p1.json`, `PLAN_LOCUCION_CHATTERBOX.md`, `EVALUACION_TIEMPOS_V04.md`; comprobación automática contra el guion |
+| P16 | Texto nuevo; prohibido «discrepan» por prueba negativa |
+| P17 | Corte seco, 144 f; prueba negativa |
+| Rostro | Rasgos parciales y expresivos permitidos, sin retrato auténtico (biblia, fichas, prompts de C01) |
+| Noche, vivienda, vestuario | Marcados como ambientación interpretativa en biblia, escenarios, fichas y planos |
+| Criterios provisionales | Registrados en la biblia §8 y D-034 |
+| Locución | Objetivo ≥ 8/10, sin clonar voces de terceros, voz predeterminada autorizada si procede (D-036) |
 
-## Comandos y pruebas
-- `python3 -I tools/storyboard/generar_storyboard.py --comprobar` y sin argumento (genera documentos y esquema).
-- `bash tools/pruebas/ejecutar_pruebas.sh`: **131 pasaron, 0 fallaron**. Las 17 nuevas comprueban planos contiguos y 1440 f, recursos existentes, etiqueta de IA, límites de cámara, cobertura de bordes, nitidez frente al zoom, prompts sin violencia ni retratos, contraste ≥ 7:1, etiqueta de 58–64 px, documentos derivados al día y ruta de Drive; 11 casos negativos confirman que cada error se detecta.
+## Archivos nuevos o modificados
+`03-storyboard/PAQUETE_PRODUCCION_01.md` (generado), `tools/storyboard/verificar_paquete.py`, `tools/storyboard/generar_storyboard.py`, `03-storyboard/datos/{storyboard_v04_p1,recursos}.json`, documentos regenerados (`STORYBOARD_V04_P1.md`, `PROMPTS_RECURSOS.md`, `LISTA_RECURSOS.md`), `BIBLIA_VISUAL.md`, `FICHAS_PERSONAJES.md`, `ESCENARIOS.md`, `PLAN_LOCUCION_CHATTERBOX.md`, `FUENTES.md`, `DECISIONES.md` (D-031 a D-036), `ESTADO_PROYECTO.md`, `TAREAS.md`, `09-auditoria/pruebas-orden009.txt`, `informes/008.md` (fe de erratas).
 
-## Resultados clave
-- El montaje P1 encaja en 17 planos sin tocar el texto; el último plano es la tarjeta sin etiqueta de IA.
-- La prudencia está en los datos y se valida: ningún prompt puede contener violencia, nombres propios ni «portrait of».
-- Todo lo no respaldado por fuentes figura como **supuesto visual** (BIBLIA §7, FUENTES): vestuario, arquitectura, noche y antorchas, plaza, documentos recreados.
+## Paquete PAQ-01
+Orden: hoja C01 (aprobar) → capas E05 → cuerpo, cabeza y manos de C01 con la hoja como referencia. Tamaños: objetivo y **ancho mínimo aceptable** por recurso (calculado como `cubre_px × zoom máximo`; hoja de modelo mínima 1536 px). Alfa real o fondo plano `#FF00FF` para recorte. `verificar_paquete.py` comprueba formato, dimensiones, alfa, esquinas transparentes, halos y SHA-256, escribe el registro y genera una **previsualización de montaje** de P07, P09 o P10 (inicio y fin de cámara). Probado solo con **imágenes sintéticas** de prueba.
+
+## Comandos
+`python3 -I tools/storyboard/generar_storyboard.py [--comprobar]`, `python3 -I tools/storyboard/verificar_paquete.py --paquete PAQ-01 --carpeta …`, `bash tools/pruebas/ejecutar_pruebas.sh` → **144 pasaron, 0 fallaron**. Las 13 nuevas cubren identidad, b7, P16, P17, rango, verificador (correcto, previsualización, recurso ausente, ancho insuficiente, personaje sin recortar, capa opaca) y el registro.
 
 ## Limitaciones
-1. **No se generó ninguna imagen ni voz:** la herramienta de generación y su licencia no están decididas; los prompts no se han probado.
-2. **No verifiqué fuentes ni licencias** (acceso web bloqueado; no se leen repositorios ajenos): la licencia exacta de Chatterbox, del modelo multilingüe y de la voz de referencia **sigue pendiente**.
-3. No tengo el WAV de referencia: solo registré su hash; no sé de quién es la voz ni si hay autorización.
-4. Parámetros de Chatterbox: uso efectivo en la demo sin confirmar.
-5. Vestuario y arquitectura son convención visual sin contraste con fuentes iconográficas.
-6. La etiqueta de 60 px y la tarjeta final siguen sin inspección en celulares reales. Tipografía provisional.
-7. Drive real: 16/16 según el productor; no reproducido.
-8. El esquema usa formas básicas; da composición, no estilo.
+1. El verificador es **técnico**: no juzga estilo, rostro ni continuidad; eso es de dirección.
+2. No pude comprobar con arte real: probé con imágenes sintéticas; la previsualización usa anclajes y tamaños propuestos que quizá haya que ajustar con el arte real.
+3. ChatGPT puede no entregar los píxeles objetivo ni alfa real; previ ampliación gratuita local y recorte con fondo plano, que pueden dejar halos.
+4. Licencia exacta de Chatterbox, voz de referencia y sus autorizaciones siguen **pendientes**; no pude verificar fuentes ni licencias (acceso web bloqueado).
+5. Vestuario y arquitectura siguen sin contraste iconográfico; etiqueta y tarjeta, sin inspección en celulares reales.
+6. Drive real 16/16: reportado por el productor, no reproducido.
 
-## Errores
-Un fallo propio: el comprobador marcó «textured» como texto en un prompt; corregido con una expresión de palabra completa antes de generar. Sin otros errores.
-
-## Pendientes y decisiones de dirección
-- Aprobar o corregir biblia, fichas, escenarios, storyboard, lista de recursos y prompts.
-- Elegir herramienta gratuita de generación (y dónde se ejecuta, sin servidor de producción ni RunPod) y verificar su licencia.
-- Productor: confirmar parámetros usados, autorización de la voz de referencia y licencias de §9 del plan de locución; ejecutar la prueba de bloques.
-- Confirmar rótulos opcionales (nombre del padre, «según ese relato») y tipografía.
-- Decidir si se usa el facsímil auténtico (derechos) y qué contraste iconográfico se exige al vestuario.
-- Mantener PR #2 abierta hasta su integración.
+## Pendientes de dirección
+Generar y aprobar PAQ-01 (hoja primero); ejecutar `verificar_paquete.py` y revisar las previsualizaciones; confirmar anclajes y tamaños; subir a Drive lo aprobado con su SHA-256; decidir rótulos opcionales y tipografía; productor: autorización de la voz y licencias de Chatterbox. PR #2 sigue abierta.

@@ -58,5 +58,15 @@
 - [ ] Decidir uso del facsímil auténtico (derechos) y verificar la plaza actual (V-07)
 - [ ] Inspeccionar etiqueta y tarjeta en celulares reales
 
+## Orden 009 — Corrección editorial y paquete de arte PAQ-01
+- [x] P12 corregido («Francisco Julián Olaya · Andrés Quijano») con prueba negativa de identidad
+- [x] Textos revisados contra GUION_V04 (b7 literal; comprobación automática); P15, P16 y P17 corregidos
+- [x] Rostro interpretativo y ambientación interpretativa registrados; criterios provisionales aprobados
+- [x] `PAQUETE_PRODUCCION_01.md` y `tools/storyboard/verificar_paquete.py` (144 pruebas, 0 fallos)
+- [ ] **Dirección (ChatGPT):** generar y aprobar R-C01-A; luego E05 (L1–L3) y C01 (B, D, E)
+- [ ] **Dirección:** ejecutar el verificador y revisar las previsualizaciones de P07, P09 y P10; ajustar anclajes y tamaños
+- [ ] Subir a Drive lo aprobado y registrar SHA-256 con `aprobado_por_direccion`
+- [ ] **Productor:** autorización de la voz de referencia y licencias exactas de Chatterbox; objetivo ≥ 8/10
+
 ## Fases siguientes (sin iniciar; esperan dirección)
 01 investigación · 02 guion · 03 storyboard · 04 personajes · 05 escenarios · 06 audio · 07 animación · 08 render · 09 auditoría · 10 entrega
