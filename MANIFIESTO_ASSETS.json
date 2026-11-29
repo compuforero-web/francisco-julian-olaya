@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "proyecto": "francisco-julian-olaya",
+  "politica": "Ningún archivo multimedia pesado se sube a GitHub. Se almacena en Google Drive y se registra aquí con su hash SHA-256.",
+  "drive": {
+    "remote_rclone": "fjo-drive",
+    "carpeta_raiz": "GLOBALT_ROBOTICS/francisco-julian-olaya",
+    "carpeta_id": null,
+    "estado": "pendiente_de_configurar_por_edwin"
+  },
+  "assets": [
+    {
+      "id": "render-prueba-tecnica-5s",
+      "fase": "00",
+      "ruta_local": "08-render/prueba-tecnica-5s.mp4",
+      "ruta_drive": "08-render/prueba-tecnica-5s.mp4",
+      "sha256": "6f2b45cff8f55ec34db1884996916d6382482cef273a0544f8d7db7c7deff9e4",
+      "bytes": 380788,
+      "estado": "local_pendiente_de_subir",
+      "tipo": "render_provisional",
+      "aprobado_por_direccion": false
+    }
+  ]
+}

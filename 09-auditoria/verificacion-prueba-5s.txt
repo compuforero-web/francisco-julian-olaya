@@ -1,0 +1,5 @@
+OK   resolucion
+OK   fps
+OK   duracion
+OK   fotogramas
+OK   pix_fmt

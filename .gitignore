@@ -1,0 +1,34 @@
+# Dependencias y caché
+node_modules/
+.remotion/
+*.log
+# Credenciales: NUNCA al repositorio
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+client_secret*.json
+rclone.conf
+.config/
+# Multimedia pesada: vive en Google Drive, no en GitHub
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.aac
+*.flac
+*.psd
+*.blend
+*.png
+*.jpg
+*.jpeg
+*.webp
+!docs/**/*.png
+# Excepciones documentadas
+!09-auditoria/*.json
+# Temporales
+.DS_Store
+tmp/
