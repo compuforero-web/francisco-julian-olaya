@@ -7,7 +7,7 @@ Datos canónicos: `03-storyboard/datos/estilo.json`. Este documento no afirma ni
 Un recuerdo contado con sobriedad: un niño y su padre en una noche de 1816, narrados «según ese relato», y un cierre documental que reconoce la discusión histórica. Tono respetuoso, contenido, sin épica ni violencia. La imagen acompaña a la voz; nunca la contradice ni añade hechos.
 
 ## 2. Reglas de prudencia (obligatorias)
-1. **Recreación interpretativa:** ningún rostro es retrato auténtico (H07: no se ha localizado ni acreditado ninguna imagen). Rostros siempre en sombra, de espaldas o tapados por el ala del sombrero.
+1. **Recreación interpretativa:** ningún rostro es retrato auténtico (H07: no se ha localizado ni acreditado ninguna imagen). Desde la Orden 009 se **permiten rasgos parciales y expresivos** (boca firme, un ojo con luz, mejilla y mandíbula) en un rostro estilizado y parcialmente iluminado; nunca nítido como un retrato ni presentado como el rostro real.
 2. **Sin violencia explícita:** la ejecución no se muestra; P13 es una elipsis (plaza vacía). No se afirma el lugar de la ejecución.
 3. **Sin invención biográfica:** no se muestran la madre ni otros familiares, hazañas, rangos, últimas palabras, torturas ni escondite (dictamen de dirección).
 4. **Atribución visible:** los rótulos «según ese relato», «Informe de Daniel Arias Argáez (1934)», «Rango atribuido por el registro realista» y «Fecha registrada» llevan la atribución de V04 y del dictamen.
@@ -63,5 +63,10 @@ Cámara virtual única; zoom solo de acercamiento entre 1,00 y 1,20; paneo ≤ 6
 | V-07 | Plaza actual sin monumento concreto | H04 menciona la plaza principal; falta verificar qué existe |
 Cada uno está registrado en `FUENTES.md` como supuesto, no como hecho.
 
-## 8. Qué se aprueba y qué no
-Se pide a dirección aprobar: estilo, paleta, reglas de prudencia, ficha de personajes, escenarios, storyboard, lista de recursos y prompts. **No se ha generado ninguna imagen**, ningún personaje definitivo ni ningún recurso; la herramienta de generación y su licencia siguen pendientes.
+**Orden 009:** la noche, la vivienda, el vestuario y los objetos son **ambientación interpretativa**; ningún rótulo, locución ni documento los afirma como hechos. Se evita atribuirlos como datos históricos en cualquier texto del proyecto.
+
+## 8. Criterios provisionales aprobados por dirección (Orden 009)
+Se aprueban como **provisionales** la paleta (§3), el esquema de capas 2.5D (§5, `LISTA_RECURSOS.md`) y la etiqueta «Recreación histórica con apoyo de IA» (60 px). La estructura de 17 planos y 34 recursos es **planificación, no arte final**. Las pruebas automáticas (144) validan datos y scripts: **no equivalen a verificación artística**, que decide dirección sobre el arte generado.
+
+## 9. Qué se aprueba y qué no
+Se pide a dirección aprobar: estilo, paleta, reglas de prudencia, ficha de personajes, escenarios, storyboard, lista de recursos y prompts. **No se ha generado ninguna imagen** (la generación y la aprobación del arte corresponden a dirección: ChatGPT), ningún personaje definitivo ni ningún recurso; la herramienta de generación y su licencia siguen pendientes.

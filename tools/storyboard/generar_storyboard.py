@@ -6,7 +6,7 @@ Uso:
   python3 -I tools/storyboard/generar_storyboard.py               # valida y escribe los documentos
 
 Entradas:  03-storyboard/datos/{estilo,storyboard_v04_p1,recursos}.json
-Salidas:   03-storyboard/STORYBOARD_V04_P1.md, PROMPTS_RECURSOS.md, LISTA_RECURSOS.md,
+Salidas:   03-storyboard/STORYBOARD_V04_P1.md, PROMPTS_RECURSOS.md, LISTA_RECURSOS.md, PAQUETE_PRODUCCION_01.md,
            03-storyboard/esquemas/hoja_storyboard.png (esquema de composición, NO es arte final)
 No genera imágenes de IA ni usa red.
 """
@@ -36,7 +36,7 @@ def contraste(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-def validar(est, sb, rc):
+def validar(est, sb, rc, guion=None):
     err = []
     fps, total = sb["fps"], sb["total_fotogramas"]
     cortes = [round(s * fps) for s in sb["cortes_s"]]
@@ -104,6 +104,40 @@ def validar(est, sb, rc):
             err.append(f"{r['id']}: el sujeto contiene términos prohibidos")
         if re.search(r"(?<!no )\b(text|letters|writing|caption)\b", r["sujeto"], re.I):
             err.append(f"{r['id']}: el sujeto pide texto dentro de la imagen")
+    # --- Orden 009: texto literal, identidad, fecha, tarjeta y paquetes ---
+    if guion is None:
+        err.append("falta 02-guion/GUION_V04.md para comprobar los textos")
+    else:
+        lineas = [m.group(3).strip() for m in (re.match(r"^(\d\d)[–-](\d\d)\s+(.*)$", l) for l in guion.splitlines()) if m]
+        textos = [b["texto"] for b in sb["bloques"] if b["id"] != "b8"]
+        if len(lineas) < 8:
+            err.append("no se pudieron leer los 8 bloques de GUION_V04.md")
+        for b, lin in zip([b for b in sb["bloques"] if b["id"] != "b8"], lineas):
+            if b["texto"] != lin:
+                err.append(f"{b['id']}: el texto no es literal de GUION_V04.md")
+    for p in planos:
+        txt = " ".join(str(p.get(k, "")) for k in ("accion", "texto_pantalla"))
+        if "Quijano" in txt:
+            if "Francisco Julián Olaya" not in txt or "José Antonio" in txt:
+                err.append(f"{p['id']}: identidad errónea: el registro con Quijano debe nombrar a «Francisco Julián Olaya» y no a «José Antonio»")
+        if re.search(r"discrepan", txt, re.I):
+            err.append(f"{p['id']}: «discrepan» sugiere varias fuentes; usar «La fecha exacta sigue en estudio»")
+        if p["id"] == "P16" and "La fecha exacta sigue en estudio" not in txt:
+            err.append("P16: falta «La fecha exacta sigue en estudio»")
+        if p["id"] == "P15" and "registro realista" not in txt:
+            err.append("P15: el rango debe atribuirse al «registro realista»")
+    p17 = [p for p in planos if p["id"] == "P17"]
+    if not p17 or p17[0]["f1"] - p17[0]["f0"] != 144 or p17[0]["entrada"]["fotogramas"] != 0:
+        err.append("P17: la tarjeta debe durar 144 fotogramas (6 s) sin fundido de entrada")
+    for paq in rc.get("paquetes", []):
+        for rid in paq["recursos"]:
+            if rid not in recs:
+                err.append(f"{paq['id']}: recurso {rid} inexistente")
+        if sorted(paq["orden_de_generacion"]) != sorted(paq["recursos"]):
+            err.append(f"{paq['id']}: el orden de generación no coincide con sus recursos")
+        for pid in paq["planos_de_prueba"]:
+            if pid not in {p["id"] for p in planos}:
+                err.append(f"{paq['id']}: plano de prueba {pid} inexistente")
     for par in est["pares_de_contraste"]:
         c = contraste(est["paleta"][par["texto"]], est["paleta"][par["fondo"]])
         if c < par["minimo"]:
@@ -111,6 +145,20 @@ def validar(est, sb, rc):
     if est["etiqueta_ia"]["tamano_px_1080p"] < 58 or est["etiqueta_ia"]["tamano_px_1080p"] > 64:
         err.append("la etiqueta de IA debe medir 58–64 px a 1080p")
     return err
+
+
+def zoom_max_uso(sb, rid):
+    z = [p["camara"]["zoom"][1] for p in sb["planos"] if rid in p["capas"]]
+    return max(z) if z else 1.0
+
+
+def ancho_minimo(sb, r):
+    """Ancho mínimo aceptable en px: cubre_px × zoom máximo de los planos que lo usan (hojas de referencia: el objetivo)."""
+    if r.get("ancho_min"):
+        return r["ancho_min"]
+    if r["cubre_px"] <= 0:
+        return r["ancho"]
+    return math.ceil(r["cubre_px"] * zoom_max_uso(sb, r["id"]))
 
 
 def seg(n, fps=24):
@@ -186,7 +234,7 @@ def md_prompts(est, rc):
     return "\n".join(L) + "\n"
 
 
-def md_lista(est, sb, rc):
+def md_lista(est, sb, rc):  # noqa
     sem = semillas(rc)
     usos = {}
     for p in sb["planos"]:
@@ -199,12 +247,12 @@ def md_lista(est, sb, rc):
          "## Criterios comunes de aceptación", ""]
     L += [f"{i}. {c}" for i, c in enumerate(rc["criterios_comunes"], 1)]
     L += ["", "## Recursos", "",
-          "| ID | Recurso | Tipo | Tamaño (px) | Alfa | z | Paralaje | Semilla | Planos | Carpeta Drive |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "| ID | Recurso | Tipo | Objetivo (px) | Ancho mínimo aceptable | Alfa | z | Paralaje | Semilla | Planos | Carpeta Drive |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     tot = 0
     for r in rc["recursos"]:
         carpeta = "04-personajes" if r["tipo"] == "personaje" else "05-escenarios"
-        L.append(f"| {r['id']} | {r['nombre']} | {r['tipo']} | {r['ancho']}×{r['alto']} | {'sí' if r['alfa'] else 'no'} | {r['z']} | {str(r['parallax']).replace('.', ',')} | {sem[r['id']]} | {', '.join(usos.get(r['id'], ['referencia']))} | {carpeta} |")
+        L.append(f"| {r['id']} | {r['nombre']} | {r['tipo']} | {r['ancho']}×{r['alto']} | {ancho_minimo(sb, r)} | {'sí' if r['alfa'] else 'no'} | {r['z']} | {str(r['parallax']).replace('.', ',')} | {sem[r['id']]} | {', '.join(usos.get(r['id'], ['referencia']))} | {carpeta} |")
         tot += r["ancho"] * r["alto"] * (4 if r["alfa"] else 3)
     L += ["", f"Total: **{len(rc['recursos'])} recursos**. Estimación **sin comprimir** ≈ {tot / 1e6:.0f} MB (los PNG pesan menos). Todo va a Drive; GitHub solo guarda datos y documentos.", "",
           "## Reglas de tamaño y cobertura (verificadas por el script)",
@@ -218,6 +266,81 @@ def md_lista(est, sb, rc):
           '{"id": "R-E01-L1", "herramienta": "", "version": "", "fecha": "", "parametros": {}, "semilla": 0,',
           ' "licencia_herramienta": "", "sha256": "", "aprobado_por_direccion": false, "observaciones": ""}',
           "```", ""]
+    return "\n".join(L) + "\n"
+
+
+def md_paquete(est, sb, rc):
+    paq = rc["paquetes"][0]
+    sem = semillas(rc)
+    recs = {r["id"]: r for r in rc["recursos"]}
+    L = [f"# {paq['id']} — {paq['nombre']}", "",
+         "> **Generado** por `tools/storyboard/generar_storyboard.py` desde `03-storyboard/datos/recursos.json`. **ChatGPT (dirección) genera y aprueba el arte;** Claude solo prepara especificaciones, instrucciones de integración y la verificación técnica. No se contrata ningún servicio, no se usa RunPod y no se instala nada en el servidor. Las 131 pruebas del repositorio verifican datos y scripts: **no equivalen a una verificación artística**.", "",
+         "## 1. Alcance",
+         f"Siete recursos: la hoja de modelo y las tres piezas 2.5D del protagonista **C01** (niño de 12 años, recreación interpretativa) y las tres capas del escenario **E05** (interior humilde con umbral y vela). Planos de prueba: {', '.join(paq['planos_de_prueba'])}.", "",
+         "Criterios provisionales aprobados por dirección (Orden 009): paleta (`estilo.json`), esquema de capas y etiqueta de recreación con IA. El rostro es **interpretativo**: se permiten rasgos parciales y expresivos (boca firme, un ojo con luz), **nunca** presentados como retrato auténtico. La noche, la vivienda y el vestuario son **ambientación interpretativa**, no hechos documentados.", "",
+         "## 2. Orden de generación y dependencias",
+         "1. `R-C01-A` hoja de modelo → **aprobación de dirección** (fija rasgos, vestuario y proporciones).",
+         "2. `R-E05-L1`, `R-E05-L2`, `R-E05-L3` (fondo, mesa y marco), con la luz de la vela a la derecha.",
+         "3. `R-C01-B`, `R-C01-D`, `R-C01-E` **usando la hoja aprobada como imagen de referencia** y la misma luz de E05.",
+         "4. Verificación técnica y previsualización (§6), y aprobación final.", "",
+         "## 3. Recursos, dimensiones y alfa",
+         "| ID | Recurso | Objetivo (px) | Ancho mínimo aceptable | Alfa | Archivo | Carpeta Drive |", "|---|---|---|---|---|---|---|"]
+    for rid in paq["orden_de_generacion"]:
+        r = recs[rid]
+        carpeta = "04-personajes" if r["tipo"] == "personaje" else "05-escenarios"
+        L.append(f"| {rid} | {r['nombre']} | {r['ancho']}×{r['alto']} | {ancho_minimo(sb, r)} | {'RGBA' if r['alfa'] else 'RGB opaco'} | `{rid}.png` | {carpeta} |")
+    L += ["",
+          "Reglas: PNG 8 bits sRGB; misma relación de aspecto que el objetivo (±1 %); si la herramienta entrega menos píxeles, se puede **ampliar con una herramienta gratuita y local** (registrándolo) siempre que el ancho final llegue al mínimo. Alfa real preferido; si la herramienta no lo ofrece, generar sobre **fondo plano `#FF00FF`** sin ese color en el sujeto y recortar. Bordes sin halo.", "",
+          "## 4. Prompts",
+          "Composición: `prompt = <sujeto>, <prompt global>`. Con herramientas sin campo de negativo, añadir al final «Avoid: » + el negativo global. La semilla solo aplica si la herramienta la admite; si no, se registra «no disponible» y se conserva el archivo aprobado con su hash.", "",
+          "**Prompt global**", "```", est["prompt_global"], "```", "**Negativo global**", "```", est["negativo_global"], "```", ""]
+    for rid in paq["orden_de_generacion"]:
+        r = recs[rid]
+        L += [f"### {rid} · {r['nombre']}", f"Tamaño objetivo {r['ancho']}×{r['alto']} · {'RGBA' if r['alfa'] else 'RGB opaco'} · semilla {sem[rid]}", "```", prompt_completo(est, r), "```", ""]
+    L += ["## 5. Integración 2.5D (Remotion, más adelante)",
+          "Orden de apilado (de lejos a cerca) y movimiento por plano. El desplazamiento de cada capa es `recorrido de cámara × paralaje`; solo zoom de acercamiento.", "",
+          "| Plano | Capas (lejos → cerca) | Zoom | Paneo (% ancho) |", "|---|---|---|---|"]
+    planos = {p["id"]: p for p in sb["planos"]}
+    for pid in paq["planos_de_prueba"]:
+        p = planos[pid]
+        capas = sorted((recs[c] for c in p["capas"]), key=lambda r: -r["z"])
+        L.append(f"| {pid} | " + " → ".join(f"{r['id']} (z {r['z']}, paralaje {str(r['parallax']).replace('.', ',')})" for r in capas) + f" | {p['camara']['zoom'][0]}→{p['camara']['zoom'][1]} | {p['camara']['pan_x_pct'][0]}→{p['camara']['pan_x_pct'][1]} |")
+    L += ["", "Anclaje (centro de la pieza sobre el lienzo de 1920×1080, en % ancho/alto) y tamaño de colocación (`cubre_px`):", "", "| Recurso | Anclaje | Ancho sobre el lienzo (px) |", "|---|---|---|"]
+    for rid in paq["orden_de_generacion"]:
+        r = recs[rid]
+        if r["cubre_px"] > 0:
+            a = r.get("anclaje_pct", [50, 50])
+            L.append(f"| {rid} | {a[0]} %, {a[1]} % | {r['cubre_px']} |")
+    L += ["",
+          "Reglas de integración:",
+          "- Las capas viven en Drive (`fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya`), no en GitHub; se descargan con `tools/drive.sh bajar` y se referencian por `staticFile` en la composición.",
+          "- Efectos por código, no en las imágenes: vela y parpadeo, bruma, polvo, grano, viñeta, etiqueta de IA (60 px), rótulos y subtítulos.",
+          "- Animación de C01: respiración ≤ 6 px, leve giro de cabeza y paralaje; sin sincronía labial. Cabeza (D), cuerpo (B) y manos (E) se mueven por separado; el punto de unión de cabeza y cuerpo debe quedar tapado por el cuello de la ruana.",
+          "- Continuidad: vela a la derecha, misma puerta y mismo vestuario que la hoja aprobada.", "",
+          "## 6. Verificación técnica y previsualización",
+          "Colocar los PNG como `<ID>.png` en una carpeta local (por ejemplo `entrega/PAQ-01/`) y ejecutar:",
+          "```bash", f"python3 -I tools/storyboard/verificar_paquete.py --paquete {paq['id']} --carpeta entrega/PAQ-01 --registro entrega/PAQ-01/registro.json", "```",
+          "Comprueba existencia, formato, dimensiones, alfa, recorte limpio y SHA-256, y escribe el registro. Previsualización de un plano (inicio y fin del movimiento de cámara) para revisión de dirección:",
+          "```bash", f"python3 -I tools/storyboard/verificar_paquete.py --paquete {paq['id']} --carpeta entrega/PAQ-01 --previsualizar P07 --salida entrega/PAQ-01/previa_P07.png", "```",
+          "La previsualización es una **comprobación de montaje**, no el render final; no sustituye la aprobación artística.", "",
+          "## 7. Criterios de aceptación",
+          "### Técnicos (automáticos)",
+          "1. Existe `<ID>.png`, PNG válido de 8 bits.",
+          "2. Dimensiones iguales al objetivo, o misma relación de aspecto (±1 %) con ancho ≥ mínimo aceptable.",
+          "3. Recursos con alfa: canal alfa real, ≥ 20 % de píxeles transparentes y ≤ 25 % de semitransparentes entre los no transparentes (sin halos); las piezas de personaje tienen las esquinas transparentes.",
+          "4. Recursos opacos: sin píxeles transparentes.",
+          "5. SHA-256 registrado; archivos ≤ 50 MB.", "",
+          "### Artísticos (los decide dirección)",
+          "1. Rostro interpretativo: rasgos parciales y expresivos permitidos, sin aspecto de retrato auténtico ni parecido con una persona real.",
+          "2. Vestuario y proporciones idénticos a la hoja aprobada en B, D y E; la luz de vela cae del mismo lado que en E05.",
+          "3. Sin texto, letras, marcas, símbolos heráldicos, armas, sangre ni anacronismos.",
+          "4. Paleta dentro de `estilo.json` (criterio provisional).",
+          "5. E05: sin personas; la vivienda es genérica y humilde, sin afirmar que sea la casa real; mesa y marco recortan limpio sobre el fondo.",
+          "6. Previsualización de P07, P09 y P10 sin bordes visibles ni cortes bruscos de luz.",
+          "7. Registro de herramienta, versión, fecha, parámetros, licencia y aprobador completo; aprobación expresa antes de subir a Drive con `aprobado_por_direccion` en el manifiesto.", "",
+          "## 8. Registro por recurso",
+          "```json", '{"id": "R-C01-A", "herramienta": "", "version": "", "fecha": "", "parametros": {}, "semilla": null,',
+          ' "licencia_herramienta": "", "ampliacion": "", "sha256": "", "aprobado_por_direccion": false, "observaciones": ""}', "```", ""]
     return "\n".join(L) + "\n"
 
 
@@ -298,13 +421,15 @@ def main():
     ap.add_argument("--comprobar", action="store_true")
     a = ap.parse_args()
     est, sb, rc = cargar("estilo.json"), cargar("storyboard_v04_p1.json"), cargar("recursos.json")
-    err = validar(est, sb, rc)
+    gpath = os.path.join(RAIZ, "02-guion", "GUION_V04.md")
+    guion = open(gpath, encoding="utf-8").read() if os.path.exists(gpath) else None
+    err = validar(est, sb, rc, guion)
     if err:
         print("ERRORES:"); [print(" -", e) for e in err]; return 1
     print(f"OK: {len(sb['planos'])} planos, {sb['total_fotogramas']} fotogramas, {len(rc['recursos'])} recursos, contrastes ≥ 7:1")
     if a.comprobar: return 0
     sbdir = os.path.join(RAIZ, "03-storyboard")
-    for nombre, txt in (("STORYBOARD_V04_P1.md", md_storyboard(est, sb, rc)), ("PROMPTS_RECURSOS.md", md_prompts(est, rc)), ("LISTA_RECURSOS.md", md_lista(est, sb, rc))):
+    for nombre, txt in (("STORYBOARD_V04_P1.md", md_storyboard(est, sb, rc)), ("PROMPTS_RECURSOS.md", md_prompts(est, rc)), ("LISTA_RECURSOS.md", md_lista(est, sb, rc)), ("PAQUETE_PRODUCCION_01.md", md_paquete(est, sb, rc))):
         with open(os.path.join(sbdir, nombre), "w", encoding="utf-8") as f: f.write(txt)
     hoja(est, sb, os.path.join(sbdir, "esquemas", "hoja_storyboard.png"))
     print("Documentos y esquema escritos en 03-storyboard/")

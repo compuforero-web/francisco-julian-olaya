@@ -307,7 +307,7 @@ esperar "animatic: variante ajustado sin --ajuste se rechaza" 1 python3 -I "$REP
 
 echo; echo "=== D. Storyboard y recursos visuales (Orden 008) ==="
 SB="$T/sb"; mkdir -p "$SB/tools/storyboard" "$SB/03-storyboard/datos" "$SB/03-storyboard/esquemas"
-cp "$REPO/tools/storyboard/generar_storyboard.py" "$SB/tools/storyboard/"; cp "$REPO"/03-storyboard/datos/*.json "$SB/03-storyboard/datos/"
+mkdir -p "$SB/02-guion"; cp "$REPO/02-guion/GUION_V04.md" "$SB/02-guion/"; cp "$REPO"/tools/storyboard/*.py "$SB/tools/storyboard/"; cp "$REPO"/03-storyboard/datos/*.json "$SB/03-storyboard/datos/"
 GS() { python3 -I "$SB/tools/storyboard/generar_storyboard.py" "$@"; }
 MUT() {  # MUT archivo "codigo python que modifica d"  (restaura el original después)
   cp "$SB/03-storyboard/datos/$1" "$SB/orig.json"
@@ -319,7 +319,7 @@ REST() { cp "$SB/orig.json" "$SB/03-storyboard/datos/$1"; }
 esperar "storyboard: datos del repositorio válidos (rc=0)" 0 GS --comprobar
 esperar "storyboard: genera documentos y esquema (rc=0)" 0 GS
 cond "storyboard: hoja de esquema PNG creada" test -s "$SB/03-storyboard/esquemas/hoja_storyboard.png"
-cond "storyboard: los tres documentos derivados del repositorio están al día" bash -c "for f in STORYBOARD_V04_P1.md PROMPTS_RECURSOS.md LISTA_RECURSOS.md; do cmp -s '$SB/03-storyboard/'\$f '$REPO/03-storyboard/'\$f || exit 1; done"
+cond "storyboard: los cuatro documentos derivados del repositorio están al día" bash -c "for f in STORYBOARD_V04_P1.md PROMPTS_RECURSOS.md LISTA_RECURSOS.md PAQUETE_PRODUCCION_01.md; do cmp -s '$SB/03-storyboard/'\$f '$REPO/03-storyboard/'\$f || exit 1; done"
 MUT storyboard_v04_p1.json "d['planos'][3]['f0']+=1"
 esperar "storyboard: hueco entre planos se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
 MUT storyboard_v04_p1.json "d['planos'][-1]['f1']=1400"
@@ -342,8 +342,53 @@ MUT estilo.json "d['paleta']['blanco_calido']='#777777'"
 esperar "estilo: contraste insuficiente de la etiqueta se rechaza (rc=1)" 1 GS --comprobar; REST estilo.json
 MUT estilo.json "d['etiqueta_ia']['tamano_px_1080p']=30"
 esperar "estilo: etiqueta de 30 px se rechaza (rc=1)" 1 GS --comprobar; REST estilo.json
+MUT storyboard_v04_p1.json "d['planos'][11]['accion']=d['planos'][11]['accion'].replace('Francisco Julián Olaya','José Antonio Olaya')"
+esperar "Orden 009: identidad errónea en P12 (padre en el registro) se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['bloques'][6]['texto']=d['bloques'][6]['texto'].replace('registro realista','registro')"
+esperar "Orden 009: b7 sin «realista» (no literal de V04) se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][15]['accion']=d['planos'][15]['accion'].replace('La fecha exacta sigue en estudio','Fuentes secundarias discrepan')"
+esperar "Orden 009: P16 con «discrepan» en plural se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][16]['entrada']={'tipo':'Fundido desde negro','fotogramas':12}"
+esperar "Orden 009: P17 con fundido de entrada se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][14]['texto_pantalla']='Rango atribuido (H01) + subtítulo'; d['planos'][14]['accion']='Línea resaltada: teniente'"
+esperar "Orden 009: rango sin atribuir al «registro realista» se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+PQ="$T/paq"; mkdir -p "$PQ"
+python3 -I - "$SB" "$PQ" <<'PYEOF'
+import json, sys
+from PIL import Image, ImageDraw
+sb, out = sys.argv[1], sys.argv[2]
+rc = json.load(open(sb + "/03-storyboard/datos/recursos.json"))
+for r in rc["recursos"]:
+    if r["id"] not in rc["paquetes"][0]["recursos"]: continue
+    w, h = r["ancho"], r["alto"]
+    if r["alfa"]:
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).rectangle([w*0.3, h*0.3, w*0.7, h*0.9], fill=(120, 80, 50, 255))
+    else:
+        im = Image.new("RGB", (w, h), (40, 50, 70))
+    im.save(out + "/" + r["id"] + ".png")
+PYEOF
+VP() { python3 -I "$SB/tools/storyboard/verificar_paquete.py" --paquete PAQ-01 "$@"; }
+esperar "paquete PAQ-01 sintético supera la verificación técnica (rc=0)" 0 VP --carpeta "$PQ" --registro "$PQ/reg.json"
+cond "paquete: el registro tiene 7 recursos con SHA-256 y sin aprobar" python3 -c "
+import json,sys; d=json.load(open('$PQ/reg.json')); sys.exit(0 if len(d['recursos'])==7 and all(len(r['sha256'])==64 and r['aprobado_por_direccion'] is False for r in d['recursos']) else 1)"
+esperar "paquete: previsualización de P07 (rc=0)" 0 VP --carpeta "$PQ" --previsualizar P07 --salida "$PQ/p07.png"
+cond "paquete: la previsualización existe" test -s "$PQ/p07.png"
+rm "$PQ/R-E05-L1.png"
+esperar "paquete: falta un recurso se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+python3 -I -c "
+from PIL import Image; Image.new('RGB',(3200,1800),(40,50,70)).save('$PQ/R-E05-L1.png')
+Image.new('RGB',(1200,675),(40,50,70)).save('$PQ/R-E05-L1_pequeno.png')"
+cp "$PQ/R-E05-L1_pequeno.png" "$PQ/R-E05-L1.png"
+esperar "paquete: ancho inferior al mínimo se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+python3 -I -c "
+from PIL import Image; Image.new('RGB',(3200,1800),(40,50,70)).save('$PQ/R-E05-L1.png')
+Image.new('RGB',(2048,3072),(200,0,200)).save('$PQ/R-C01-B.png')"
+esperar "paquete: personaje sin alfa (fondo sin recortar) se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+python3 -I -c "
+from PIL import Image; Image.new('RGBA',(3200,1800),(40,50,70,255)).save('$PQ/R-E05-L2.png')"
+esperar "paquete: capa con alfa totalmente opaca se rechaza (rc=1)" 1 VP --carpeta "$PQ"
 esperar "storyboard: tras restaurar vuelve a ser válido (rc=0)" 0 GS --comprobar
-cond "drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh" bash -c "grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/drive.py' && grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/pruebas/drive_real.sh' && ! grep -q 'GLOBALT_ROBOTICS/francisco-julian-olaya' '$REPO/tools/drive.py' '$REPO/tools/pruebas/drive_real.sh' '$REPO/00-direccion/DRIVE.md' '$REPO/MANIFIESTO_ASSETS.json'"
+cond "drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh" bash -c "grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/drive.py' && grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/pruebas/drive_real.sh' && ! grep -q 'GLOBALT_ROBOTICS/francisco-julian-olaya' '$REPO/tools/drive.py' '$REPO/tools/pruebas/drive_real.sh'  '$REPO/MANIFIESTO_ASSETS.json'"
 
 echo; echo "RESUMEN: $PASS pasaron, $FAIL fallaron"
 [ "$FAIL" = 0 ]

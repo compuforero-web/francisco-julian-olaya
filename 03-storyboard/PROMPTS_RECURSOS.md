@@ -210,21 +210,21 @@ paved square ground with benches and leafy trees in warm golden light, no people
 - Tipo: personaje · 3072×2048 px · RGB · semilla **8160026** · profundidad z=0 · paralaje 0,0
 - Prompt:
 ```
-character model sheet of a 12-year-old rural boy of early 19th century New Granada, simple undyed cotton shirt, rough wool poncho, rolled trousers, bare or rope-sandal feet; three views: back, three-quarter back, side; faces obscured by hat brim and shadow; neutral grey background, historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness
+character model sheet of a 12-year-old rural boy of early 19th century New Granada, simple undyed cotton shirt, rough wool poncho, rolled trousers, bare feet or rope sandals; three views (back, three-quarter, side); stylized painterly face with a few expressive features (firm closed mouth, serious eyes) partly shaded by a straw hat brim, clearly an interpretive illustration and not a likeness; neutral flat grey background, historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness
 ```
 
 ### R-C01-B · Niño tres cuartos de espalda, cuerpo completo
 - Tipo: personaje · 2048×3072 px · RGBA · semilla **8160027** · profundidad z=25 · paralaje 0,6
 - Prompt:
 ```
-12-year-old rural boy seen three-quarter from behind, undyed cotton shirt, rough wool poncho, rolled trousers, face in shadow, candle light from the side, transparent background, historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness
+12-year-old rural boy seen three-quarter from behind, face partly turned toward the candle so only a stylized hint of cheek and jaw is visible, undyed cotton shirt, rough wool poncho, rolled trousers, candle light from the side, transparent background, historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness
 ```
 
-### R-C01-D · Cabeza y hombros tres cuartos, rostro en sombra
+### R-C01-D · Cabeza y hombros tres cuartos, rostro interpretativo parcialmente iluminado
 - Tipo: personaje · 2048×2048 px · RGBA · semilla **8160028** · profundidad z=25 · paralaje 0,6
 - Prompt:
 ```
-head and shoulders of a 12-year-old rural boy in three-quarter view, firm closed mouth, eyes in deep shadow, straw hat brim shading the upper face, candle rim light, transparent background, historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness
+head and shoulders of a 12-year-old rural boy in three-quarter view, stylized painterly face partially lit with a few expressive features (firm closed mouth, one eye catching the candlelight), straw hat brim shading the upper face, candle rim light, interpretive illustration and not a likeness, transparent background, historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness
 ```
 
 ### R-C01-E · Manos apretadas

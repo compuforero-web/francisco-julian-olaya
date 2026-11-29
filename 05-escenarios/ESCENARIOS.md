@@ -1,7 +1,7 @@
 # Escenarios — Orden 008
 
 **Estado:** diseño conceptual, propuesta pendiente de aprobación. Sin imágenes generadas. Datos: `03-storyboard/datos/recursos.json`; capas, tamaños y prompts en `03-storyboard/LISTA_RECURSOS.md` y `PROMPTS_RECURSOS.md`.
-Principio: **históricamente prudentes**. Ningún escenario reproduce un edificio real ni se afirma que sea La Mesa de 1816; las fuentes leídas no describen lugares (supuestos V-02, V-03, V-05, V-07 en `BIBLIA_VISUAL.md` §7).
+Principio: **históricamente prudentes**. La noche, la vivienda humilde y los objetos son **ambientación interpretativa**, no hechos documentados (Orden 009). El escenario E05 forma parte del primer paquete de arte (`PAQUETE_PRODUCCION_01.md`). Ningún escenario reproduce un edificio real ni se afirma que sea La Mesa de 1816; las fuentes leídas no describen lugares (supuestos V-02, V-03, V-05, V-07 en `BIBLIA_VISUAL.md` §7).
 
 | ID | Escenario | Tiempo | Planos | Descripción | Capas (z: lejos→cerca) | Prudencia |
 |---|---|---|---|---|---|---|

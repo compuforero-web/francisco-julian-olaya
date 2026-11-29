@@ -76,7 +76,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | En pantalla | Subtítulo de la locución (V04, b2) |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | Muro y puerta de E04 reaparecen en P08. |
-| Prudencia histórica | La persecución se muestra solo con sombras; no se identifica lugar. |
+| Prudencia histórica | La persecución se muestra solo con sombras; no se identifica lugar. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
 ### P05 · fotogramas 282–354 (72 f = 3,00 s) · Plano medio
 
@@ -92,7 +92,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | En pantalla | Rótulo opcional «José Antonio Olaya» (pendiente de aprobación) + subtítulo |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | C02 siempre de espaldas o en contraluz; mismo umbral que P07, P09 y P10. |
-| Prudencia histórica | Edad y aspecto del padre no constan en fuentes: figura adulta genérica; sin rango ni armas. |
+| Prudencia histórica | Edad y aspecto del padre no constan en fuentes: figura adulta genérica; sin rango ni armas. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
 ## Bloque b3 · 14,75–22,5 s
 
@@ -128,7 +128,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | En pantalla | Subtítulo de la locución (V04, b3) |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | Vestuario C01 fijo (ficha 04-personajes); misma vela y puerta que P05. |
-| Prudencia histórica | «Apenas doce años» es atribución de Arias (H02): el plano no afirma rasgos ni rostro auténtico. |
+| Prudencia histórica | «Apenas doce años» es atribución de Arias (H02): el plano no afirma rasgos ni rostro auténtico. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
 ## Bloque b4 · 22,5–30,75 s
 
@@ -148,7 +148,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | En pantalla | Subtítulo de la locución (V04, b4) |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | Misma puerta y muro que P04; autoridades siempre fuera de la casa. |
-| Prudencia histórica | Sin presencia materna ni de otros familiares. |
+| Prudencia histórica | Sin presencia materna ni de otros familiares. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
 ### P09 · fotogramas 606–690 (84 f = 3,50 s) · Primer plano
 
@@ -164,7 +164,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | En pantalla | Subtítulo de la locución (V04, b4) |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | Mismas ropa y vela que P07. |
-| Prudencia histórica | No se inventan palabras ni gestos de desafío específicos; «se negó» se narra por locución. |
+| Prudencia histórica | No se inventan palabras ni gestos de desafío específicos; «se negó» se narra por locución. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
 ### P10 · fotogramas 690–738 (48 f = 2,00 s) · Plano general interior
 
@@ -180,7 +180,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | En pantalla | Rótulo «según ese relato» (H02) + subtítulo |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | Cierra la secuencia de E05; la vela vuelve a quedar fija. |
-| Prudencia histórica | No se muestra ni se sugiere el escondite: el relato no lo precisa. |
+| Prudencia histórica | No se muestra ni se sugiere el escondite: el relato no lo precisa. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
 ## Bloque b5 · 30,75–40,25 s
 
@@ -207,16 +207,16 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Campo | Detalle |
 |---|---|
 | Escenario / personajes | E06 · — |
-| Acción | Sobre el papel se escriben, en tipografía por código, «José Antonio Olaya · Andrés Quijano» y «7 de octubre de 1816», con sobriedad. |
+| Acción | Sobre el papel se escriben, en tipografía por código, «Francisco Julián Olaya · Andrés Quijano» y «7 de octubre de 1816», con sobriedad. |
 | Ángulo | Frontal al papel |
 | Cámara | Acercamiento lento; zoom 1,05→1,15; paneo 0→0 % del ancho |
 | Capas 2.5D | R-E06-D02, R-E06-D01 |
 | Luz | Ventana lateral, cálida |
 | Entrada | Fundido encadenado (12 f) |
-| En pantalla | Nombres y fecha tal como constan en V04 y H01 + subtítulo |
+| En pantalla | Nombres y fecha del registro realista (H01; el padre no figura como ejecutado en este registro) + subtítulo |
 | Etiqueta de IA | visible (60 px) |
 | Continuidad | El papel de P11 recibe el texto sin cambiar de encuadre. |
-| Prudencia histórica | La fecha es «registrada»: la discrepancia se trata en P16. No se muestra la ejecución. |
+| Prudencia histórica | Identidad corregida (Orden 009): el registro nombra a Francisco Julián Olaya y a Andrés Quijano. La fecha es «registrada»: la discrepancia se trata en P16. No se muestra la ejecución. |
 
 ### P13 · fotogramas 906–966 (60 f = 2,50 s) · Plano general
 
@@ -256,7 +256,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 
 ## Bloque b7 · 44–54 s
 
-> El registro lo presenta como teniente. Su trayectoria militar y la fecha exacta de su muerte siguen en discusión.
+> El registro realista lo presenta como teniente. Su trayectoria militar y la fecha exacta de su muerte siguen en discusión.
 
 ### P15 · fotogramas 1056–1152 (96 f = 4,00 s) · Plano detalle
 
@@ -279,16 +279,16 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Campo | Detalle |
 |---|---|
 | Escenario / personajes | E06 · — |
-| Acción | Dos hojas superpuestas: «Fecha registrada: 7 de octubre de 1816» y «Fuentes secundarias discrepan», con un signo de interrogación tipográfico. |
+| Acción | Dos hojas superpuestas: «Fecha registrada: 7 de octubre de 1816» y «La fecha exacta sigue en estudio», con un signo de interrogación tipográfico. |
 | Ángulo | Cenital |
 | Cámara | Traslación muy lenta; zoom 1,05→1,1; paneo 0→2 % del ancho |
 | Capas 2.5D | R-E06-D02, R-E06-D01 |
 | Luz | Ventana lateral, más fría |
 | Entrada | Fundido encadenado (12 f) |
-| En pantalla | Rótulos de discusión (H01, H02) + subtítulo |
+| En pantalla | Rótulos «Fecha registrada» y «La fecha exacta sigue en estudio» (H01, H02) + subtítulo |
 | Etiqueta de IA | visible (60 px) |
-| Continuidad | Cierra la secuencia documental; salida a negro de 12 fotogramas antes de la tarjeta. |
-| Prudencia histórica | No se resuelve la discrepancia por conjetura (dictamen). |
+| Continuidad | Cierra la secuencia documental; sin salida a negro: la tarjeta entra con corte seco. |
+| Prudencia histórica | Solo consta una contradicción interna en Arias (H02): no se habla de fuentes en plural. No se resuelve la discrepancia por conjetura (dictamen). |
 
 ## Bloque b8 · 54–60 s
 
@@ -299,12 +299,12 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Campo | Detalle |
 |---|---|
 | Escenario / personajes | E09 · — |
-| Acción | Tarjeta de fuentes y crédito «Una producción de GLOBALT EU», sin locución, generada por código. |
+| Acción | Tarjeta de fuentes y crédito «Una producción de GLOBALT EU», sin locución, generada por código. Seis segundos completos (144 f) legibles, sin fundidos. |
 | Ángulo | Frontal |
 | Cámara | Estática; zoom 1,0→1,0; paneo 0→0 % del ancho |
 | Capas 2.5D | solo código (tipografía) |
 | Luz | Fondo negro cálido |
-| Entrada | Fundido desde negro (12 f) |
+| Entrada | Corte seco (tarjeta legible desde el primer fotograma) |
 | En pantalla | FUENTES HISTÓRICAS / Academia Colombiana de Historia (Boletines 222 y 248) / Banco de la República / Alcaldía de La Mesa / Una producción de GLOBALT EU |
 | Etiqueta de IA | oculta |
 | Continuidad | Tipografía y tamaños de la variante A (D-021): fuentes ≥ 58 px, crédito ≥ 84 px. |

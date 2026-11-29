@@ -1,105 +1,681 @@
 {
-  "version": 1,
-  "orden": "008",
-  "estado": "propuesta_sin_generar",
-  "nota": "Ningún recurso ha sido generado. Prompts, semillas y criterios son una especificación reproducible; la herramienta de generación, su licencia y la aprobación de dirección están pendientes (no se contratan servicios ni se usa RunPod).",
-  "formato_entrega": "PNG 8 bits (RGBA cuando hay alfa), sRGB, sin metadatos personales; archivos pesados solo en Drive: fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya, carpetas 04-personajes y 05-escenarios, con SHA-256 en MANIFIESTO_ASSETS.json.",
-  "criterios_comunes": [
-    "Sin texto, letras, firmas, marcas de agua ni logotipos dentro de la imagen.",
-    "Sin rostros nítidos ni parecido con una persona real concreta.",
-    "Sin violencia explícita, sangre, armas disparadas ni símbolos heráldicos inventados.",
-    "Paleta dentro de la definida en estilo.json (desviación revisada a ojo por dirección).",
-    "Densidad de píxeles ≥ zoom máximo de los planos que la usan (verificada por tools/storyboard/validar_storyboard.py).",
-    "Capas con alfa: bordes limpios, sin halos; el recorte se revisa sobre fondo de contraste.",
-    "Registro de herramienta, versión, fecha, parámetros, semilla y licencia antes de aprobar.",
-    "Aprobación de dirección antes de pasar a producción definitiva (CLAUDE.md)."
-  ],
-  "escenarios": [
-    {"id": "E01", "nombre": "Ladera andina al amanecer", "tiempo": "1816 (ambientación)", "planos": ["P01"]},
-    {"id": "E02", "nombre": "Calle de pueblo genérica", "tiempo": "1816 (ambientación)", "planos": ["P02"]},
-    {"id": "E03", "nombre": "Camino rural al crepúsculo", "tiempo": "1816 (ambientación)", "planos": ["P03"]},
-    {"id": "E04", "nombre": "Muro y puerta de noche con antorchas", "tiempo": "1816 (ambientación)", "planos": ["P04", "P08"]},
-    {"id": "E05", "nombre": "Interior humilde con umbral y vela", "tiempo": "1816 (ambientación)", "planos": ["P05", "P07", "P09", "P10"]},
-    {"id": "E06", "nombre": "Mesa de escribanía con documento recreado", "tiempo": "1816 y epílogo documental", "planos": ["P06", "P11", "P12", "P15", "P16"]},
-    {"id": "E07", "nombre": "Plaza vacía al amanecer", "tiempo": "1816 (ambientación)", "planos": ["P13"]},
-    {"id": "E08", "nombre": "Plaza contemporánea", "tiempo": "Hoy", "planos": ["P14"]},
-    {"id": "E09", "nombre": "Tarjeta de fuentes y créditos (código)", "tiempo": "Tarjeta", "planos": ["P17"]}
-  ],
-  "personajes": [
-    {"id": "C01", "nombre": "Francisco Julián Olaya, 12 años (recreación interpretativa)", "planos": ["P07", "P09"]},
-    {"id": "C02", "nombre": "José Antonio Olaya (figura adulta genérica, de espaldas)", "planos": ["P05"]},
-    {"id": "C03", "nombre": "Autoridades realistas (siluetas anónimas)", "planos": ["P03", "P04", "P08"]},
-    {"id": "C04", "nombre": "Mano de escribano (anónima)", "planos": ["P06", "P11"]},
-    {"id": "C05", "nombre": "Pobladores actuales (siluetas)", "planos": ["P14"]}
-  ],
-  "recursos": [
-    {"id": "R-E01-L1", "tipo": "fondo", "escenario": "E01", "nombre": "Cielo y bruma de amanecer", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.10, "z": 100, "cubre_px": 2112,
-     "sujeto": "wide dawn sky over an Andean valley, cold blue mist, soft pale gold on the horizon, no sun disc, no birds"},
-    {"id": "R-E01-L2", "tipo": "capa", "escenario": "E01", "nombre": "Cordillera lejana", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.25, "z": 80, "cubre_px": 2112,
-     "sujeto": "distant layered mountain ridges in blue haze, transparent sky, atmospheric perspective"},
-    {"id": "R-E01-L3", "tipo": "capa", "escenario": "E01", "nombre": "Ladera con tejados lejanos", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.50, "z": 50, "cubre_px": 2112,
-     "sujeto": "green hillside with a small distant cluster of clay-tile roofs and one thin chimney smoke, no identifiable landmark, transparent sky"},
-    {"id": "R-E01-L4", "tipo": "capa", "escenario": "E01", "nombre": "Vegetación de primer plano", "ancho": 3840, "alto": 2160, "alfa": true, "borde": true, "parallax": 1.00, "z": 10, "cubre_px": 2304,
-     "sujeto": "dark foreground grasses and shrubs framing the lower edge and corners, transparent center, soft dew highlights"},
-    {"id": "R-E02-L1", "tipo": "fondo", "escenario": "E02", "nombre": "Cielo de mañana a media tarde (gradiente cálido)", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.10, "z": 100, "cubre_px": 2112,
-     "sujeto": "calm sky with thin clouds, warm ochre light on the horizon"},
-    {"id": "R-E02-L2", "tipo": "capa", "escenario": "E02", "nombre": "Fachadas del fondo", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.35, "z": 70, "cubre_px": 2112,
-     "sujeto": "far end of a village street with whitewashed adobe houses and clay tile roofs, closed wooden doors, no signs, no people, transparent sky"},
-    {"id": "R-E02-L3", "tipo": "capa", "escenario": "E02", "nombre": "Calle y casas del plano medio", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.60, "z": 40, "cubre_px": 2112,
-     "sujeto": "empty cobbled village street in the middle distance, adobe walls with wooden balconies, long soft shadows, no signs, no people, transparent sky"},
-    {"id": "R-E02-L4", "tipo": "capa", "escenario": "E02", "nombre": "Muro de primer plano", "ancho": 3840, "alto": 2160, "alfa": true, "borde": true, "parallax": 1.00, "z": 10, "cubre_px": 2304,
-     "sujeto": "rough whitewashed wall corner and a wooden door frame at the lower left foreground, transparent elsewhere"},
-    {"id": "R-E03-L1", "tipo": "fondo", "escenario": "E03", "nombre": "Cielo de crepúsculo", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.10, "z": 100, "cubre_px": 2112,
-     "sujeto": "dusk sky, ochre to deep blue gradient, low heavy clouds"},
-    {"id": "R-E03-L2", "tipo": "capa", "escenario": "E03", "nombre": "Colinas del crepúsculo", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.30, "z": 70, "cubre_px": 2112,
-     "sujeto": "rolling Andean hills in dusk haze, dark green and blue, transparent sky"},
-    {"id": "R-E03-L3", "tipo": "capa", "escenario": "E03", "nombre": "Camino de tierra", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.60, "z": 30, "cubre_px": 2112,
-     "sujeto": "winding dirt road between low stone walls and scrub, empty, receding to the distance, transparent sky"},
-    {"id": "R-E04-L1", "tipo": "fondo", "escenario": "E04", "nombre": "Muro de adobe nocturno", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.20, "z": 80, "cubre_px": 2112,
-     "sujeto": "night view of a rough adobe wall in deep blue shadow, textured plaster, empty, lit only faintly from the left"},
-    {"id": "R-E04-L2", "tipo": "capa", "escenario": "E04", "nombre": "Puerta de madera", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.60, "z": 40, "cubre_px": 2112,
-     "sujeto": "heavy wooden door in a stone and adobe frame, closed, night, transparent surroundings for compositing"},
-    {"id": "R-E05-L1", "tipo": "fondo", "escenario": "E05", "nombre": "Interior de casa humilde (fondo)", "ancho": 3200, "alto": 1800, "alfa": false, "borde": true, "parallax": 0.20, "z": 80, "cubre_px": 2112,
-     "sujeto": "interior of a humble rural house at night, plastered adobe wall, small wooden shelf with simple clay pots, warm candle glow spilling from the right, dark blue shadows"},
-    {"id": "R-E05-L2", "tipo": "capa", "escenario": "E05", "nombre": "Mesa y objetos domésticos", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.50, "z": 40, "cubre_px": 2112,
-     "sujeto": "rustic wooden table with a single lit candle in a clay holder and a clay cup, simple stool, transparent background"},
-    {"id": "R-E05-L3", "tipo": "capa", "escenario": "E05", "nombre": "Marco de puerta de primer plano", "ancho": 3840, "alto": 2160, "alfa": true, "borde": true, "parallax": 1.00, "z": 10, "cubre_px": 2304,
-     "sujeto": "dark rough wooden door frame and edge of an open door in the foreground, night blue darkness, transparent center"},
-    {"id": "R-E06-D01", "tipo": "documento", "escenario": "E06", "nombre": "Hoja recreada sin texto", "ancho": 3840, "alto": 2160, "alfa": false, "borde": true, "parallax": 0.50, "z": 30, "cubre_px": 2112,
-     "sujeto": "top-down view of an aged cream laid paper sheet filling the frame, faint horizontal ruled lines and soft fold creases, no writing, no letters, no seals, no emblems"},
-    {"id": "R-E06-D02", "tipo": "fondo", "escenario": "E06", "nombre": "Mesa de madera con tintero", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.10, "z": 90, "cubre_px": 2112,
-     "sujeto": "top-down view of dark worn wooden desk with an inkwell and a quill pen at the edges, warm side light from a window, empty center"},
-    {"id": "R-E06-D03", "tipo": "capa", "escenario": "E06", "nombre": "Mano anónima con pluma", "ancho": 2048, "alto": 1024, "alfa": true, "borde": false, "parallax": 0.80, "z": 20, "cubre_px": 640,
-     "sujeto": "anonymous adult hand in a plain linen sleeve holding a quill pen, seen from above, transparent background, no ring, no insignia"},
-    {"id": "R-E07-L1", "tipo": "fondo", "escenario": "E07", "nombre": "Cielo frío de amanecer", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.10, "z": 100, "cubre_px": 2112,
-     "sujeto": "cold pale dawn sky with low mist, pale gold at the horizon"},
-    {"id": "R-E07-L2", "tipo": "capa", "escenario": "E07", "nombre": "Fachadas alrededor de la plaza", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.35, "z": 60, "cubre_px": 2112,
-     "sujeto": "plain whitewashed adobe buildings with clay tile roofs surrounding a square, shuttered windows, no signs, no people, transparent sky"},
-    {"id": "R-E07-L3", "tipo": "capa", "escenario": "E07", "nombre": "Suelo de plaza vacío", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.70, "z": 20, "cubre_px": 2112,
-     "sujeto": "empty stone-paved village square ground in morning mist, completely empty, no objects, no structures, transparent upper area"},
-    {"id": "R-E08-L1", "tipo": "fondo", "escenario": "E08", "nombre": "Cielo de tarde dorada", "ancho": 2880, "alto": 1620, "alfa": false, "borde": true, "parallax": 0.10, "z": 100, "cubre_px": 2112,
-     "sujeto": "warm golden late-afternoon sky with soft clouds"},
-    {"id": "R-E08-L2", "tipo": "capa", "escenario": "E08", "nombre": "Edificios de la plaza actual", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.35, "z": 60, "cubre_px": 2112,
-     "sujeto": "contemporary small-town Colombian main square buildings in warm light, trees, no legible signs, no logos, no specific monument, transparent sky"},
-    {"id": "R-E08-L3", "tipo": "capa", "escenario": "E08", "nombre": "Suelo y árboles de la plaza actual", "ancho": 3200, "alto": 1800, "alfa": true, "borde": true, "parallax": 0.70, "z": 20, "cubre_px": 2112,
-     "sujeto": "paved square ground with benches and leafy trees in warm golden light, no people, no signs, transparent upper area"},
-    {"id": "R-C01-A", "tipo": "personaje", "personaje": "C01", "nombre": "Hoja de modelo del niño (referencia, no se anima)", "ancho": 3072, "alto": 2048, "alfa": false, "borde": false, "parallax": 0.0, "z": 0, "cubre_px": 0,
-     "sujeto": "character model sheet of a 12-year-old rural boy of early 19th century New Granada, simple undyed cotton shirt, rough wool poncho, rolled trousers, bare or rope-sandal feet; three views: back, three-quarter back, side; faces obscured by hat brim and shadow; neutral grey background"},
-    {"id": "R-C01-B", "tipo": "personaje", "personaje": "C01", "nombre": "Niño tres cuartos de espalda, cuerpo completo", "ancho": 2048, "alto": 3072, "alfa": true, "borde": false, "parallax": 0.60, "z": 25, "cubre_px": 700,
-     "sujeto": "12-year-old rural boy seen three-quarter from behind, undyed cotton shirt, rough wool poncho, rolled trousers, face in shadow, candle light from the side, transparent background"},
-    {"id": "R-C01-D", "tipo": "personaje", "personaje": "C01", "nombre": "Cabeza y hombros tres cuartos, rostro en sombra", "ancho": 2048, "alto": 2048, "alfa": true, "borde": false, "parallax": 0.60, "z": 25, "cubre_px": 900,
-     "sujeto": "head and shoulders of a 12-year-old rural boy in three-quarter view, firm closed mouth, eyes in deep shadow, straw hat brim shading the upper face, candle rim light, transparent background"},
-    {"id": "R-C01-E", "tipo": "personaje", "personaje": "C01", "nombre": "Manos apretadas", "ancho": 2048, "alto": 1024, "alfa": true, "borde": false, "parallax": 0.70, "z": 20, "cubre_px": 600,
-     "sujeto": "a boy's clasped small hands tightly together, undyed cotton sleeves, candle rim light, transparent background"},
-    {"id": "R-C02-A", "tipo": "personaje", "personaje": "C02", "nombre": "Hoja de modelo del padre (referencia)", "ancho": 3072, "alto": 2048, "alfa": false, "borde": false, "parallax": 0.0, "z": 0, "cubre_px": 0,
-     "sujeto": "character model sheet of an anonymous adult rural man of early 19th century New Granada, wool poncho, wide-brim hat, work trousers; back and side views only; no face; neutral grey background; no rank markings, no weapons"},
-    {"id": "R-C02-B", "tipo": "personaje", "personaje": "C02", "nombre": "Hombre adulto de espaldas en contraluz", "ancho": 2048, "alto": 3072, "alfa": true, "borde": false, "parallax": 0.60, "z": 25, "cubre_px": 760,
-     "sujeto": "adult rural man seen from behind in backlight, wool poncho, wide-brim hat, standing at a doorway, no face visible, no weapons, no rank markings, transparent background"},
-    {"id": "R-C03-A", "tipo": "personaje", "personaje": "C03", "nombre": "Siluetas de autoridades junto a la puerta", "ancho": 3072, "alto": 2048, "alfa": true, "borde": false, "parallax": 0.55, "z": 35, "cubre_px": 1400,
-     "sujeto": "three anonymous adult figures as flat dark silhouettes cast by torchlight, long shadows, no uniform details, no insignia, no weapons, no faces, transparent background"},
-    {"id": "R-C03-B", "tipo": "personaje", "personaje": "C03", "nombre": "Jinetes lejanos en silueta", "ancho": 3072, "alto": 1536, "alfa": true, "borde": false, "parallax": 0.30, "z": 60, "cubre_px": 1200,
-     "sujeto": "small group of distant riders on a road as dark silhouettes against dusk haze, no flags, no uniform details, no insignia, no weapons, transparent background"},
-    {"id": "R-C05-A", "tipo": "personaje", "personaje": "C05", "nombre": "Pobladores actuales en silueta", "ancho": 3072, "alto": 2048, "alfa": true, "borde": false, "parallax": 0.60, "z": 30, "cubre_px": 1500,
-     "sujeto": "a few contemporary townspeople walking across a square as soft warm silhouettes in golden light, casual modern clothes, no faces, no logos, transparent background"}
-  ]
+ "version": 1,
+ "orden": "008",
+ "estado": "propuesta_sin_generar",
+ "nota": "Ningún recurso ha sido generado. Prompts, semillas y criterios son una especificación reproducible; la herramienta de generación, su licencia y la aprobación de dirección están pendientes (no se contratan servicios ni se usa RunPod).",
+ "formato_entrega": "PNG 8 bits (RGBA cuando hay alfa), sRGB, sin metadatos personales; archivos pesados solo en Drive: fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya, carpetas 04-personajes y 05-escenarios, con SHA-256 en MANIFIESTO_ASSETS.json.",
+ "criterios_comunes": [
+  "Sin texto, letras, firmas, marcas de agua ni logotipos dentro de la imagen.",
+  "Rostros estilizados e interpretativos: se permiten rasgos parciales y expresivos (boca firme, un ojo con luz), nunca presentados como retrato auténtico ni con parecido a una persona real concreta.",
+  "Sin violencia explícita, sangre, armas disparadas ni símbolos heráldicos inventados.",
+  "Paleta dentro de la definida en estilo.json (desviación revisada a ojo por dirección).",
+  "Densidad de píxeles ≥ zoom máximo de los planos que la usan (verificada por tools/storyboard/validar_storyboard.py).",
+  "Capas con alfa: bordes limpios, sin halos; el recorte se revisa sobre fondo de contraste.",
+  "Registro de herramienta, versión, fecha, parámetros, semilla y licencia antes de aprobar.",
+  "Aprobación de dirección antes de pasar a producción definitiva (CLAUDE.md)."
+ ],
+ "escenarios": [
+  {
+   "id": "E01",
+   "nombre": "Ladera andina al amanecer",
+   "tiempo": "1816 (ambientación)",
+   "planos": [
+    "P01"
+   ]
+  },
+  {
+   "id": "E02",
+   "nombre": "Calle de pueblo genérica",
+   "tiempo": "1816 (ambientación)",
+   "planos": [
+    "P02"
+   ]
+  },
+  {
+   "id": "E03",
+   "nombre": "Camino rural al crepúsculo",
+   "tiempo": "1816 (ambientación)",
+   "planos": [
+    "P03"
+   ]
+  },
+  {
+   "id": "E04",
+   "nombre": "Muro y puerta de noche con antorchas",
+   "tiempo": "1816 (ambientación)",
+   "planos": [
+    "P04",
+    "P08"
+   ]
+  },
+  {
+   "id": "E05",
+   "nombre": "Interior humilde con umbral y vela",
+   "tiempo": "1816 (ambientación)",
+   "planos": [
+    "P05",
+    "P07",
+    "P09",
+    "P10"
+   ]
+  },
+  {
+   "id": "E06",
+   "nombre": "Mesa de escribanía con documento recreado",
+   "tiempo": "1816 y epílogo documental",
+   "planos": [
+    "P06",
+    "P11",
+    "P12",
+    "P15",
+    "P16"
+   ]
+  },
+  {
+   "id": "E07",
+   "nombre": "Plaza vacía al amanecer",
+   "tiempo": "1816 (ambientación)",
+   "planos": [
+    "P13"
+   ]
+  },
+  {
+   "id": "E08",
+   "nombre": "Plaza contemporánea",
+   "tiempo": "Hoy",
+   "planos": [
+    "P14"
+   ]
+  },
+  {
+   "id": "E09",
+   "nombre": "Tarjeta de fuentes y créditos (código)",
+   "tiempo": "Tarjeta",
+   "planos": [
+    "P17"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "id": "C01",
+   "nombre": "Francisco Julián Olaya, 12 años (recreación interpretativa)",
+   "planos": [
+    "P07",
+    "P09"
+   ]
+  },
+  {
+   "id": "C02",
+   "nombre": "José Antonio Olaya (figura adulta genérica, de espaldas)",
+   "planos": [
+    "P05"
+   ]
+  },
+  {
+   "id": "C03",
+   "nombre": "Autoridades realistas (siluetas anónimas)",
+   "planos": [
+    "P03",
+    "P04",
+    "P08"
+   ]
+  },
+  {
+   "id": "C04",
+   "nombre": "Mano de escribano (anónima)",
+   "planos": [
+    "P06",
+    "P11"
+   ]
+  },
+  {
+   "id": "C05",
+   "nombre": "Pobladores actuales (siluetas)",
+   "planos": [
+    "P14"
+   ]
+  }
+ ],
+ "recursos": [
+  {
+   "id": "R-E01-L1",
+   "tipo": "fondo",
+   "escenario": "E01",
+   "nombre": "Cielo y bruma de amanecer",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.1,
+   "z": 100,
+   "cubre_px": 2112,
+   "sujeto": "wide dawn sky over an Andean valley, cold blue mist, soft pale gold on the horizon, no sun disc, no birds"
+  },
+  {
+   "id": "R-E01-L2",
+   "tipo": "capa",
+   "escenario": "E01",
+   "nombre": "Cordillera lejana",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.25,
+   "z": 80,
+   "cubre_px": 2112,
+   "sujeto": "distant layered mountain ridges in blue haze, transparent sky, atmospheric perspective"
+  },
+  {
+   "id": "R-E01-L3",
+   "tipo": "capa",
+   "escenario": "E01",
+   "nombre": "Ladera con tejados lejanos",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.5,
+   "z": 50,
+   "cubre_px": 2112,
+   "sujeto": "green hillside with a small distant cluster of clay-tile roofs and one thin chimney smoke, no identifiable landmark, transparent sky"
+  },
+  {
+   "id": "R-E01-L4",
+   "tipo": "capa",
+   "escenario": "E01",
+   "nombre": "Vegetación de primer plano",
+   "ancho": 3840,
+   "alto": 2160,
+   "alfa": true,
+   "borde": true,
+   "parallax": 1.0,
+   "z": 10,
+   "cubre_px": 2304,
+   "sujeto": "dark foreground grasses and shrubs framing the lower edge and corners, transparent center, soft dew highlights"
+  },
+  {
+   "id": "R-E02-L1",
+   "tipo": "fondo",
+   "escenario": "E02",
+   "nombre": "Cielo de mañana a media tarde (gradiente cálido)",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.1,
+   "z": 100,
+   "cubre_px": 2112,
+   "sujeto": "calm sky with thin clouds, warm ochre light on the horizon"
+  },
+  {
+   "id": "R-E02-L2",
+   "tipo": "capa",
+   "escenario": "E02",
+   "nombre": "Fachadas del fondo",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.35,
+   "z": 70,
+   "cubre_px": 2112,
+   "sujeto": "far end of a village street with whitewashed adobe houses and clay tile roofs, closed wooden doors, no signs, no people, transparent sky"
+  },
+  {
+   "id": "R-E02-L3",
+   "tipo": "capa",
+   "escenario": "E02",
+   "nombre": "Calle y casas del plano medio",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.6,
+   "z": 40,
+   "cubre_px": 2112,
+   "sujeto": "empty cobbled village street in the middle distance, adobe walls with wooden balconies, long soft shadows, no signs, no people, transparent sky"
+  },
+  {
+   "id": "R-E02-L4",
+   "tipo": "capa",
+   "escenario": "E02",
+   "nombre": "Muro de primer plano",
+   "ancho": 3840,
+   "alto": 2160,
+   "alfa": true,
+   "borde": true,
+   "parallax": 1.0,
+   "z": 10,
+   "cubre_px": 2304,
+   "sujeto": "rough whitewashed wall corner and a wooden door frame at the lower left foreground, transparent elsewhere"
+  },
+  {
+   "id": "R-E03-L1",
+   "tipo": "fondo",
+   "escenario": "E03",
+   "nombre": "Cielo de crepúsculo",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.1,
+   "z": 100,
+   "cubre_px": 2112,
+   "sujeto": "dusk sky, ochre to deep blue gradient, low heavy clouds"
+  },
+  {
+   "id": "R-E03-L2",
+   "tipo": "capa",
+   "escenario": "E03",
+   "nombre": "Colinas del crepúsculo",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.3,
+   "z": 70,
+   "cubre_px": 2112,
+   "sujeto": "rolling Andean hills in dusk haze, dark green and blue, transparent sky"
+  },
+  {
+   "id": "R-E03-L3",
+   "tipo": "capa",
+   "escenario": "E03",
+   "nombre": "Camino de tierra",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.6,
+   "z": 30,
+   "cubre_px": 2112,
+   "sujeto": "winding dirt road between low stone walls and scrub, empty, receding to the distance, transparent sky"
+  },
+  {
+   "id": "R-E04-L1",
+   "tipo": "fondo",
+   "escenario": "E04",
+   "nombre": "Muro de adobe nocturno",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.2,
+   "z": 80,
+   "cubre_px": 2112,
+   "sujeto": "night view of a rough adobe wall in deep blue shadow, textured plaster, empty, lit only faintly from the left"
+  },
+  {
+   "id": "R-E04-L2",
+   "tipo": "capa",
+   "escenario": "E04",
+   "nombre": "Puerta de madera",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.6,
+   "z": 40,
+   "cubre_px": 2112,
+   "sujeto": "heavy wooden door in a stone and adobe frame, closed, night, transparent surroundings for compositing"
+  },
+  {
+   "id": "R-E05-L1",
+   "tipo": "fondo",
+   "escenario": "E05",
+   "nombre": "Interior de casa humilde (fondo)",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.2,
+   "z": 80,
+   "cubre_px": 2112,
+   "sujeto": "interior of a humble rural house at night, plastered adobe wall, small wooden shelf with simple clay pots, warm candle glow spilling from the right, dark blue shadows"
+  },
+  {
+   "id": "R-E05-L2",
+   "tipo": "capa",
+   "escenario": "E05",
+   "nombre": "Mesa y objetos domésticos",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.5,
+   "z": 40,
+   "cubre_px": 2112,
+   "sujeto": "rustic wooden table with a single lit candle in a clay holder and a clay cup, simple stool, transparent background"
+  },
+  {
+   "id": "R-E05-L3",
+   "tipo": "capa",
+   "escenario": "E05",
+   "nombre": "Marco de puerta de primer plano",
+   "ancho": 3840,
+   "alto": 2160,
+   "alfa": true,
+   "borde": true,
+   "parallax": 1.0,
+   "z": 10,
+   "cubre_px": 2304,
+   "sujeto": "dark rough wooden door frame and edge of an open door in the foreground, night blue darkness, transparent center"
+  },
+  {
+   "id": "R-E06-D01",
+   "tipo": "documento",
+   "escenario": "E06",
+   "nombre": "Hoja recreada sin texto",
+   "ancho": 3840,
+   "alto": 2160,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.5,
+   "z": 30,
+   "cubre_px": 2112,
+   "sujeto": "top-down view of an aged cream laid paper sheet filling the frame, faint horizontal ruled lines and soft fold creases, no writing, no letters, no seals, no emblems"
+  },
+  {
+   "id": "R-E06-D02",
+   "tipo": "fondo",
+   "escenario": "E06",
+   "nombre": "Mesa de madera con tintero",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.1,
+   "z": 90,
+   "cubre_px": 2112,
+   "sujeto": "top-down view of dark worn wooden desk with an inkwell and a quill pen at the edges, warm side light from a window, empty center"
+  },
+  {
+   "id": "R-E06-D03",
+   "tipo": "capa",
+   "escenario": "E06",
+   "nombre": "Mano anónima con pluma",
+   "ancho": 2048,
+   "alto": 1024,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.8,
+   "z": 20,
+   "cubre_px": 640,
+   "sujeto": "anonymous adult hand in a plain linen sleeve holding a quill pen, seen from above, transparent background, no ring, no insignia",
+   "anclaje_pct": [
+    72,
+    70
+   ]
+  },
+  {
+   "id": "R-E07-L1",
+   "tipo": "fondo",
+   "escenario": "E07",
+   "nombre": "Cielo frío de amanecer",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.1,
+   "z": 100,
+   "cubre_px": 2112,
+   "sujeto": "cold pale dawn sky with low mist, pale gold at the horizon"
+  },
+  {
+   "id": "R-E07-L2",
+   "tipo": "capa",
+   "escenario": "E07",
+   "nombre": "Fachadas alrededor de la plaza",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.35,
+   "z": 60,
+   "cubre_px": 2112,
+   "sujeto": "plain whitewashed adobe buildings with clay tile roofs surrounding a square, shuttered windows, no signs, no people, transparent sky"
+  },
+  {
+   "id": "R-E07-L3",
+   "tipo": "capa",
+   "escenario": "E07",
+   "nombre": "Suelo de plaza vacío",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.7,
+   "z": 20,
+   "cubre_px": 2112,
+   "sujeto": "empty stone-paved village square ground in morning mist, completely empty, no objects, no structures, transparent upper area"
+  },
+  {
+   "id": "R-E08-L1",
+   "tipo": "fondo",
+   "escenario": "E08",
+   "nombre": "Cielo de tarde dorada",
+   "ancho": 2880,
+   "alto": 1620,
+   "alfa": false,
+   "borde": true,
+   "parallax": 0.1,
+   "z": 100,
+   "cubre_px": 2112,
+   "sujeto": "warm golden late-afternoon sky with soft clouds"
+  },
+  {
+   "id": "R-E08-L2",
+   "tipo": "capa",
+   "escenario": "E08",
+   "nombre": "Edificios de la plaza actual",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.35,
+   "z": 60,
+   "cubre_px": 2112,
+   "sujeto": "contemporary small-town Colombian main square buildings in warm light, trees, no legible signs, no logos, no specific monument, transparent sky"
+  },
+  {
+   "id": "R-E08-L3",
+   "tipo": "capa",
+   "escenario": "E08",
+   "nombre": "Suelo y árboles de la plaza actual",
+   "ancho": 3200,
+   "alto": 1800,
+   "alfa": true,
+   "borde": true,
+   "parallax": 0.7,
+   "z": 20,
+   "cubre_px": 2112,
+   "sujeto": "paved square ground with benches and leafy trees in warm golden light, no people, no signs, transparent upper area"
+  },
+  {
+   "id": "R-C01-A",
+   "tipo": "personaje",
+   "personaje": "C01",
+   "nombre": "Hoja de modelo del niño (referencia, no se anima)",
+   "ancho": 3072,
+   "alto": 2048,
+   "alfa": false,
+   "borde": false,
+   "parallax": 0.0,
+   "z": 0,
+   "cubre_px": 0,
+   "sujeto": "character model sheet of a 12-year-old rural boy of early 19th century New Granada, simple undyed cotton shirt, rough wool poncho, rolled trousers, bare feet or rope sandals; three views (back, three-quarter, side); stylized painterly face with a few expressive features (firm closed mouth, serious eyes) partly shaded by a straw hat brim, clearly an interpretive illustration and not a likeness; neutral flat grey background",
+   "ancho_min": 1536
+  },
+  {
+   "id": "R-C01-B",
+   "tipo": "personaje",
+   "personaje": "C01",
+   "nombre": "Niño tres cuartos de espalda, cuerpo completo",
+   "ancho": 2048,
+   "alto": 3072,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.6,
+   "z": 25,
+   "cubre_px": 700,
+   "sujeto": "12-year-old rural boy seen three-quarter from behind, face partly turned toward the candle so only a stylized hint of cheek and jaw is visible, undyed cotton shirt, rough wool poncho, rolled trousers, candle light from the side, transparent background",
+   "anclaje_pct": [
+    45,
+    62
+   ]
+  },
+  {
+   "id": "R-C01-D",
+   "tipo": "personaje",
+   "personaje": "C01",
+   "nombre": "Cabeza y hombros tres cuartos, rostro interpretativo parcialmente iluminado",
+   "ancho": 2048,
+   "alto": 2048,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.6,
+   "z": 25,
+   "cubre_px": 900,
+   "sujeto": "head and shoulders of a 12-year-old rural boy in three-quarter view, stylized painterly face partially lit with a few expressive features (firm closed mouth, one eye catching the candlelight), straw hat brim shading the upper face, candle rim light, interpretive illustration and not a likeness, transparent background",
+   "anclaje_pct": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "R-C01-E",
+   "tipo": "personaje",
+   "personaje": "C01",
+   "nombre": "Manos apretadas",
+   "ancho": 2048,
+   "alto": 1024,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.7,
+   "z": 20,
+   "cubre_px": 600,
+   "sujeto": "a boy's clasped small hands tightly together, undyed cotton sleeves, candle rim light, transparent background",
+   "anclaje_pct": [
+    50,
+    82
+   ]
+  },
+  {
+   "id": "R-C02-A",
+   "tipo": "personaje",
+   "personaje": "C02",
+   "nombre": "Hoja de modelo del padre (referencia)",
+   "ancho": 3072,
+   "alto": 2048,
+   "alfa": false,
+   "borde": false,
+   "parallax": 0.0,
+   "z": 0,
+   "cubre_px": 0,
+   "sujeto": "character model sheet of an anonymous adult rural man of early 19th century New Granada, wool poncho, wide-brim hat, work trousers; back and side views only; no face; neutral grey background; no rank markings, no weapons",
+   "ancho_min": 1536
+  },
+  {
+   "id": "R-C02-B",
+   "tipo": "personaje",
+   "personaje": "C02",
+   "nombre": "Hombre adulto de espaldas en contraluz",
+   "ancho": 2048,
+   "alto": 3072,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.6,
+   "z": 25,
+   "cubre_px": 760,
+   "sujeto": "adult rural man seen from behind in backlight, wool poncho, wide-brim hat, standing at a doorway, no face visible, no weapons, no rank markings, transparent background",
+   "anclaje_pct": [
+    45,
+    60
+   ]
+  },
+  {
+   "id": "R-C03-A",
+   "tipo": "personaje",
+   "personaje": "C03",
+   "nombre": "Siluetas de autoridades junto a la puerta",
+   "ancho": 3072,
+   "alto": 2048,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.55,
+   "z": 35,
+   "cubre_px": 1400,
+   "sujeto": "three anonymous adult figures as flat dark silhouettes cast by torchlight, long shadows, no uniform details, no insignia, no weapons, no faces, transparent background",
+   "anclaje_pct": [
+    40,
+    66
+   ]
+  },
+  {
+   "id": "R-C03-B",
+   "tipo": "personaje",
+   "personaje": "C03",
+   "nombre": "Jinetes lejanos en silueta",
+   "ancho": 3072,
+   "alto": 1536,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.3,
+   "z": 60,
+   "cubre_px": 1200,
+   "sujeto": "small group of distant riders on a road as dark silhouettes against dusk haze, no flags, no uniform details, no insignia, no weapons, transparent background",
+   "anclaje_pct": [
+    60,
+    60
+   ]
+  },
+  {
+   "id": "R-C05-A",
+   "tipo": "personaje",
+   "personaje": "C05",
+   "nombre": "Pobladores actuales en silueta",
+   "ancho": 3072,
+   "alto": 2048,
+   "alfa": true,
+   "borde": false,
+   "parallax": 0.6,
+   "z": 30,
+   "cubre_px": 1500,
+   "sujeto": "a few contemporary townspeople walking across a square as soft warm silhouettes in golden light, casual modern clothes, no faces, no logos, transparent background",
+   "anclaje_pct": [
+    50,
+    72
+   ]
+  }
+ ],
+ "paquetes": [
+  {
+   "id": "PAQ-01",
+   "nombre": "Primer paquete de producción artística: protagonista C01 y escenario E05",
+   "recursos": [
+    "R-C01-A",
+    "R-C01-B",
+    "R-C01-D",
+    "R-C01-E",
+    "R-E05-L1",
+    "R-E05-L2",
+    "R-E05-L3"
+   ],
+   "planos_de_prueba": [
+    "P07",
+    "P09",
+    "P10"
+   ],
+   "orden_de_generacion": [
+    "R-C01-A",
+    "R-E05-L1",
+    "R-E05-L2",
+    "R-E05-L3",
+    "R-C01-B",
+    "R-C01-D",
+    "R-C01-E"
+   ]
+  }
+ ]
 }

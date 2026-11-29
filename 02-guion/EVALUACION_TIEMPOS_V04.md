@@ -41,7 +41,7 @@ Las lecturas son de dirección (`AUDITORIA_DIRECCION_006.md`, `DICTAMEN_DIRECCIO
 | b4 | Buscaban al padre; el niño se negó, «según ese relato» | BHA 248 (Arias); Banco de la República (secundaria) |
 | b5 | Registro realista consigna la ejecución de Olaya y Quijano el 7 de octubre de 1816 | BHA 222 p. 465 (PDF índice 65): nombre completo, rango atribuido, ejecución de ambos bajo 7 de octubre |
 | b6 | La Mesa conserva su memoria | H04 |
-| b7 | El registro lo presenta como teniente; trayectoria militar y fecha exacta en discusión | BHA 222 p. 465 (rango atribuido); BHA 248: discrepancia interna 7 frente a 17 de octubre; imputaciones realistas no son hechos |
+| b7 | El registro realista lo presenta como teniente; trayectoria militar y fecha exacta en discusión | BHA 222 p. 465 (rango atribuido); BHA 248: discrepancia interna 7 frente a 17 de octubre; imputaciones realistas no son hechos |
 
 ## 5. Observaciones sobre V04 (sin sustituirlo)
 - Las dudas que planteé en la Orden 006 sobre la línea 34–44 quedan resueltas por la inspección de dirección (nombre completo, ejecución y rango atribuido en BHA 222 p. 465).
