@@ -11,7 +11,7 @@
 - [x] Bundle verificado, pruebas repetidas, 3 fotogramas, recuperación y licencias documentadas
 - [x] Orden 003: Drive seguro, verificador por perfiles, aclaración de determinismo, arquitectura 2.5D registrada, pruebas positivas/negativas (63/63)
 - [x] Orden 004: aprobación del render y de la licencia registradas; rutas de destino, `Rclone.existe`, verificación remota tras subir, aclaración de atomicidad; 91 pruebas con regresión
-- [ ] **Integración externa (Edwin): configurar remote rclone `fjo-drive`, prueba el camino real con Drive y sube el render de prueba aprobado**
+- [x] Integración externa: remote `fjo-drive` y prueba real 16/16 (reportado por el productor); pendiente subir el render de prueba aprobado
 - [x] Licencia de Remotion confirmada y autorizada por la dirección (Orden 004, D-012)
 - [ ] Decisión de fusión de la PR #1 por el director → fase 01 (solo con su autorización)
 
@@ -39,10 +39,24 @@
 - [x] Medición de la locución de V04 por segmento y opciones de ajuste (`02-guion/EVALUACION_TIEMPOS_V04.md`)
 - [x] Procedimiento reproducible para Piper y para la prueba real de Drive; ambos ensayados con simulaciones
 - [ ] **Director:** decidir P1 (historia 44 s, epílogo 10 s) u otra opción de tiempos; decidir si la etiqueta de IA también va sobre la tarjeta final y su tamaño
-- [ ] **Edwin:** ejecutar `tools/voces/probar_piper.sh` en su equipo y subir los informes (`06-audio/PRUEBA_PIPER_LOCAL.md`)
-- [ ] **Edwin:** instalar rclone, configurar `fjo-drive` y ejecutar `tools/pruebas/drive_real.sh` (`00-direccion/PRUEBA_DRIVE_REAL.md`)
+- [x] Piper evaluado por el productor (4,6 y 4,8 de 10): descartado como narrador; solo temporización
+- [x] **Edwin:** Drive real 16/16 reportado por el productor; ruta unificada (Orden 008)
 - [ ] Escuchar las voces Piper (una persona) y verificar licencias y revisión exacta antes de distribuir audio
 - [ ] Inspección de la tarjeta final y de la etiqueta en celulares reales
+
+## Orden 008 — Producción visual: diseño y storyboard
+- [x] Sincronizar `main`; leer V04, auditorías 007, Piper y Chatterbox
+- [x] Biblia visual, fichas de personajes, escenarios (`03-storyboard/BIBLIA_VISUAL.md`, `04-personajes/`, `05-escenarios/`)
+- [x] Storyboard de 17 planos con montaje P1, capas 2.5D, cámara y continuidad (`STORYBOARD_V04_P1.md`)
+- [x] 34 recursos con prompts reproducibles, semillas, tamaños y criterios (`PROMPTS_RECURSOS.md`, `LISTA_RECURSOS.md`)
+- [x] Plan de locución con Chatterbox y lista de validación de licencia (`06-audio/PLAN_LOCUCION_CHATTERBOX.md`)
+- [x] Ruta de Drive unificada; 131 pruebas, 0 fallos
+- [ ] **Director:** aprobar o corregir el diseño visual, los rótulos opcionales y la tipografía
+- [ ] **Director:** elegir herramienta gratuita de generación y dónde se ejecuta (sin servidor de producción ni RunPod)
+- [ ] **Productor:** confirmar parámetros usados, autorización de la voz de referencia y licencia exacta de Chatterbox y del modelo; probar los bloques
+- [ ] Contrastar vestuario y arquitectura (V-01, V-02) con fuentes iconográficas
+- [ ] Decidir uso del facsímil auténtico (derechos) y verificar la plaza actual (V-07)
+- [ ] Inspeccionar etiqueta y tarjeta en celulares reales
 
 ## Fases siguientes (sin iniciar; esperan dirección)
 01 investigación · 02 guion · 03 storyboard · 04 personajes · 05 escenarios · 06 audio · 07 animación · 08 render · 09 auditoría · 10 entrega

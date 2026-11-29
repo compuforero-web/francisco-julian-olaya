@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Fecha:** 2026-11-29 · **Fase actual:** 01 (investigación histórica). Fase 00 de código aprobada y PR #1 fusionada; Drive real pendiente.
+**Fecha:** 2026-11-29 · **Fase actual:** 01 (investigación y preproducción visual). Fase 00 aprobada y PR #1 fusionada; Drive real reportado 16/16 por el productor.
 
 ## Hecho
 - Repo remoto privado `compuforero-web/francisco-julian-olaya` (accesible; estaba vacío). `main` inicial vacío + rama `claude/fase-00-infraestructura` con el historial conservado (commit original `0da741d`).
@@ -38,5 +38,8 @@ Rama `claude/fase-01-investigacion` sincronizada con `main` mediante merge no de
 ## Fase 01 — Orden 007 (2026-11-29)
 `GUION_V04` aprobado narrativamente por dirección (tiempos y voz pendientes); la rama se sincronizó con `main` sin conflictos. Entregado en la PR #2: **animatic provisional de 60 s** en dos variantes (cortes literales de V04 y propuesta P1), solo formas y tarjetas, verificado con el perfil final; **evaluación de tiempos**: a ritmo sobrio los cortes literales no encajan (b2 +1,19 s, epílogo +1,50 s) aunque en conjunto sobran 4,8 s, y recortar palabras no basta; se propone P1 (solo mover cortes); **procedimiento reproducible de Piper** (`es_MX-ald-medium`, `es_MX-claude-high`) y de la **prueba real de Drive**, ensayados con simulaciones (114 pruebas, 0 fallos). Ninguna voz neuronal se ha descargado ni escuchado; Drive real no se ha ejecutado; ambos dependen de Edwin. Sin personajes ni escenarios definitivos.
 
+## Fase 01 — Orden 008 (2026-11-29)
+Producción visual preparada, **sin generar imágenes ni voz** y sin fusionar la PR #2: biblia visual, fichas de personajes (recreación interpretativa, rostros nunca nítidos), escenarios, storyboard de 17 planos / 1440 f con montaje P1 provisional, 34 recursos con prompts, semillas, tamaños y criterios, y plan de locución con Chatterbox. Aprobado por el productor Chatterbox **como motor** (no locución completa); Piper descartado como narrador. Drive: ruta unificada a `GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya`; 16/16 reportado por el productor, no reproducido por Claude. 131 pruebas, 0 fallos. Pendiente: aprobación de dirección, herramienta de generación gratuita, licencias de Chatterbox y autorización de la voz de referencia.
+
 ## Siguiente
-Decisiones del director (tiempos, etiqueta de IA) y ejecución por Edwin de las pruebas de Piper y de Drive (`TAREAS.md`). PR #2 sin fusionar. No generar recursos definitivos hasta probar Drive real.
+Aprobación de dirección del diseño visual; elegir herramienta gratuita de generación; el productor valida licencia exacta de Chatterbox y la autorización de la voz de referencia y prueba los bloques; revisar etiqueta y tarjeta en celulares reales. PR #2 sin fusionar. No generar recursos definitivos hasta la aprobación.
