@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Valida los datos de diseño visual de la Orden 008 y genera los documentos derivados.
+
+Uso:
+  python3 -I tools/storyboard/generar_storyboard.py --comprobar   # solo valida (código 0 = correcto)
+  python3 -I tools/storyboard/generar_storyboard.py               # valida y escribe los documentos
+
+Entradas:  03-storyboard/datos/{estilo,storyboard_v04_p1,recursos}.json
+Salidas:   03-storyboard/STORYBOARD_V04_P1.md, PROMPTS_RECURSOS.md, LISTA_RECURSOS.md,
+           03-storyboard/esquemas/hoja_storyboard.png (esquema de composición, NO es arte final)
+No genera imágenes de IA ni usa red.
+"""
+import argparse, json, math, os, re, sys
+
+RAIZ = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+D = os.path.join(RAIZ, "03-storyboard", "datos")
+SEMILLA_BASE = 8160000
+PROHIBIDAS_EN_SUJETO = re.compile(
+    r"\b(blood|gore|wound|execution|executed|hanging|gallows|firing squad|torture|corpse|dead body|shot dead|"
+    r"olaya|francisco|quijano|portrait of|real person|photorealistic)\b", re.I)
+
+
+def cargar(nombre):
+    with open(os.path.join(D, nombre), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def luminancia(hexcol):
+    c = [int(hexcol[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contraste(a, b):
+    la, lb = sorted((luminancia(a), luminancia(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def validar(est, sb, rc):
+    err = []
+    fps, total = sb["fps"], sb["total_fotogramas"]
+    cortes = [round(s * fps) for s in sb["cortes_s"]]
+    if total != 1440 or fps != 24 or cortes[-1] != total:
+        err.append("el montaje debe sumar 1440 fotogramas a 24 fps")
+    bloques = {b["id"]: b for b in sb["bloques"]}
+    for i, b in enumerate(sb["bloques"]):
+        if round(b["inicio_s"] * fps) != cortes[i] or round(b["fin_s"] * fps) != cortes[i + 1]:
+            err.append(f"bloque {b['id']} no coincide con los cortes P1")
+    planos = sb["planos"]
+    prev = 0
+    ids_esc = {e["id"] for e in rc["escenarios"]}
+    ids_per = {p["id"] for p in rc["personajes"]}
+    recs = {r["id"]: r for r in rc["recursos"]}
+    for p in planos:
+        if p["f0"] != prev:
+            err.append(f"{p['id']}: no es contiguo (empieza en {p['f0']}, se esperaba {prev})")
+        if p["f1"] <= p["f0"]:
+            err.append(f"{p['id']}: duración no positiva")
+        prev = p["f1"]
+        b = bloques.get(p["bloque"])
+        if not b:
+            err.append(f"{p['id']}: bloque inexistente"); continue
+        i = list(bloques).index(p["bloque"])
+        if p["f0"] < cortes[i] or p["f1"] > cortes[i + 1]:
+            err.append(f"{p['id']}: sale de su bloque {p['bloque']}")
+        if p["escenario"] not in ids_esc:
+            err.append(f"{p['id']}: escenario {p['escenario']} inexistente")
+        for c in p["personajes"]:
+            if c not in ids_per:
+                err.append(f"{p['id']}: personaje {c} inexistente")
+        if (p["id"] == "P17") == p["etiqueta_ia"]:
+            err.append(f"{p['id']}: la etiqueta de IA debe ocultarse solo en la tarjeta final (P17)")
+        z0, z1 = p["camara"]["zoom"]
+        cam = est["camara"]
+        if not (cam["zoom_min"] <= z0 <= z1 <= cam["zoom_max"]):
+            err.append(f"{p['id']}: zoom fuera de reglas ({z0}->{z1})")
+        pan = p["camara"]["pan_x_pct"]
+        if max(abs(pan[0]), abs(pan[1])) > cam["pan_max_pct"]:
+            err.append(f"{p['id']}: paneo fuera de reglas")
+        delta_px = abs(pan[1] - pan[0]) / 100 * est["ancho_lienzo_px"]
+        for rid in p["capas"]:
+            r = recs.get(rid)
+            if not r:
+                err.append(f"{p['id']}: recurso {rid} inexistente"); continue
+            if r.get("escenario") and r["escenario"] != p["escenario"]:
+                err.append(f"{p['id']}: {rid} pertenece a {r['escenario']}")
+            if r.get("personaje") and r["personaje"] not in p["personajes"]:
+                err.append(f"{p['id']}: {rid} pertenece a {r['personaje']}, que no figura en el plano")
+            if r["borde"]:
+                req = est["ancho_lienzo_px"] + 2 * delta_px * r["parallax"]
+                if r["cubre_px"] < req:
+                    err.append(f"{p['id']}/{rid}: cubre {r['cubre_px']} px, necesita ≥ {req:.0f} para no mostrar bordes")
+            if r["cubre_px"] > 0:
+                dens = r["ancho"] / r["cubre_px"]
+                if dens < z1:
+                    err.append(f"{p['id']}/{rid}: densidad {dens:.2f} < zoom {z1} (se vería suave)")
+    if prev != total:
+        err.append(f"los planos suman {prev} fotogramas, no {total}")
+    usados = {rid for p in planos for rid in p["capas"]}
+    for r in rc["recursos"]:
+        if r["id"] not in usados and not r["id"].endswith("-A"):
+            err.append(f"{r['id']}: recurso sin plano que lo use")
+        if PROHIBIDAS_EN_SUJETO.search(r["sujeto"]):
+            err.append(f"{r['id']}: el sujeto contiene términos prohibidos")
+        if re.search(r"(?<!no )\b(text|letters|writing|caption)\b", r["sujeto"], re.I):
+            err.append(f"{r['id']}: el sujeto pide texto dentro de la imagen")
+    for par in est["pares_de_contraste"]:
+        c = contraste(est["paleta"][par["texto"]], est["paleta"][par["fondo"]])
+        if c < par["minimo"]:
+            err.append(f"contraste {par['uso']}: {c:.1f} < {par['minimo']}")
+    if est["etiqueta_ia"]["tamano_px_1080p"] < 58 or est["etiqueta_ia"]["tamano_px_1080p"] > 64:
+        err.append("la etiqueta de IA debe medir 58–64 px a 1080p")
+    return err
+
+
+def seg(n, fps=24):
+    return f"{n / fps:.2f}".replace(".", ",")
+
+
+def md_storyboard(est, sb, rc):
+    L = ["# Storyboard plano por plano — GUION_V04 con montaje P1 provisional",
+         "",
+         "> **Generado** por `tools/storyboard/generar_storyboard.py` desde `03-storyboard/datos/storyboard_v04_p1.json` (no editar a mano). **Propuesta de Claude pendiente de aprobación de dirección.** Los esquemas de `03-storyboard/esquemas/` muestran composición y no son arte final. El texto de `GUION_V04.md` no se modifica; los tiempos 44/10/6 son provisionales hasta medir la voz natural (Chatterbox).",
+         "",
+         f"Total: **{sb['total_fotogramas']} fotogramas** a {sb['fps']} fps = 60 s · 1920×1080 · cortes P1: {', '.join(str(c).replace('.', ',') for c in sb['cortes_s'])} s.",
+         "",
+         "![Hoja de storyboard (esquema)](esquemas/hoja_storyboard.png)",
+         ""]
+    bl = {b["id"]: b for b in sb["bloques"]}
+    actual = None
+    for p in sb["planos"]:
+        if p["bloque"] != actual:
+            actual = p["bloque"]; b = bl[actual]
+            L += [f"## Bloque {actual} · {str(b['inicio_s']).replace('.', ',')}–{str(b['fin_s']).replace('.', ',')} s", "", f"> {b['texto']}", ""]
+        dur = p["f1"] - p["f0"]
+        cam = p["camara"]
+        L += [f"### {p['id']} · fotogramas {p['f0']}–{p['f1']} ({dur} f = {seg(dur)} s) · {p['plano']}",
+              "",
+              f"| Campo | Detalle |", "|---|---|",
+              f"| Escenario / personajes | {p['escenario']} · {', '.join(p['personajes']) or '—'} |",
+              f"| Acción | {p['accion']} |",
+              f"| Ángulo | {p['angulo']} |",
+              f"| Cámara | {cam['movimiento']}; zoom {str(cam['zoom'][0]).replace('.', ',')}→{str(cam['zoom'][1]).replace('.', ',')}; paneo {cam['pan_x_pct'][0]}→{cam['pan_x_pct'][1]} % del ancho |",
+              f"| Capas 2.5D | {', '.join(p['capas']) or 'solo código (tipografía)'} |",
+              f"| Luz | {p['luz']} |",
+              f"| Entrada | {p['entrada']['tipo']}" + (f" ({p['entrada']['fotogramas']} f)" if p['entrada']['fotogramas'] else "") + " |",
+              f"| En pantalla | {p['texto_pantalla']} |",
+              f"| Etiqueta de IA | {'visible (60 px)' if p['etiqueta_ia'] else 'oculta'} |",
+              f"| Continuidad | {p['continuidad']} |",
+              f"| Prudencia histórica | {p['prudencia']} |",
+              ""]
+    return "\n".join(L) + "\n"
+
+
+def prompt_completo(est, r):
+    return f"{r['sujeto']}, {est['prompt_global']}"
+
+
+def semillas(rc):
+    return {r["id"]: SEMILLA_BASE + i + 1 for i, r in enumerate(rc["recursos"])}
+
+
+def md_prompts(est, rc):
+    sem = semillas(rc)
+    L = ["# Prompts de generación de recursos visuales — Orden 008",
+         "",
+         "> **Generado** por `tools/storyboard/generar_storyboard.py` desde `03-storyboard/datos/recursos.json` y `estilo.json`. **No se ha generado ninguna imagen.** La herramienta de generación está sin decidir: no se contratan servicios, no se usa RunPod y no se instala nada en el servidor de producción. Antes de generar, dirección debe aprobar herramienta, licencia y prompts.",
+         "",
+         "## Cómo se compone cada prompt (reproducible)",
+         "1. `prompt = <sujeto del recurso>, <prompt global>`; el **negativo** es el global (más lo que añada la herramienta).",
+         "2. **Semilla** = 8 160 000 + posición del recurso en `recursos.json` (la tabla la lista). Con la misma herramienta, versión, parámetros y semilla debe repetirse el resultado; si la herramienta no es determinista, se registra y se conserva el archivo aprobado (hash en el manifiesto).",
+         "3. Tamaño en píxeles: el de la tabla (ancho × alto). Formato PNG 8 bits sRGB; los recursos con alfa se generan sobre fondo plano y se recortan, o se piden con transparencia si la herramienta la admite.",
+         "4. **Registro obligatorio por recurso**: herramienta, versión, fecha, parámetros (pasos, guía, muestreador), semilla, licencia de la herramienta, SHA-256, aprobador. Plantilla en `LISTA_RECURSOS.md`.",
+         "5. Se generan 4 candidatos por recurso (semilla, +1, +2, +3 como variantes) y dirección elige uno; el elegido se archiva con su semilla real.",
+         "",
+         "## Prompt global",
+         "```", est["prompt_global"], "```", "",
+         "## Negativo global", "```", est["negativo_global"], "```", "",
+         "## Reglas de prudencia", ""]
+    L += [f"- {x}" for x in est["reglas_prudencia"]]
+    L += ["", "## Recursos", ""]
+    for r in rc["recursos"]:
+        L += [f"### {r['id']} · {r['nombre']}",
+              f"- Tipo: {r['tipo']} · {r['ancho']}×{r['alto']} px · {'RGBA' if r['alfa'] else 'RGB'} · semilla **{sem[r['id']]}** · profundidad z={r['z']} · paralaje {str(r['parallax']).replace('.', ',')}",
+              "- Prompt:", "```", prompt_completo(est, r), "```", ""]
+    return "\n".join(L) + "\n"
+
+
+def md_lista(est, sb, rc):
+    sem = semillas(rc)
+    usos = {}
+    for p in sb["planos"]:
+        for rid in p["capas"]:
+            usos.setdefault(rid, []).append(p["id"])
+    L = ["# Lista de recursos visuales — tamaños y criterios de aceptación",
+         "",
+         "> **Generado** por `tools/storyboard/generar_storyboard.py`. Todos los recursos están en estado `no_generado`. Ruta de destino en Drive tras aprobación: `fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/` (`04-personajes`, `05-escenarios`).",
+         "",
+         "## Criterios comunes de aceptación", ""]
+    L += [f"{i}. {c}" for i, c in enumerate(rc["criterios_comunes"], 1)]
+    L += ["", "## Recursos", "",
+          "| ID | Recurso | Tipo | Tamaño (px) | Alfa | z | Paralaje | Semilla | Planos | Carpeta Drive |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    tot = 0
+    for r in rc["recursos"]:
+        carpeta = "04-personajes" if r["tipo"] == "personaje" else "05-escenarios"
+        L.append(f"| {r['id']} | {r['nombre']} | {r['tipo']} | {r['ancho']}×{r['alto']} | {'sí' if r['alfa'] else 'no'} | {r['z']} | {str(r['parallax']).replace('.', ',')} | {sem[r['id']]} | {', '.join(usos.get(r['id'], ['referencia']))} | {carpeta} |")
+        tot += r["ancho"] * r["alto"] * (4 if r["alfa"] else 3)
+    L += ["", f"Total: **{len(rc['recursos'])} recursos**. Estimación **sin comprimir** ≈ {tot / 1e6:.0f} MB (los PNG pesan menos). Todo va a Drive; GitHub solo guarda datos y documentos.", "",
+          "## Reglas de tamaño y cobertura (verificadas por el script)",
+          "- **Cobertura de bordes:** `cubre_px ≥ 1920 + 2 × recorrido_de_paneo_px × paralaje`. Con el paneo máximo de las reglas (6 %) y paralaje 1,0 serían 1920 + 2 × 115 = 2150 px; las capas cercanas cubren 2304 px.",
+          "- **Nitidez:** `ancho_del_archivo / cubre_px ≥ zoom_máximo` de los planos que la usan (≥ 1,2 para los primeros planos).",
+          "- **Solo acercamiento:** nunca se aleja la cámara por debajo de 1,00 para no mostrar bordes.",
+          "- **Efectos por código (no son imágenes):** bruma, polvo, luz de vela y antorchas, grano, viñeta, fundidos, tipografía de rótulos, subtítulos, etiqueta de IA y tarjeta final.",
+          "",
+          "## Plantilla de registro por recurso (rellenar al generar)",
+          "```json",
+          '{"id": "R-E01-L1", "herramienta": "", "version": "", "fecha": "", "parametros": {}, "semilla": 0,',
+          ' "licencia_herramienta": "", "sha256": "", "aprobado_por_direccion": false, "observaciones": ""}',
+          "```", ""]
+    return "\n".join(L) + "\n"
+
+
+def hoja(est, sb, ruta):
+    from PIL import Image, ImageDraw, ImageFont
+    P = est["paleta"]
+    f = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", s)
+    fb = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
+    W, H, cols, M = 480, 270, 3, 16
+    n = len(sb["planos"]); filas = math.ceil(n / cols)
+    hoja_img = Image.new("RGB", (cols * (W + M) + M, 60 + filas * (H + 74 + M) + M), P["negro_calido"])
+    d0 = ImageDraw.Draw(hoja_img)
+    d0.text((M, 14), "STORYBOARD V04 · P1 — ESQUEMA DE COMPOSICIÓN (no es arte final · sin imágenes de IA)", font=fb(18), fill=P["blanco_calido"])
+    for i, p in enumerate(sb["planos"]):
+        x = M + (i % cols) * (W + M); y = 60 + (i // cols) * (H + 74 + M)
+        im = Image.new("RGB", (W, H), P["azul_noche"]); d = ImageDraw.Draw(im)
+        c = p["composicion"]
+        def cielo(a, b):
+            for yy in range(H):
+                t = yy / H
+                col = tuple(int(int(a[k:k + 2], 16) * (1 - t) + int(b[k:k + 2], 16) * t) for k in (1, 3, 5))
+                d.line([(0, yy), (W, yy)], fill=col)
+        if c == "paisaje":
+            cielo(P["azul_bruma"], P["papel_viejo"])
+            d.polygon([(0, 150), (110, 90), (220, 140), (330, 80), (480, 150), (480, 270), (0, 270)], fill=P["azul_bruma"])
+            d.polygon([(0, 200), (160, 140), (330, 190), (480, 150), (480, 270), (0, 270)], fill=P["verde_monte"])
+            for k in range(5): d.rectangle([300 + k * 14, 165 + (k % 2) * 4, 308 + k * 14, 172 + (k % 2) * 4], fill=P["rojo_teja"])
+        elif c in ("plaza", "plaza_hoy"):
+            cielo(P["azul_bruma"] if c == "plaza" else P["luz_de_vela"], P["papel_viejo"])
+            for k in range(6): d.rectangle([k * 82, 110 + (k % 3) * 12, k * 82 + 74, 190], fill=P["papel_viejo"] if k % 2 else P["tierra_ocre"])
+            d.rectangle([0, 190, W, H], fill=P["gris_humo"] if c == "plaza" else P["tierra_ocre"])
+            if c == "plaza_hoy":
+                for k, xx in enumerate((90, 200, 330)):
+                    d.ellipse([xx, 205, xx + 10, 217], fill=P["negro_calido"]); d.rectangle([xx + 1, 217, xx + 9, 245], fill=P["negro_calido"])
+                for xx in (40, 400): d.ellipse([xx, 90, xx + 60, 160], fill=P["verde_monte"])
+        elif c == "camino":
+            cielo(P["luz_de_vela"], P["azul_noche"])
+            d.polygon([(0, 170), (150, 120), (330, 160), (480, 130), (480, 270), (0, 270)], fill=P["verde_monte"])
+            d.polygon([(200, 270), (260, 270), (290, 150), (270, 150)], fill=P["tierra_ocre"])
+            for k in range(3): d.polygon([(300 + k * 18, 150), (306 + k * 18, 138), (312 + k * 18, 150)], fill=P["negro_calido"])
+        elif c == "siluetas":
+            d.rectangle([0, 0, W, H], fill=P["azul_noche"]); d.rectangle([0, 190, W, H], fill=P["negro_calido"])
+            d.rectangle([300, 50, 400, 190], fill=P["sepia_oscuro"])
+            for xx in (80, 150, 220):
+                d.ellipse([xx, 100, xx + 26, 126], fill=P["negro_calido"]); d.rectangle([xx - 4, 126, xx + 30, 200], fill=P["negro_calido"])
+            for xx in (60, 250): d.ellipse([xx - 20, 60, xx + 20, 100], fill=P["luz_de_vela"])
+        elif c == "umbral":
+            d.rectangle([0, 0, W, H], fill=P["azul_noche"]); d.rectangle([40, 30, 130, H], fill=P["sepia_oscuro"])
+            d.ellipse([330, 110, 400, 180], fill=P["luz_de_vela"]); d.rectangle([358, 150, 372, 215], fill=P["tierra_ocre"])
+            if "C02" in p["personajes"]:
+                d.ellipse([200, 70, 232, 102], fill=P["negro_calido"]); d.polygon([(180, 108), (252, 108), (262, 270), (170, 270)], fill=P["negro_calido"])
+        elif c == "nino":
+            d.rectangle([0, 0, W, H], fill=P["azul_noche"]); d.ellipse([360, 40, 460, 140], fill=P["luz_de_vela"])
+            d.ellipse([190, 70, 240, 120], fill=P["negro_calido"]); d.polygon([(165, 128), (265, 128), (280, 270), (150, 270)], fill=P["sepia_oscuro"])
+            d.polygon([(175, 80), (255, 80), (215, 52)], fill=P["tierra_ocre"])
+        elif c in ("documento", "titulo"):
+            d.rectangle([0, 0, W, H], fill=P["sepia_oscuro"]); d.rectangle([70, 20, 410, 250], fill=P["papel_viejo"])
+            for k in range(9): d.line([(95, 50 + k * 22), (385, 50 + k * 22)], fill=P["tierra_ocre"], width=2)
+            if c == "titulo": d.rectangle([110, 120, 370, 150], fill=P["sepia_oscuro"])
+            if "C04" in p["personajes"]: d.polygon([(330, 230), (420, 150), (440, 170), (360, 250)], fill=P["gris_humo"])
+        elif c == "tarjeta":
+            d.rectangle([0, 0, W, H], fill=P["negro_calido"])
+            for k, yy in enumerate((50, 90, 120, 150, 180)): d.rectangle([120, yy, 360 - (k % 2) * 40, yy + 12 + (14 if k == 4 else 0)], fill=P["blanco_calido"])
+        hoja_img.paste(im, (x, y))
+        d0.rectangle([x - 1, y - 1, x + W, y + H], outline=P["tierra_ocre"])
+        d0.text((x + 6, y + 6), p["id"], font=fb(20), fill=P["blanco_calido"] if c not in ("documento", "titulo") else P["negro_calido"])
+        if p["etiqueta_ia"]: d0.text((x + W - 62, y + H - 20), "IA 60px", font=f(11), fill=P["blanco_calido"])
+        cam = p["camara"]
+        d0.text((x, y + H + 4), f"f{p['f0']}–{p['f1']} · {p['plano']}", font=fb(13), fill=P["blanco_calido"])
+        d0.text((x, y + H + 24), f"{cam['movimiento'][:46]}", font=f(12), fill=P["papel_viejo"])
+        d0.text((x, y + H + 42), f"zoom {cam['zoom'][0]}→{cam['zoom'][1]} · pan {cam['pan_x_pct'][0]}→{cam['pan_x_pct'][1]} %", font=f(12), fill=P["papel_viejo"])
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    hoja_img.save(ruta, optimize=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--comprobar", action="store_true")
+    a = ap.parse_args()
+    est, sb, rc = cargar("estilo.json"), cargar("storyboard_v04_p1.json"), cargar("recursos.json")
+    err = validar(est, sb, rc)
+    if err:
+        print("ERRORES:"); [print(" -", e) for e in err]; return 1
+    print(f"OK: {len(sb['planos'])} planos, {sb['total_fotogramas']} fotogramas, {len(rc['recursos'])} recursos, contrastes ≥ 7:1")
+    if a.comprobar: return 0
+    sbdir = os.path.join(RAIZ, "03-storyboard")
+    for nombre, txt in (("STORYBOARD_V04_P1.md", md_storyboard(est, sb, rc)), ("PROMPTS_RECURSOS.md", md_prompts(est, rc)), ("LISTA_RECURSOS.md", md_lista(est, sb, rc))):
+        with open(os.path.join(sbdir, nombre), "w", encoding="utf-8") as f: f.write(txt)
+    hoja(est, sb, os.path.join(sbdir, "esquemas", "hoja_storyboard.png"))
+    print("Documentos y esquema escritos en 03-storyboard/")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

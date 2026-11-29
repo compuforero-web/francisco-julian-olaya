@@ -29,3 +29,7 @@ Ver `06-audio/EVALUACION_VOCES.md`. La licencia del audio generado no está veri
 | `es_MX-ald-medium` | Unlicense | **Sin verificar por Claude**; `tools/voces/probar_piper.py` guarda la ficha y comprueba que la mencione |
 | `es_MX-claude-high` | Apache-2.0 | Ídem |
 El motor `piper-tts` 1.8.0 es GPL-3.0-or-later (verificado). Antes de distribuir audio generado: revisión exacta del repositorio de voces y condiciones, como pide dirección. Procedimiento: `06-audio/PRUEBA_PIPER_LOCAL.md`.
+
+## Chatterbox (Orden 008) — licencia exacta SIN verificar
+Motor aprobado por el productor **como motor**, no como locución completa. Claude no consultó ninguna licencia (huggingface.co bloqueado por política; no se leen repositorios ajenos). Pendiente confirmar, con revisión exacta y fecha: licencia del código, licencia de los pesos `ResembleAI/Chatterbox-Multilingual-es-mx-latam`, uso comercial del audio, atribución, marca de agua y autorización de la voz de referencia (SHA-256 `35d1693d…709a1`). Lista en `06-audio/PLAN_LOCUCION_CHATTERBOX.md` §9. No se instala en el servidor de producción.
+Piper: descartado como narrador definitivo (4,6 y 4,8 sobre 10); se conserva solo para temporización.

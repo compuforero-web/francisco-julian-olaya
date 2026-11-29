@@ -32,6 +32,7 @@ rclone.conf
 !09-auditoria/fotogramas/*.png
 !09-auditoria/legibilidad/*.png
 !09-auditoria/animatic/*.png
+!03-storyboard/esquemas/*.png
 # Temporales
 .DS_Store
 tmp/

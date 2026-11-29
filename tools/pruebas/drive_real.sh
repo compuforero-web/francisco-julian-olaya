@@ -15,7 +15,7 @@ command -v rclone >/dev/null || { echo "rclone no está instalado: ver 00-direcc
 command -v python3 >/dev/null || { echo "falta python3"; exit 2; }
 REMOTE="${FJO_REMOTE:-fjo-drive}"
 rclone listremotes | grep -qx "$REMOTE:" || { echo "El remote $REMOTE no está configurado: ver 00-direccion/PRUEBA_DRIVE_REAL.md"; exit 2; }
-BASE="${FJO_RAIZ_BASE:-GLOBALT_ROBOTICS/francisco-julian-olaya}"
+BASE="${FJO_RAIZ_BASE:-GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya}"
 SUB="_prueba_desechable_$(date +%Y%m%d_%H%M%S)_$$"
 export FJO_RAIZ="$BASE/$SUB"; export FJO_REMOTE="$REMOTE"
 T="$(mktemp -d)"; P="$T/proyecto"; PASS=0; FAIL=0

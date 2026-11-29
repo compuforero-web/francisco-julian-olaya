@@ -21,9 +21,11 @@
   "nota_sha256": "El hash identifica el archivo generado, no el resultado de volver a renderizar en otro entorno (no hay garantía de hashes idénticos entre plataformas).",
   "drive": {
     "remote_rclone": "fjo-drive",
-    "carpeta_raiz": "GLOBALT_ROBOTICS/francisco-julian-olaya",
+    "carpeta_raiz": "GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya",
     "carpeta_id": null,
-    "estado": "pendiente_de_configurar_por_edwin"
+    "estado": "verificado_por_productor_16_de_16_no_reproducido_por_claude",
+    "ruta_aprobada": "fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya",
+    "nota": "Orden 008: ruta unificada en tools/drive.py, drive_real.sh y DRIVE.md. Prueba real reportada por el productor (16/16, ida y vuelta idéntica, subárbol limpiado). Claude no tiene acceso a Drive ni repitió la prueba."
   },
   "assets": [
     {

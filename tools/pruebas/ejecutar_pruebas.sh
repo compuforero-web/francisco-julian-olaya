@@ -221,7 +221,7 @@ esperar "error de PERMISOS detiene la escritura (rc=2)" 2 DR permisos subir 06-a
 cond "tras los errores no se subió nada" bash -c "[ -z \"\$(find '$T/drive_stub' -type f)\" ]"
 cond "tras los errores el manifiesto sigue sin marcar como subido" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
 esperar "archivo inexistente (rclone código 3) se trata como 'no existe' y sube (rc=0)" 0 DR ok subir 06-audio
-cond "subida real con rclone simulado: archivo remoto presente" test -f "$T/drive_stub/GLOBALT_ROBOTICS/francisco-julian-olaya/06-audio/a.wav"
+cond "subida real con rclone simulado: archivo remoto presente" test -f "$T/drive_stub/GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/06-audio/a.wav"
 cond "manifiesto: a.wav estado = subido_verificado" test "$(mget "$M" 06-audio/a.wav estado)" = subido_verificado
 cond "manifiesto: a.wav sha256_remoto_verificado = True" test "$(mget "$M" 06-audio/a.wav sha256_remoto_verificado)" = True
 esperar "recurso aprobado que ya existe en Drive se detecta y se rechaza (rc=1)" 1 DR ok subir 06-audio
@@ -304,6 +304,46 @@ cond "animatic ajustado: 0 avisos" python3 -c "
 import json,sys; sys.exit(0 if len(json.load(open('$AN/ajd.json'))['avisos'])==0 else 1)"
 esperar "animatic: huecos discontinuos se rechazan (rc=1)" 1 python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --ajuste "$AN/aj_malo.json" --variante ajustado --props "$AN/x.json" --audio "$AN/x.wav"
 esperar "animatic: variante ajustado sin --ajuste se rechaza" 1 python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --variante ajustado --props "$AN/y.json" --audio "$AN/y.wav"
+
+echo; echo "=== D. Storyboard y recursos visuales (Orden 008) ==="
+SB="$T/sb"; mkdir -p "$SB/tools/storyboard" "$SB/03-storyboard/datos" "$SB/03-storyboard/esquemas"
+cp "$REPO/tools/storyboard/generar_storyboard.py" "$SB/tools/storyboard/"; cp "$REPO"/03-storyboard/datos/*.json "$SB/03-storyboard/datos/"
+GS() { python3 -I "$SB/tools/storyboard/generar_storyboard.py" "$@"; }
+MUT() {  # MUT archivo "codigo python que modifica d"  (restaura el original después)
+  cp "$SB/03-storyboard/datos/$1" "$SB/orig.json"
+  python3 -c "
+import json; f='$SB/03-storyboard/datos/$1'; d=json.load(open(f)); $2
+json.dump(d,open(f,'w'),ensure_ascii=False)"
+}
+REST() { cp "$SB/orig.json" "$SB/03-storyboard/datos/$1"; }
+esperar "storyboard: datos del repositorio válidos (rc=0)" 0 GS --comprobar
+esperar "storyboard: genera documentos y esquema (rc=0)" 0 GS
+cond "storyboard: hoja de esquema PNG creada" test -s "$SB/03-storyboard/esquemas/hoja_storyboard.png"
+cond "storyboard: los tres documentos derivados del repositorio están al día" bash -c "for f in STORYBOARD_V04_P1.md PROMPTS_RECURSOS.md LISTA_RECURSOS.md; do cmp -s '$SB/03-storyboard/'\$f '$REPO/03-storyboard/'\$f || exit 1; done"
+MUT storyboard_v04_p1.json "d['planos'][3]['f0']+=1"
+esperar "storyboard: hueco entre planos se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][-1]['f1']=1400"
+esperar "storyboard: total distinto de 1440 se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][0]['capas'].append('R-NO-EXISTE')"
+esperar "storyboard: recurso inexistente se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][0]['etiqueta_ia']=False"
+esperar "storyboard: etiqueta de IA ausente en una recreación se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][0]['camara']['zoom']=[1.0,1.6]"
+esperar "storyboard: zoom fuera de reglas se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT recursos.json "d['recursos'][0]['cubre_px']=1900"
+esperar "recursos: capa que mostraría bordes se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT recursos.json "d['recursos'][0]['ancho']=2000"
+esperar "recursos: densidad insuficiente para el zoom se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT recursos.json "d['recursos'][0]['sujeto']+=', bloody execution scene'"
+esperar "recursos: prompt con violencia se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT recursos.json "d['recursos'][4]['sujeto']+=', portrait of Francisco Olaya'"
+esperar "recursos: prompt con retrato de persona real se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT estilo.json "d['paleta']['blanco_calido']='#777777'"
+esperar "estilo: contraste insuficiente de la etiqueta se rechaza (rc=1)" 1 GS --comprobar; REST estilo.json
+MUT estilo.json "d['etiqueta_ia']['tamano_px_1080p']=30"
+esperar "estilo: etiqueta de 30 px se rechaza (rc=1)" 1 GS --comprobar; REST estilo.json
+esperar "storyboard: tras restaurar vuelve a ser válido (rc=0)" 0 GS --comprobar
+cond "drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh" bash -c "grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/drive.py' && grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/pruebas/drive_real.sh' && ! grep -q 'GLOBALT_ROBOTICS/francisco-julian-olaya' '$REPO/tools/drive.py' '$REPO/tools/pruebas/drive_real.sh' '$REPO/00-direccion/DRIVE.md' '$REPO/MANIFIESTO_ASSETS.json'"
 
 echo; echo "RESUMEN: $PASS pasaron, $FAIL fallaron"
 [ "$FAIL" = 0 ]
