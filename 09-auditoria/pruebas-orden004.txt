@@ -1,0 +1,112 @@
+Informe de pruebas — Orden 004 (2026-11-29)
+Entorno: Linux; ffmpeg/ffprobe 6.1.1; Python 3.13; Drive con almacén simulado y rclone simulado (rclone real no instalado)
+Comando: tools/pruebas/ejecutar_pruebas.sh 08-render/prueba-tecnica-5s.mp4
+Nota: ejecutadas contra el drive.py ANTERIOR (3690672), las pruebas de regresión fallan 11 veces, lo que demuestra que detectan los defectos.
+
+=== B. Verificador de render ===
+--- positivas
+PASS  prueba: video sin audio (render de la fase 00) (rc=0)
+PASS  prueba: video con audio AAC 48 kHz (rc=0)
+PASS  final: 60 s, 1440 fotogramas, AAC 48 kHz estéreo (rc=0)
+PASS  final: audio mono aprobado con advertencia (rc=0)
+--- negativas
+PASS  final: rechaza video sin audio (rc=1)
+PASS  final: rechaza el render de prueba de 5 s (rc=1)
+PASS  final: rechaza audio a 44,1 kHz (rc=1)
+PASS  final: rechaza 30 fps (1800 fotogramas) (rc=1)
+PASS  final: rechaza duración de 59 s (rc=1)
+PASS  final: rechaza 1280x720 (rc=1)
+PASS  final: rechaza yuv444p (rc=1)
+PASS  final: rechaza dos flujos de audio (rc=1)
+PASS  final: rechaza audio 2 s más corto (desfase) (rc=1)
+PASS  prueba: rechaza 1280x720 (rc=1)
+PASS  prueba: rechaza fotogramas a ritmo variable (rc=1)
+PASS  prueba: rechaza archivo con errores de decodificación (rc=1)
+PASS  rechaza archivo que no es video (rc=1)
+PASS  rechaza archivo inexistente (rc=1)
+PASS  rechaza perfil desconocido (rc=1)
+PASS  rechaza uso sin perfil (rc=1)
+
+=== A. Drive seguro (almacén simulado) ===
+--- positivas
+PASS  registrar voz.wav (rc=0)
+PASS  registrar clip.mp4 (rc=0)
+PASS  registrar ref.png (rc=0)
+PASS  subir 06-audio (rc=0)
+PASS  el almacén recibió voz.wav
+PASS  formato no permitido (nota.txt, .gitkeep) no se subió
+PASS  subir 08-render y 04-personajes (con barra final) (rc=0)
+PASS  listar 06-audio (rc=0)
+PASS  listar muestra voz.wav
+PASS  bajar 06-audio en proyecto limpio (SHA-256 verificado) (rc=0)
+PASS  archivo bajado idéntico al original
+PASS  bajar de nuevo es idempotente (rc=0)
+--- negativas: rutas y enlaces
+PASS  rechaza ruta absoluta /etc (rc=1)
+PASS  rechaza ruta absoluta dentro del proyecto (rc=1)
+PASS  rechaza '..' (rc=1)
+PASS  rechaza '08-render/../.git' (rc=1)
+PASS  rechaza 'x/../06-audio' (rc=1)
+PASS  rechaza barra invertida (rc=1)
+PASS  rechaza carpeta no autorizada 00-direccion (rc=1)
+PASS  rechaza carpeta vacía (rc=1)
+PASS  rechaza registrar ruta absoluta (rc=1)
+PASS  rechaza registrar con '..' (rc=1)
+PASS  rechaza enlace simbólico a archivo fuera del proyecto (rc=1)
+PASS  rechaza registrar un enlace simbólico (rc=1)
+PASS  rechaza enlace simbólico a carpeta (rc=1)
+PASS  rechaza carpeta autorizada que es enlace simbólico (rc=1)
+--- negativas: manifiesto y SHA-256
+PASS  rechaza subir archivo no registrado (rc=1)
+PASS  rechaza subir con SHA-256 local alterado (rc=3)
+PASS  rechaza bajar contenido alterado en el almacén (SHA-256) (rc=3)
+PASS  no materializó el archivo alterado
+PASS  no quedan temporales de descarga
+PASS  bajar ignora .sh/.exe y enlaces simbólicos del almacén (rc=0)
+PASS  no se materializaron .sh, .exe ni el enlace
+PASS  sí se bajó el archivo legítimo
+PASS  rechaza bajar archivo no registrado (no se aplica nada: se valida todo antes) (rc=1)
+PASS  no se materializó nada por el rechazo
+--- negativas: recursos aprobados
+PASS  rechaza sobrescribir en Drive un recurso aprobado (rc=1)
+PASS  permite sobrescribir con autorización del director (rc=0)
+PASS  rechaza bajar sobre archivo local distinto de recurso aprobado (rc=1)
+PASS  el archivo local aprobado quedó intacto
+PASS  permite bajar sobre aprobado con autorización (rc=0)
+PASS  rechaza registrar nuevo SHA de recurso aprobado sin autorización (rc=1)
+--- negativas: herramientas
+PASS  sin rclone ni almacén simulado: falla con código 2 (rc=2)
+
+=== Regresión Orden 004 ===
+--- 1. Escapes por enlaces en rutas de destino que aún no existen
+PASS  el almacén recibió la ruta anidada
+PASS  rechaza destino: 'sub' es enlace a carpeta existente (sin 'deep') (rc=1)
+PASS  no se escribió nada fuera del proyecto (enlace a carpeta existente)
+PASS  rechaza destino: 'sub' es enlace colgante (rc=1)
+PASS  no se creó la carpeta apuntada por el enlace colgante
+PASS  rechaza destino: enlace en un componente intermedio existente (rc=1)
+PASS  no se escribió nada fuera (componente intermedio)
+PASS  rechaza destino: un archivo ocupa el lugar de una carpeta (rc=1)
+PASS  acepta destino anidado legítimo que aún no existe (rc=0)
+PASS  el archivo anidado se materializó dentro del proyecto
+--- 2. Rclone.existe distingue 'no existe' de errores; 3. verificación tras subir
+PASS  estado inicial: local_pendiente_de_subir
+PASS  errores de AUTENTICACIÓN al comprobar existencia detienen la escritura (rc=2) (rc=2)
+PASS  con error de autenticación no se subió nada
+PASS  error de CONEXIÓN detiene la escritura (rc=2) (rc=2)
+PASS  error de PERMISOS detiene la escritura (rc=2) (rc=2)
+PASS  tras los errores no se subió nada
+PASS  tras los errores el manifiesto sigue sin marcar como subido
+PASS  archivo inexistente (rclone código 3) se trata como 'no existe' y sube (rc=0) (rc=0)
+PASS  subida real con rclone simulado: archivo remoto presente
+PASS  manifiesto: a.wav estado = subido_verificado
+PASS  manifiesto: a.wav sha256_remoto_verificado = True
+PASS  recurso aprobado que ya existe en Drive se detecta y se rechaza (rc=1) (rc=1)
+PASS  copia remota corrupta: la subida falla por SHA-256 (rc=3) (rc=3)
+PASS  copia remota corrupta: el manifiesto NO se marca como verificado
+PASS  copia remota corrupta: sha256_remoto_verificado sigue False
+PASS  bajar con rclone simulado verifica y materializa (rc=0) (rc=0)
+PASS  bajar con rclone simulado: archivos presentes
+PASS  al cambiar el hash, registrar restablece el estado de verificación
+
+RESUMEN: 91 pasaron, 0 fallaron

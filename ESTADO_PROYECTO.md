@@ -1,0 +1,33 @@
+# Estado del proyecto
+
+**Fecha:** 2026-11-29 · **Fase actual:** 00 (infraestructura) — cerrada técnicamente; PR #1 abierta, sin fusionar. Arquitectura aprobada (Orden 003); Orden 004 (cierre definitivo de infraestructura) aplicada en la misma PR, a la espera de la decisión de fusión del director.
+
+## Hecho
+- Repo remoto privado `compuforero-web/francisco-julian-olaya` (accesible; estaba vacío). `main` inicial vacío + rama `claude/fase-00-infraestructura` con el historial conservado (commit original `0da741d`).
+- Estructura de 11 carpetas, todas con `.gitkeep`; documentos base; `.gitignore`.
+- Entorno: Node 22.23.5, npm 10.9.9, FFmpeg/FFprobe 6.1.1 (libx264, aac, drawtext), Python 3.13, Chromium de Playwright. Remotion 4.0.547 y React 18.3.1 fijados (`package-lock.json`).
+- Repetidas desde cero (`npm ci`, `tsc`, render): compilación OK; render 1920×1080, 24 fps, 120 fotogramas, 5,000 s, `yuv420p`, ~381 KB, en ~31 s. SHA-256 idéntico a la ejecución anterior en el mismo entorno (sin garantía entre plataformas distintas).
+- Tres fotogramas para inspección: `09-auditoria/fotogramas/`.
+- Licencias registradas: `00-direccion/LICENCIAS.md`. Recuperación: `00-direccion/RECUPERACION.md`.
+
+## Orden 003 (mejoras previas a la fusión)
+- **A. Drive seguro:** `tools/drive.sh` restringido (carpetas autorizadas, sin rutas absolutas/`..`/enlaces, formatos permitidos, SHA-256 contra el manifiesto, no sobrescribe aprobados). Ver `00-direccion/DRIVE.md`.
+- **B. Verificador:** perfiles `prueba` y `final`, tolerancias y decodificación. Ver `00-direccion/VERIFICACION.md`.
+- **C. Recuperación:** el determinismo solo está comprobado en el mismo entorno (`RECUPERACION.md`).
+- **D. Arquitectura 2.5D híbrida:** registrada, sin implementar (`ARQUITECTURA_ARTISTICA.md`, D-008).
+- **Pruebas:** 63 positivas y negativas, 63 pasaron (`09-auditoria/pruebas-orden003.txt`). Drive probado solo con almacén simulado.
+
+## Orden 004 (cierre definitivo de infraestructura)
+- **Aprobaciones de la dirección registradas:** Remotion 4.0.547 autorizado bajo licencia gratuita (GLOBALT E.U., marca GLOBALT_ROBOTICS, 1 empleado declarado); MP4 de prueba de 5 s aprobado (SHA-256 `6f2b45cf…ff9e4`). Ver `MANIFIESTO_ASSETS.json`, `09-auditoria/AUDITORIA_DIRECTOR_FASE00.md`, `00-direccion/LICENCIAS.md`. Datos empresariales declarados; Claude no los verificó documentalmente.
+- **Correcciones de `tools/drive.py`:** (1) se valida cada componente de la ruta de destino, incluso con carpetas inexistentes: **el código anterior podía escribir fuera del proyecto** vía un enlace simbólico (defecto real, ya corregido); (2) `Rclone.existe` distingue «no existe» (códigos 3/4) de errores de autenticación, conexión o permisos, y estos detienen la escritura; (3) tras subir se verifica el SHA-256 remoto y el manifiesto solo se marca `subido_verificado` si coincide; (4) precisado que la descarga valida todo antes de aplicar pero **no es transaccional**.
+- **Pruebas:** 91 pasaron, 0 fallaron (`09-auditoria/pruebas-orden004.txt`). Las 28 nuevas incluyen regresión; contra el `drive.py` anterior fallan 11, así que detectan los defectos.
+
+## Limitaciones
+1. Licencia de Remotion: autorizada por la dirección (D-012). Vigilar el tope de 3 empleados y el cambio de licencia en Remotion 5.
+2. **Prueba real de Google Drive: PENDIENTE de integración externa (Edwin).** rclone no está instalado en el entorno de Claude; Drive se probó solo con almacén simulado y rclone simulado.
+3. La descarga no es transaccional (D-016): un fallo del sistema durante la escritura puede dejarla parcial. El MP4 y el bundle se entregan como archivos descargables, no por Drive.
+4. Sin audio/voz en off evaluados. Tipografía provisional (DejaVu Sans).
+5. Alternativa Motion Canvas (MIT) no probada.
+
+## Siguiente
+Decisión de fusión de la PR #1 por el director. No iniciar la fase 01 (investigación histórica) hasta su autorización. Integración externa: prueba real con Google Drive.

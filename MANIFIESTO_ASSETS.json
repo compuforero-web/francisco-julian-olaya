@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "empresa": {
+    "razon_social": "GLOBALT E.U.",
+    "marca_produccion": "GLOBALT_ROBOTICS",
+    "empleados_registrados": 1,
+    "empleado": "Edwin Forero",
+    "director_general": "ChatGPT",
+    "ingeniero_produccion": "Claude Code",
+    "fuente": "Declaración de la dirección en la Orden 004 (2026-11-29); Claude no la ha verificado documentalmente",
+    "licencia_remotion": {
+      "version": "4.0.547",
+      "categoria": "organización con fines de lucro de hasta 3 empleados (licencia gratuita)",
+      "estado": "autorizada_por_direccion",
+      "orden": "004",
+      "condiciones": "Revisar si el número de empleados supera 3, si cambia la naturaleza de la organización o antes de actualizar a Remotion 5 (la licencia cambia). Texto aplicable: 00-direccion/LICENCIAS.md"
+    }
+  },
+  "proyecto": "francisco-julian-olaya",
+  "politica": "Ningún archivo multimedia pesado se sube a GitHub. Se almacena en Google Drive y se registra aquí con su hash SHA-256. tools/drive.sh solo transfiere archivos registrados cuyo hash coincide. Un recurso con aprobado_por_direccion=true no se sobrescribe salvo que el director ponga sobrescritura_autorizada=true.",
+  "nota_sha256": "El hash identifica el archivo generado, no el resultado de volver a renderizar en otro entorno (no hay garantía de hashes idénticos entre plataformas).",
+  "drive": {
+    "remote_rclone": "fjo-drive",
+    "carpeta_raiz": "GLOBALT_ROBOTICS/francisco-julian-olaya",
+    "carpeta_id": null,
+    "estado": "pendiente_de_configurar_por_edwin"
+  },
+  "assets": [
+    {
+      "id": "render-prueba-tecnica-5s",
+      "fase": "00",
+      "ruta_local": "08-render/prueba-tecnica-5s.mp4",
+      "ruta_drive": "08-render/prueba-tecnica-5s.mp4",
+      "sha256": "6f2b45cff8f55ec34db1884996916d6382482cef273a0544f8d7db7c7deff9e4",
+      "bytes": 380788,
+      "estado": "local_pendiente_de_subir",
+      "tipo": "render_provisional",
+      "aprobado_por_direccion": true,
+      "sobrescritura_autorizada": false,
+      "aprobacion": {
+        "aprobado_por": "Director general (ChatGPT)",
+        "orden": "004",
+        "fecha": "2026-11-29",
+        "alcance": "Solo este render técnico provisional de 5 s (formas geométricas); no aprueba contenido histórico, narrativo ni artístico",
+        "metodo": "Inspección técnica y visual independiente realizada por la dirección (según la Orden 004)",
+        "sha256_aprobado": "6f2b45cff8f55ec34db1884996916d6382482cef273a0544f8d7db7c7deff9e4",
+        "registro": "09-auditoria/AUDITORIA_DIRECTOR_FASE00.md"
+      }
+    }
+  ]
+}
