@@ -1,0 +1,246 @@
+{
+ "version": 1,
+ "orden": "010",
+ "nota": "Datos derivados de storyboard_v04_p1.json y recursos.json (no editar a mano).",
+ "fps": 24,
+ "escenas": {
+  "P07": {
+   "id": "P07",
+   "bloque": "b3",
+   "fotogramas": 114,
+   "plano": "Plano medio",
+   "accion": "Niño de doce años (recreación interpretativa), tres cuartos de espalda, mira hacia la puerta; la vela lo ilumina por un costado y el rostro queda en sombra.",
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "pan_x_pct": [
+    0,
+    0
+   ],
+   "movimiento": "Acercamiento lento",
+   "fundido_entrada": 12,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    },
+    {
+     "id": "R-E05-L2",
+     "archivo": "R-E05-L2.png",
+     "tipo": "capa",
+     "z": 40,
+     "parallax": 0.5,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    },
+    {
+     "id": "R-C01-B",
+     "archivo": "R-C01-B.png",
+     "tipo": "personaje",
+     "z": 25,
+     "parallax": 0.6,
+     "cubre_px": 700,
+     "aspecto": 0.66667,
+     "anclaje": [
+      45,
+      62
+     ],
+     "respira": true
+    },
+    {
+     "id": "R-E05-L3",
+     "archivo": "R-E05-L3.png",
+     "tipo": "capa",
+     "z": 10,
+     "parallax": 1.0,
+     "cubre_px": 2304,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    }
+   ],
+   "vela": {
+    "x": 78,
+    "y": 58
+   },
+   "subtitulo": "Según el informe de Daniel Arias Argáez, su hijo Francisco Julián tenía apenas doce años.",
+   "rotulo": "",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 60,
+   "sintetico": false
+  },
+  "P09": {
+   "id": "P09",
+   "bloque": "b4",
+   "fotogramas": 84,
+   "plano": "Primer plano",
+   "accion": "Primer plano del niño con la mandíbula firme y las manos apretadas; el gesto se lee como silencio, sin diálogo.",
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "pan_x_pct": [
+    0,
+    0
+   ],
+   "movimiento": "Acercamiento muy lento",
+   "fundido_entrada": 0,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    },
+    {
+     "id": "R-C01-D",
+     "archivo": "R-C01-D.png",
+     "tipo": "personaje",
+     "z": 25,
+     "parallax": 0.6,
+     "cubre_px": 900,
+     "aspecto": 1.0,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": true
+    },
+    {
+     "id": "R-C01-E",
+     "archivo": "R-C01-E.png",
+     "tipo": "personaje",
+     "z": 20,
+     "parallax": 0.7,
+     "cubre_px": 600,
+     "aspecto": 2.0,
+     "anclaje": [
+      50,
+      82
+     ],
+     "respira": true
+    },
+    {
+     "id": "R-E05-L3",
+     "archivo": "R-E05-L3.png",
+     "tipo": "capa",
+     "z": 10,
+     "parallax": 1.0,
+     "cubre_px": 2304,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    }
+   ],
+   "vela": {
+    "x": 82,
+    "y": 40
+   },
+   "subtitulo": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato.",
+   "rotulo": "",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 60,
+   "sintetico": false
+  },
+  "P10": {
+   "id": "P10",
+   "bloque": "b4",
+   "fotogramas": 48,
+   "plano": "Plano general interior",
+   "accion": "Habitación vacía; la vela se agita. Rótulo «según ese relato» con la atribución «D. Arias Argáez, 1934».",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "pan_x_pct": [
+    0,
+    2
+   ],
+   "movimiento": "Retroceso visual lento por paralaje",
+   "fundido_entrada": 12,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    },
+    {
+     "id": "R-E05-L2",
+     "archivo": "R-E05-L2.png",
+     "tipo": "capa",
+     "z": 40,
+     "parallax": 0.5,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    },
+    {
+     "id": "R-E05-L3",
+     "archivo": "R-E05-L3.png",
+     "tipo": "capa",
+     "z": 10,
+     "parallax": 1.0,
+     "cubre_px": 2304,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false
+    }
+   ],
+   "vela": {
+    "x": 78,
+    "y": 58
+   },
+   "subtitulo": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato.",
+   "rotulo": "según ese relato · D. Arias Argáez, 1934",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 60,
+   "sintetico": false
+  }
+ }
+}

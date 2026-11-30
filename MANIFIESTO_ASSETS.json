@@ -88,6 +88,17 @@
       "aprobado_por_direccion": false,
       "sobrescritura_autorizada": false,
       "nota": "Animatic de 60 s con formas y tarjetas (sin recursos históricos finales) y voz eSpeak solo de temporización. Verificado con perfil final. Efímero en el entorno de Claude; se ofrece como descarga. Datos: 07-animacion/src/datos/"
+    },
+    {
+      "id": "paq-01-integracion-zip",
+      "descripcion": "ZIP del PAQ-01 (siete PNG, registro.json, LEEME) generado por ChatGPT; candidato técnico, no arte final",
+      "ruta_drive": "fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/PAQ-01_integracion.zip",
+      "drive_file_id": "1zqqbAwA24rkl1uQrpX9V2YK9_jVa_uUr",
+      "sha256": "df168b0a1a036b46def90441bb6c4284056921be150060b5033bf0ffb9a8a4dd",
+      "bytes": 37345304,
+      "estado": "declarado_en_orden_010_no_descargado_ni_verificado_por_claude",
+      "aprobado_por_direccion": false,
+      "nota": "Acceso a Drive bloqueado en la sesión de Claude (proxy 403); procedimiento local en 03-storyboard/INTEGRACION_PAQ01.md. El hash y el tamaño proceden de la orden."
     }
   ]
 }

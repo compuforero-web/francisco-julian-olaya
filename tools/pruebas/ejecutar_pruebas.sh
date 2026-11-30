@@ -307,7 +307,7 @@ esperar "animatic: variante ajustado sin --ajuste se rechaza" 1 python3 -I "$REP
 
 echo; echo "=== D. Storyboard y recursos visuales (Orden 008) ==="
 SB="$T/sb"; mkdir -p "$SB/tools/storyboard" "$SB/03-storyboard/datos" "$SB/03-storyboard/esquemas"
-mkdir -p "$SB/02-guion"; cp "$REPO/02-guion/GUION_V04.md" "$SB/02-guion/"; cp "$REPO"/tools/storyboard/*.py "$SB/tools/storyboard/"; cp "$REPO"/03-storyboard/datos/*.json "$SB/03-storyboard/datos/"
+mkdir -p "$SB/02-guion"; cp "$REPO/02-guion/GUION_V04.md" "$SB/02-guion/"; cp "$REPO"/tools/storyboard/*.py "$SB/tools/storyboard/"; mkdir -p "$SB/tools/paquete" "$SB/07-animacion/src/datos"; cp "$REPO"/tools/paquete/*.py "$SB/tools/paquete/"; cp "$REPO/07-animacion/src/datos/escenas_e05.props.json" "$SB/07-animacion/src/datos/"; cp "$REPO"/03-storyboard/datos/*.json "$SB/03-storyboard/datos/"
 GS() { python3 -I "$SB/tools/storyboard/generar_storyboard.py" "$@"; }
 MUT() {  # MUT archivo "codigo python que modifica d"  (restaura el original después)
   cp "$SB/03-storyboard/datos/$1" "$SB/orig.json"
@@ -387,6 +387,54 @@ esperar "paquete: personaje sin alfa (fondo sin recortar) se rechaza (rc=1)" 1 V
 python3 -I -c "
 from PIL import Image; Image.new('RGBA',(3200,1800),(40,50,70,255)).save('$PQ/R-E05-L2.png')"
 esperar "paquete: capa con alfa totalmente opaca se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+MUT storyboard_v04_p1.json "d['planos'][8]['capas'].append('R-C01-B')"
+esperar "Orden 010: cuerpo completo junto con cabeza/manos (duplicado) se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+esperar "Orden 010: props de las escenas P07/P09/P10 al día con el storyboard (rc=0)" 0 python3 -I "$REPO/tools/storyboard/generar_props_escenas.py" --comprobar
+echo "--- Integración local del PAQ-01 (Orden 010) con imágenes sintéticas ---"
+SY="$T/syn"; python3 -I "$SB/tools/paquete/crear_sinteticos.py" --salida "$SY" >/dev/null
+mkzip() {  # mkzip salida.zip dir [extra_nombre extra_contenido]
+  python3 -I - "$@" <<'PYEOF'
+import sys, os, zipfile, json, hashlib
+out, d = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(out, "w") as z:
+    reg = []
+    for f in sorted(os.listdir(d)):
+        z.write(os.path.join(d, f), "PAQ-01/" + f); reg.append({"id": f[:-4], "sha256": hashlib.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()})
+    z.writestr("PAQ-01/registro.json", json.dumps({"recursos": reg})); z.writestr("PAQ-01/LEEME.txt", "x")
+    if len(sys.argv) > 3: z.writestr(sys.argv[3], sys.argv[4])
+PYEOF
+}
+mkzip "$T/ok.zip" "$SY"; HOK="$(sha256sum "$T/ok.zip" | cut -d' ' -f1)"
+IN() { python3 -I "$SB/tools/paquete/integrar_paq01.py" "$@"; }
+esperar "integración: ZIP correcto con su hash (rc=0)" 0 IN --zip "$T/ok.zip" --destino "$T/out1" --sha256 "$HOK"
+cond "integración: original/ y trabajo/ extraídos con los 7 PNG" bash -c "[ \$(ls '$T/out1/PAQ-01/original'/R-*.png | wc -l) = 7 ] && [ \$(ls '$T/out1/PAQ-01/trabajo'/R-*.png | wc -l) = 7 ]"
+esperar "integración: hash distinto del esperado se rechaza sin extraer (rc=2)" 2 IN --zip "$T/ok.zip" --destino "$T/out2" --sha256 "$(printf 0%.0s $(seq 64))"
+cond "integración: nada extraído tras rechazo por hash" test ! -e "$T/out2/PAQ-01/original"
+mkzip "$T/slip.zip" "$SY" "PAQ-01/../evil.png" "x"; HS="$(sha256sum "$T/slip.zip" | cut -d' ' -f1)"
+esperar "integración: ZIP con «..» (zip-slip) se rechaza (rc=2)" 2 IN --zip "$T/slip.zip" --destino "$T/out3" --sha256 "$HS"
+cond "integración: nada escapó del destino (evil.png no existe)" bash -c "! find '$T' -name evil.png | grep -q ."
+mkzip "$T/extra.zip" "$SY" "PAQ-01/script.sh" "x"; HE="$(sha256sum "$T/extra.zip" | cut -d' ' -f1)"
+esperar "integración: archivo inesperado en el ZIP se rechaza (rc=2)" 2 IN --zip "$T/extra.zip" --destino "$T/out4" --sha256 "$HE"
+esperar "integración: destino dentro del repositorio se rechaza (rc=2)" 2 IN --zip "$T/ok.zip" --destino "$SB/dentro" --sha256 "$HOK"
+SY2="$T/syn2"; cp -r "$SY" "$SY2"
+python3 -I - "$SY2" <<'PYEOF'
+import sys
+from PIL import Image
+r = sys.argv[1] + "/R-C01-D.png"; im = Image.open(r).convert("RGBA"); im.putpixel((0, im.height - 1), (90, 62, 40, 45)); im.save(r)
+PYEOF
+mkzip "$T/borde.zip" "$SY2"; HB="$(sha256sum "$T/borde.zip" | cut -d' ' -f1)"
+esperar "integración: alfa 45 en esquina se detecta y la verificación técnica falla (rc=1)" 1 IN --zip "$T/borde.zip" --destino "$T/out5" --sha256 "$HB"
+esperar "integración: --corregir-bordes repara y supera la verificación (rc=0)" 0 IN --zip "$T/borde.zip" --destino "$T/out6" --sha256 "$HB" --corregir-bordes
+cond "integración: el original conserva alfa 45 y la copia corregida 0" python3 -I -c "
+from PIL import Image
+o=Image.open('$T/out6/PAQ-01/original/R-C01-D.png').convert('RGBA'); t=Image.open('$T/out6/PAQ-01/trabajo/R-C01-D.png').convert('RGBA')
+import sys; sys.exit(0 if o.getpixel((0,o.height-1))[3]==45 and t.getpixel((0,t.height-1))[3]==0 else 1)"
+cond "integración: correcciones.json registra hash original y nuevo distintos" python3 -I -c "
+import json,sys; c=json.load(open('$T/out6/PAQ-01/correcciones.json'))['correcciones']; sys.exit(0 if len(c)==1 and c[0]['id']=='R-C01-D' and c[0]['sha256_original']!=c[0]['sha256_corregido'] else 1)"
+for P in P07 P09 P10; do esperar "composición $P (sintética): sin solapamientos incoherentes (rc=0)" 0 python3 -I "$SB/tools/storyboard/verificar_paquete.py" --paquete PAQ-01 --carpeta "$SY" --analizar $P; done
+SY3="$T/syn3"; cp -r "$SY" "$SY3"; python3 -I -c "
+from PIL import Image; Image.new('RGBA',(3840,2160),(30,20,10,255)).save('$SY3/R-E05-L3.png')"
+esperar "composición P07: marco opaco que tapa al niño se detecta (rc=1)" 1 python3 -I "$SB/tools/storyboard/verificar_paquete.py" --paquete PAQ-01 --carpeta "$SY3" --analizar P07
 esperar "storyboard: tras restaurar vuelve a ser válido (rc=0)" 0 GS --comprobar
 cond "drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh" bash -c "grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/drive.py' && grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/pruebas/drive_real.sh' && ! grep -q 'GLOBALT_ROBOTICS/francisco-julian-olaya' '$REPO/tools/drive.py' '$REPO/tools/pruebas/drive_real.sh'  '$REPO/MANIFIESTO_ASSETS.json'"
 

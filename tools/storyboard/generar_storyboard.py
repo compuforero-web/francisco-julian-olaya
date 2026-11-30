@@ -124,6 +124,8 @@ def validar(est, sb, rc, guion=None):
             err.append(f"{p['id']}: «discrepan» sugiere varias fuentes; usar «La fecha exacta sigue en estudio»")
         if p["id"] == "P16" and "La fecha exacta sigue en estudio" not in txt:
             err.append("P16: falta «La fecha exacta sigue en estudio»")
+        if "R-C01-B" in p["capas"] and ("R-C01-D" in p["capas"] or "R-C01-E" in p["capas"]):
+            err.append(f"{p['id']}: cuerpo completo (R-C01-B) junto con cabeza o manos duplicaría cuerpo y manos")
         if p["id"] == "P15" and "registro realista" not in txt:
             err.append("P15: el rango debe atribuirse al «registro realista»")
     p17 = [p for p in planos if p["id"] == "P17"]
