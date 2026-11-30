@@ -73,10 +73,18 @@
 - [x] Procedimiento local reproducible y seguro de integración (`tools/paquete/integrar_paq01.py`)
 - [x] Análisis de composición y anclajes (`verificar_paquete.py --analizar`); regla anti-duplicado de cuerpo y manos
 - [x] Composición Remotion `EscenaP07`, `EscenaP09`, `EscenaP10` (sintéticas, rotuladas); 162 pruebas, 0 fallos
-- [ ] **Productor / dirección:** hacer llegar el ZIP a un equipo que ejecute el procedimiento (o autorizar un medio de recepción aquí) y confirmar SHA-256 `df168b0a…a4dd`
-- [ ] **Dirección:** revisar pies de R-C01-B, identidad de C01, mesa/marco/manos, posición de la vela y anclajes con el arte real
-- [ ] Corregir borde de R-C01-D (alfa 45) con `--corregir-bordes` y registrar el hash nuevo; subir a Drive solo con aprobación
+- [x] ZIP obtenido por fragmentos con el conector autorizado y SHA-256 `df168b0a…a4dd` confirmado (Orden 011)
+- [ ] **Dirección:** revisar identidad de C01, rostro nítido, mesa/marco/manos y vela con el arte real (pies de R-C01-B: sin hallazgos)
+- [x] Borde de R-C01-D (alfa 45) y de R-C01-B corregidos en copias con hash nuevo; pendiente subir a Drive solo con aprobación
 - [ ] Decidir si P09 lleva la mesa (L2) y ver la etiqueta de 60 px sobre el arte real
+
+## Orden 011 — Transferencia por fragmentos e integración real
+- [x] Descargar cinco fragmentos y manifiesto por el conector; verificar hashes, reconstruir el ZIP y comprobar integridad
+- [x] Integración real, corrección de bordes en copias, ajuste de anclajes al arte real
+- [x] Renders reales de P07, P09 y P10 y hoja de contacto real ligera; 162 pruebas, 0 fallos
+- [ ] **Dirección:** decidir sobre rostro nítido, costura de manos, rótulos que tapan, doble puerta, luces múltiples e iglesia de la ventana
+- [ ] **Dirección:** canal autorizado para exportar los MP4 si se quieren ver; decidir si se sube a Drive la versión corregida
+- [ ] Resto de planos del storyboard y tarjeta final
 
 ## Fases siguientes (sin iniciar; esperan dirección)
 01 investigación · 02 guion · 03 storyboard · 04 personajes · 05 escenarios · 06 audio · 07 animación · 08 render · 09 auditoría · 10 entrega

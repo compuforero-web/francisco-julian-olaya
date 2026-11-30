@@ -41,6 +41,9 @@
 | D-037 | 2026-11-30 | Acceso a Drive bloqueado en la sesión de Claude (proxy 403, sin rclone): no se elude ni se piden tokens; el PAQ-01 real no se descargó ni se verificó. Procedimiento local reproducible en `03-storyboard/INTEGRACION_PAQ01.md` | Orden 010 | Director (instrucción de la orden) |
 | D-038 | 2026-11-30 | Escenas P07, P09 y P10 en Remotion (`EscenaE05`), con datos derivados del storyboard; probadas solo con imágenes sintéticas rotuladas, sin afirmar render real. Los PNG llegan con `--public-dir` y nunca entran en Git | Orden 010 | Claude; pendiente de revisión de dirección |
 | D-039 | 2026-11-30 | Correcciones de borde (p. ej. alfa 45 en R-C01-D) solo en copias de `trabajo/` con hash nuevo registrado; el original no se altera. Un plano no puede mezclar el cuerpo completo (B) con cabeza o manos (D, E) | Orden 010 | Director |
+| D-040 | 2026-11-30 | PAQ-01 obtenido por el conector autorizado en cinco fragmentos (< 10 MB), con hashes individuales y SHA-256 total verificados por Claude; no se descarga por otras vías | Orden 011 | Director |
+| D-041 | 2026-11-30 | Integración real: copias corregidas de R-C01-B y R-C01-D (alfa residual de borde) con hash nuevo; originales sin alterar; anclajes y tamaños de E05 y C01 ajustados al arte real (marco 3000 px, mesa 1100 px, niño 560 px); renders P07, P09 y P10 son **candidatos técnicos, no aprobación artística** | Orden 011 | Claude; pendiente de revisión de dirección |
+| D-042 | 2026-11-30 | Las piezas del mismo personaje pueden superponerse (manos sobre hombros) y no cuentan como tapadura en el análisis de composición; el borde superior plano de R-C01-E se difumina por máscara | Orden 011 | Claude |
 
 ## Licencia
 Ver `00-direccion/LICENCIAS.md` (texto verificado de Remotion 4.0.547).
