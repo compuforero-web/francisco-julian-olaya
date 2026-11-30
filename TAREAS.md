@@ -88,3 +88,10 @@
 
 ## Fases siguientes (sin iniciar; esperan dirección)
 01 investigación · 02 guion · 03 storyboard · 04 personajes · 05 escenarios · 06 audio · 07 animación · 08 render · 09 auditoría · 10 entrega
+
+## Orden 012 — Refinamiento cinematográfico y muestra
+- [x] Planos P07, P09a, P09b y P10 refinados; muestra de 10,25 s a 720p; hoja de contacto V2; informes 012 y actual
+- [ ] **Director:** evaluar el movimiento real de la muestra; decidir rostro nítido, plano de manos (P09b) y luz
+- [ ] **Director:** confirmar etiqueta (44 px arriba) y alinear `estilo.json`/storyboard; sincronía de subtítulos con locución
+- [ ] Canal para llevar MP4 a Drive sin pasar el binario por el contexto
+- [ ] No iniciar otros paquetes hasta revisar la muestra

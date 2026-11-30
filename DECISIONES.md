@@ -44,6 +44,9 @@
 | D-040 | 2026-11-30 | PAQ-01 obtenido por el conector autorizado en cinco fragmentos (< 10 MB), con hashes individuales y SHA-256 total verificados por Claude; no se descarga por otras vías | Orden 011 | Director |
 | D-041 | 2026-11-30 | Integración real: copias corregidas de R-C01-B y R-C01-D (alfa residual de borde) con hash nuevo; originales sin alterar; anclajes y tamaños de E05 y C01 ajustados al arte real (marco 3000 px, mesa 1100 px, niño 560 px); renders P07, P09 y P10 son **candidatos técnicos, no aprobación artística** | Orden 011 | Claude; pendiente de revisión de dirección |
 | D-042 | 2026-11-30 | Las piezas del mismo personaje pueden superponerse (manos sobre hombros) y no cuentan como tapadura en el análisis de composición; el borde superior plano de R-C01-E se difumina por máscara | Orden 011 | Claude |
+| D-043 | 2026-11-30 | Etiqueta de IA en los planos de la orden 012: esquina superior derecha, una línea, 44 px (criterio anterior 58–64 px inferior derecha ajustado por dirección); subtítulos de 52 px por frases breves con margen inferior. `estilo.json` aún no alineado | Orden 012 | Director |
+| D-044 | 2026-11-30 | Sin marco L3 en P07, P09 y P10; P09 se divide en P09a (rostro, 48 f) y P09b (manos, 36 f) sin cambiar los 84 f; sombra de contacto y ambiente nocturno por código | Orden 012 | Director |
+| D-045 | 2026-11-30 | Muestra de 10,25 s (planos no contiguos, sin locución), 720p, 2,1 MB, entregada como adjunto de la sesión; no está en Git ni en Drive (el conector exige pasar el binario por el contexto) | Orden 012 | Director |
 
 ## Licencia
 Ver `00-direccion/LICENCIAS.md` (texto verificado de Remotion 4.0.547).
