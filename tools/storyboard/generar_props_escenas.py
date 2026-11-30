@@ -3,7 +3,7 @@
   python3 -I tools/storyboard/generar_props_escenas.py [--comprobar]
 Salida: 07-animacion/src/datos/escenas_e05.props.json. Sin red, sin imágenes.
 """
-import argparse, json, os, sys
+import argparse, copy, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 from generar_storyboard import cargar, RAIZ  # noqa: E402
 
@@ -13,6 +13,56 @@ ROTULO = {"P10": "según ese relato · D. Arias Argáez, 1934"}
 # Vela: si la escena incluye la capa de la mesa (R-E05-L2) el resplandor se ancla a la vela dibujada
 # (fracción de esa imagen, medida sobre el arte real, Orden 011); si no, posición fija estimada (%).
 VELA_FIJA = {"P07": [68, 46], "P09": [86, 52], "P10": [68, 46]}
+
+
+# Orden 012 (refinamiento cinematográfico): variantes de los planos de muestra. Se parte de los planos P07, P09 y P10
+# del storyboard y se aplican las correcciones de dirección (sin marco L3 superpuesto, sombra de contacto, rostro en el
+# tercio superior, plano detalle de manos separado dentro de los 84 f de P09, ambiente nocturno, frases breves).
+GRADO_FONDO = "brightness(0.82) saturate(0.92)"
+GRADO_PJ = "brightness(0.74) saturate(0.86) contrast(1.05)"
+
+
+def _sin(capas, rid):
+    return [c for c in capas if c["id"] != rid]
+
+
+def _capa(capas, rid):
+    return next(c for c in capas if c["id"] == rid)
+
+
+def variantes_012(esc, est):
+    base = {k: copy.deepcopy(v) for k, v in esc.items()}
+    etq = est["etiqueta_ia"]["texto"]
+    comun = {"etiquetaIa": etq, "tamanoEtiquetaPx": 44, "bordes_oscuros": 0.7, "luz_vela": 0.3, "subtitulo_px": 52, "orden": "012"}
+    out = {}
+    # P07: sin marco; cuerpo más pequeño y alto para que subtítulo y etiqueta no tapen las piernas; sombra de contacto
+    a = base["P07"]; a["capas"] = _sin(a["capas"], "R-E05-L3")
+    _capa(a["capas"], "R-E05-L1")["filtro"] = GRADO_FONDO
+    b = _capa(a["capas"], "R-C01-B"); b["cubre_px"] = 500; b["anclaje"] = [37.7, 47.5]; b["filtro"] = GRADO_PJ
+    a.update(comun, zoom=[1.0, 1.1], id="P07", subtitulo="",
+             frases=[{"f0": 0, "f1": 60, "texto": "Según el informe de Daniel Arias Argáez,"}, {"f0": 60, "f1": 114, "texto": "su hijo Francisco Julián tenía apenas doce años."}],
+             sombra={"capa": "R-C01-B", "fx": 0.5, "fy": 0.974, "ancho_px": 420, "opacidad": 1.0})
+    out["P07"] = a
+    # P09a: rostro en el tercio superior; el pecho se funde en sombra (sin costura de manos)
+    c = copy.deepcopy(base["P09"]); c["capas"] = [x for x in c["capas"] if x["id"] in ("R-E05-L1", "R-C01-D")]
+    _capa(c["capas"], "R-E05-L1")["filtro"] = "brightness(0.62) saturate(0.85)"
+    d = _capa(c["capas"], "R-C01-D"); d["cubre_px"] = 1100; d["anclaje"] = [43.0, 53.6]; d["fundido_inferior"] = 0.42; d["filtro"] = "brightness(0.6) saturate(0.8) contrast(1.06) sepia(0.12)"
+    c.update(comun, id="P09a", fotogramas=48, zoom=[1.0, 1.08], plano="Primer plano (rostro en el tercio superior)", subtitulo="",
+             frases=[{"f0": 0, "f1": 48, "texto": "El niño se negó a revelar"}], bordes_oscuros=0.6)
+    out["P09a"] = c
+    # P09b: plano detalle separado de las manos (36 f), fondo desenfocado y oscuro
+    e = copy.deepcopy(base["P09"]); e["capas"] = [x for x in e["capas"] if x["id"] in ("R-E05-L1", "R-C01-E")]
+    _capa(e["capas"], "R-E05-L1")["filtro"] = "brightness(0.42) saturate(0.8) blur(7px)"
+    h = _capa(e["capas"], "R-C01-E"); h["cubre_px"] = 1900; h["anclaje"] = [50.0, 47.0]; h["fundido_superior"] = 0.62; h["filtro"] = "brightness(0.62) saturate(0.82) contrast(1.05)"
+    e.update(comun, id="P09b", fotogramas=36, zoom=[1.0, 1.05], plano="Plano detalle de las manos", subtitulo="",
+             frases=[{"f0": 0, "f1": 36, "texto": "su escondite,"}], bordes_oscuros=0.5)
+    out["P09b"] = e
+    # P10: habitación vacía sin marco superpuesto; la atribución va como rótulo discreto arriba a la izquierda
+    g = base["P10"]; g["capas"] = _sin(g["capas"], "R-E05-L3")
+    _capa(g["capas"], "R-E05-L1")["filtro"] = GRADO_FONDO
+    g.update(comun, id="P10", zoom=[1.0, 1.06], subtitulo="", frases=[{"f0": 0, "f1": 48, "texto": "según ese relato."}], rotulo="D. Arias Argáez, 1934")
+    out["P10"] = g
+    return out
 
 
 def construir():
@@ -34,6 +84,8 @@ def construir():
                                "vela_ancla": ({"capa": "R-E05-L2", "fx": recs["R-E05-L2"]["vela_img"][0], "fy": recs["R-E05-L2"]["vela_img"][1]} if "R-E05-L2" in p["capas"] else None),
                                "subtitulo": bl[SUBTITULO[pid]]["texto"], "rotulo": ROTULO.get(pid, ""), "etiquetaIa": est["etiqueta_ia"]["texto"],
                                "tamanoEtiquetaPx": est["etiqueta_ia"]["tamano_px_1080p"], "sintetico": False}
+    out["escenas_012"] = variantes_012(out["escenas"], est)
+    out["orden"] = "012"
     return out
 
 

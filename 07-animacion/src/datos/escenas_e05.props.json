@@ -1,6 +1,6 @@
 {
  "version": 1,
- "orden": "010",
+ "orden": "012",
  "nota": "Datos derivados de storyboard_v04_p1.json y recursos.json (no editar a mano).",
  "fps": 24,
  "escenas": {
@@ -263,6 +263,331 @@
    "etiquetaIa": "Recreación histórica con apoyo de IA",
    "tamanoEtiquetaPx": 60,
    "sintetico": false
+  }
+ },
+ "escenas_012": {
+  "P07": {
+   "id": "P07",
+   "bloque": "b3",
+   "fotogramas": 114,
+   "plano": "Plano medio",
+   "accion": "Niño de doce años (recreación interpretativa), tres cuartos de espalda, mira hacia la puerta; la vela lo ilumina por un costado y el rostro queda en sombra.",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "pan_x_pct": [
+    0,
+    0
+   ],
+   "movimiento": "Acercamiento lento",
+   "fundido_entrada": 12,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false,
+     "fundido_superior": 0,
+     "filtro": "brightness(0.82) saturate(0.92)"
+    },
+    {
+     "id": "R-E05-L2",
+     "archivo": "R-E05-L2.png",
+     "tipo": "capa",
+     "z": 40,
+     "parallax": 0.5,
+     "cubre_px": 1100,
+     "aspecto": 1.77778,
+     "anclaje": [
+      68.65,
+      63.89
+     ],
+     "respira": false,
+     "fundido_superior": 0
+    },
+    {
+     "id": "R-C01-B",
+     "archivo": "R-C01-B.png",
+     "tipo": "personaje",
+     "z": 25,
+     "parallax": 0.6,
+     "cubre_px": 500,
+     "aspecto": 0.66667,
+     "anclaje": [
+      37.7,
+      47.5
+     ],
+     "respira": true,
+     "fundido_superior": 0,
+     "filtro": "brightness(0.74) saturate(0.86) contrast(1.05)"
+    }
+   ],
+   "vela": {
+    "x": 68,
+    "y": 46
+   },
+   "vela_ancla": {
+    "capa": "R-E05-L2",
+    "fx": 0.484,
+    "fy": 0.22
+   },
+   "subtitulo": "",
+   "rotulo": "",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 44,
+   "sintetico": false,
+   "bordes_oscuros": 0.7,
+   "luz_vela": 0.3,
+   "subtitulo_px": 52,
+   "orden": "012",
+   "frases": [
+    {
+     "f0": 0,
+     "f1": 60,
+     "texto": "Según el informe de Daniel Arias Argáez,"
+    },
+    {
+     "f0": 60,
+     "f1": 114,
+     "texto": "su hijo Francisco Julián tenía apenas doce años."
+    }
+   ],
+   "sombra": {
+    "capa": "R-C01-B",
+    "fx": 0.5,
+    "fy": 0.974,
+    "ancho_px": 420,
+    "opacidad": 1.0
+   }
+  },
+  "P09a": {
+   "id": "P09a",
+   "bloque": "b4",
+   "fotogramas": 48,
+   "plano": "Primer plano (rostro en el tercio superior)",
+   "accion": "Primer plano del niño con la mandíbula firme y las manos apretadas; el gesto se lee como silencio, sin diálogo.",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "pan_x_pct": [
+    0,
+    0
+   ],
+   "movimiento": "Acercamiento muy lento",
+   "fundido_entrada": 0,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false,
+     "fundido_superior": 0,
+     "filtro": "brightness(0.62) saturate(0.85)"
+    },
+    {
+     "id": "R-C01-D",
+     "archivo": "R-C01-D.png",
+     "tipo": "personaje",
+     "z": 25,
+     "parallax": 0.6,
+     "cubre_px": 1100,
+     "aspecto": 1.0,
+     "anclaje": [
+      43.0,
+      53.6
+     ],
+     "respira": true,
+     "fundido_superior": 0,
+     "fundido_inferior": 0.42,
+     "filtro": "brightness(0.6) saturate(0.8) contrast(1.06) sepia(0.12)"
+    }
+   ],
+   "vela": {
+    "x": 86,
+    "y": 52
+   },
+   "vela_ancla": null,
+   "subtitulo": "",
+   "rotulo": "",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 44,
+   "sintetico": false,
+   "bordes_oscuros": 0.6,
+   "luz_vela": 0.3,
+   "subtitulo_px": 52,
+   "orden": "012",
+   "frases": [
+    {
+     "f0": 0,
+     "f1": 48,
+     "texto": "El niño se negó a revelar"
+    }
+   ]
+  },
+  "P09b": {
+   "id": "P09b",
+   "bloque": "b4",
+   "fotogramas": 36,
+   "plano": "Plano detalle de las manos",
+   "accion": "Primer plano del niño con la mandíbula firme y las manos apretadas; el gesto se lee como silencio, sin diálogo.",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "pan_x_pct": [
+    0,
+    0
+   ],
+   "movimiento": "Acercamiento muy lento",
+   "fundido_entrada": 0,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false,
+     "fundido_superior": 0,
+     "filtro": "brightness(0.42) saturate(0.8) blur(7px)"
+    },
+    {
+     "id": "R-C01-E",
+     "archivo": "R-C01-E.png",
+     "tipo": "personaje",
+     "z": 20,
+     "parallax": 0.7,
+     "cubre_px": 1900,
+     "aspecto": 2.0,
+     "anclaje": [
+      50.0,
+      47.0
+     ],
+     "respira": true,
+     "fundido_superior": 0.62,
+     "filtro": "brightness(0.62) saturate(0.82) contrast(1.05)"
+    }
+   ],
+   "vela": {
+    "x": 86,
+    "y": 52
+   },
+   "vela_ancla": null,
+   "subtitulo": "",
+   "rotulo": "",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 44,
+   "sintetico": false,
+   "bordes_oscuros": 0.5,
+   "luz_vela": 0.3,
+   "subtitulo_px": 52,
+   "orden": "012",
+   "frases": [
+    {
+     "f0": 0,
+     "f1": 36,
+     "texto": "su escondite,"
+    }
+   ]
+  },
+  "P10": {
+   "id": "P10",
+   "bloque": "b4",
+   "fotogramas": 48,
+   "plano": "Plano general interior",
+   "accion": "Habitación vacía; la vela se agita. Rótulo «según ese relato» con la atribución «D. Arias Argáez, 1934».",
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "pan_x_pct": [
+    0,
+    2
+   ],
+   "movimiento": "Retroceso visual lento por paralaje",
+   "fundido_entrada": 12,
+   "capas": [
+    {
+     "id": "R-E05-L1",
+     "archivo": "R-E05-L1.png",
+     "tipo": "fondo",
+     "z": 80,
+     "parallax": 0.2,
+     "cubre_px": 2112,
+     "aspecto": 1.77778,
+     "anclaje": [
+      50,
+      50
+     ],
+     "respira": false,
+     "fundido_superior": 0,
+     "filtro": "brightness(0.82) saturate(0.92)"
+    },
+    {
+     "id": "R-E05-L2",
+     "archivo": "R-E05-L2.png",
+     "tipo": "capa",
+     "z": 40,
+     "parallax": 0.5,
+     "cubre_px": 1100,
+     "aspecto": 1.77778,
+     "anclaje": [
+      68.65,
+      63.89
+     ],
+     "respira": false,
+     "fundido_superior": 0
+    }
+   ],
+   "vela": {
+    "x": 68,
+    "y": 46
+   },
+   "vela_ancla": {
+    "capa": "R-E05-L2",
+    "fx": 0.484,
+    "fy": 0.22
+   },
+   "subtitulo": "",
+   "rotulo": "D. Arias Argáez, 1934",
+   "etiquetaIa": "Recreación histórica con apoyo de IA",
+   "tamanoEtiquetaPx": 44,
+   "sintetico": false,
+   "bordes_oscuros": 0.7,
+   "luz_vela": 0.3,
+   "subtitulo_px": 52,
+   "orden": "012",
+   "frases": [
+    {
+     "f0": 0,
+     "f1": 48,
+     "texto": "según ese relato."
+    }
+   ]
   }
  }
 }
