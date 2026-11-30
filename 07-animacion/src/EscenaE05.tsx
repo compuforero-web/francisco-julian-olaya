@@ -6,12 +6,13 @@ import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCon
 // etiqueta de IA se generan por código. Con `sintetico: true` se dibuja un aviso: NO es arte real.
 export type CapaE05 = {
   id: string; archivo: string; tipo: string; z: number; parallax: number; cubre_px: number;
-  aspecto: number; anclaje: [number, number]; respira: boolean;
+  aspecto: number; anclaje: [number, number]; respira: boolean; fundido_superior: number;
 };
+export type VelaAncla = {capa: string; fx: number; fy: number};
 export type EscenaE05Props = {
   id: string; bloque: string; fotogramas: number; plano: string; accion: string;
   zoom: [number, number]; pan_x_pct: [number, number]; movimiento: string; fundido_entrada: number;
-  capas: CapaE05[]; vela: {x: number; y: number}; subtitulo: string; rotulo: string;
+  capas: CapaE05[]; vela: {x: number; y: number}; vela_ancla: VelaAncla | null; subtitulo: string; rotulo: string;
   etiquetaIa: string; tamanoEtiquetaPx: number; sintetico: boolean;
 };
 
@@ -22,11 +23,19 @@ const BLANCO = '#F6F1E4', NEGRO = '#14100C', VELA = '#E9A64B';
 // ruido determinista (sin Math.random: el render debe ser reproducible)
 const hash = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-const Capa: React.FC<{c: CapaE05; zoom: number; pan: number; f: number; fps: number}> = ({c, zoom, pan, f, fps}) => {
+// misma geometría que tools/storyboard/verificar_paquete.py (colocar)
+const geometria = (c: CapaE05, zoom: number, pan: number) => {
   const w = c.cubre_px * zoom;
   const h = w / c.aspecto;
   const cx = W / 2 + (c.anclaje[0] / 100 * W - W / 2) * zoom - (pan / 100) * W * c.parallax;
-  let cy = H / 2 + (c.anclaje[1] / 100 * H - H / 2) * zoom;
+  const cy = H / 2 + (c.anclaje[1] / 100 * H - H / 2) * zoom;
+  return {w, h, cx, cy};
+};
+
+const Capa: React.FC<{c: CapaE05; zoom: number; pan: number; f: number; fps: number}> = ({c, zoom, pan, f, fps}) => {
+  const g = geometria(c, zoom, pan);
+  const {w, h, cx} = g;
+  let cy = g.cy;
   let rot = 0;
   if (c.respira) {                       // respiración sutil (≤ 6 px) y leve giro de cabeza; sin sincronía labial
     const ciclo = Math.sin((2 * Math.PI * f) / (fps * 4));
@@ -35,7 +44,8 @@ const Capa: React.FC<{c: CapaE05; zoom: number; pan: number; f: number; fps: num
   }
   return (
     <Img src={staticFile(c.archivo)}
-      style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `rotate(${rot}deg)`}} />
+      style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `rotate(${rot}deg)`,
+        ...(c.fundido_superior > 0 ? {WebkitMaskImage: `linear-gradient(to bottom, transparent 0%, black ${c.fundido_superior * 100}%)`, maskImage: `linear-gradient(to bottom, transparent 0%, black ${c.fundido_superior * 100}%)`} : {})}} />
   );
 };
 
@@ -58,13 +68,19 @@ export const EscenaE05: React.FC<EscenaE05Props> = (p) => {
   const pan = p.pan_x_pct[0] + (p.pan_x_pct[1] - p.pan_x_pct[0]) * t;
   const parpadeo = 0.82 + 0.18 * Math.sin(f * 0.9) * hash(Math.floor(f / 3)) + 0.06 * Math.sin(f * 0.23);
   const entrada = p.fundido_entrada > 0 ? interpolate(f, [0, p.fundido_entrada], [1, 0], {extrapolateRight: 'clamp'}) : 0;
-  const vx = p.vela.x / 100 * W, vy = p.vela.y / 100 * H;
+  let vx = p.vela.x / 100 * W, vy = p.vela.y / 100 * H;
+  const ancla = p.vela_ancla ? p.capas.find((c) => c.id === p.vela_ancla!.capa) : undefined;
+  if (p.vela_ancla && ancla) {   // el resplandor sigue a la vela dibujada con la cámara
+    const g = geometria(ancla, zoom, pan);
+    vx = g.cx - g.w / 2 + p.vela_ancla.fx * g.w;
+    vy = g.cy - g.h / 2 + p.vela_ancla.fy * g.h;
+  }
   const capas = [...p.capas].sort((a, b) => b.z - a.z);   // de lejos a cerca
   return (
     <AbsoluteFill style={{background: NEGRO, fontFamily: FONT}}>
       {capas.map((c) => <Capa key={c.id} c={c} zoom={zoom} pan={pan} f={f} fps={fps} />)}
       {/* luz de la vela por código: resplandor cálido que parpadea, a la derecha del encuadre */}
-      <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen', opacity: 0.55 * parpadeo,
+      <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen', opacity: 0.38 * parpadeo,
         background: `radial-gradient(circle at ${vx}px ${vy}px, rgba(233,166,75,0.55) 0px, rgba(233,166,75,0.18) 260px, rgba(233,166,75,0) 620px)`}} />
       <Polvo f={f} />
       {/* viñeta */}

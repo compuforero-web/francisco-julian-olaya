@@ -10,8 +10,9 @@ from generar_storyboard import cargar, RAIZ  # noqa: E402
 ESCENAS = ["P07", "P09", "P10"]
 SUBTITULO = {"P07": "b3", "P09": "b4", "P10": "b4"}
 ROTULO = {"P10": "según ese relato · D. Arias Argáez, 1934"}
-# Posición de la vela sobre el lienzo (%): estimada a la derecha (E05); ajustar con el arte real.
-VELA = {"P07": [78, 58], "P09": [82, 40], "P10": [78, 58]}
+# Vela: si la escena incluye la capa de la mesa (R-E05-L2) el resplandor se ancla a la vela dibujada
+# (fracción de esa imagen, medida sobre el arte real, Orden 011); si no, posición fija estimada (%).
+VELA_FIJA = {"P07": [68, 46], "P09": [86, 52], "P10": [68, 46]}
 
 
 def construir():
@@ -25,10 +26,12 @@ def construir():
             r = recs[rid]
             capas.append({"id": rid, "archivo": rid + ".png", "tipo": r["tipo"], "z": r["z"], "parallax": r["parallax"],
                           "cubre_px": r["cubre_px"], "aspecto": round(r["ancho"] / r["alto"], 5), "anclaje": r.get("anclaje_pct", [50, 50]),
-                          "respira": r["tipo"] == "personaje" and rid.startswith("R-C01")})
+                          "respira": r["tipo"] == "personaje" and rid.startswith("R-C01"),
+                          "fundido_superior": r.get("fundido_superior_pct", 0)})
         out["escenas"][pid] = {"id": pid, "bloque": p["bloque"], "fotogramas": p["f1"] - p["f0"], "plano": p["plano"], "accion": p["accion"],
                                "zoom": p["camara"]["zoom"], "pan_x_pct": p["camara"]["pan_x_pct"], "movimiento": p["camara"]["movimiento"],
-                               "fundido_entrada": p["entrada"]["fotogramas"], "capas": capas, "vela": {"x": VELA[pid][0], "y": VELA[pid][1]},
+                               "fundido_entrada": p["entrada"]["fotogramas"], "capas": capas, "vela": {"x": VELA_FIJA[pid][0], "y": VELA_FIJA[pid][1]},
+                               "vela_ancla": ({"capa": "R-E05-L2", "fx": recs["R-E05-L2"]["vela_img"][0], "fy": recs["R-E05-L2"]["vela_img"][1]} if "R-E05-L2" in p["capas"] else None),
                                "subtitulo": bl[SUBTITULO[pid]]["texto"], "rotulo": ROTULO.get(pid, ""), "etiquetaIa": est["etiqueta_ia"]["texto"],
                                "tamanoEtiquetaPx": est["etiqueta_ia"]["tamano_px_1080p"], "sintetico": False}
     return out

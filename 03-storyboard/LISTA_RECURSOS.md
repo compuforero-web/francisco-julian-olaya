@@ -31,8 +31,8 @@
 | R-E04-L1 | Muro de adobe nocturno | fondo | 2880×1620 | 2239 | no | 80 | 0,2 | 8160012 | P04, P08 | 05-escenarios |
 | R-E04-L2 | Puerta de madera | capa | 3200×1800 | 2239 | sí | 40 | 0,6 | 8160013 | P04, P08 | 05-escenarios |
 | R-E05-L1 | Interior de casa humilde (fondo) | fondo | 3200×1800 | 2535 | no | 80 | 0,2 | 8160014 | P05, P07, P09, P10 | 05-escenarios |
-| R-E05-L2 | Mesa y objetos domésticos | capa | 3200×1800 | 2535 | sí | 40 | 0,5 | 8160015 | P05, P07, P10 | 05-escenarios |
-| R-E05-L3 | Marco de puerta de primer plano | capa | 3840×2160 | 2765 | sí | 10 | 1,0 | 8160016 | P05, P07, P09, P10 | 05-escenarios |
+| R-E05-L2 | Mesa y objetos domésticos | capa | 3200×1800 | 1320 | sí | 40 | 0,5 | 8160015 | P05, P07, P10 | 05-escenarios |
+| R-E05-L3 | Marco de puerta de primer plano | capa | 3840×2160 | 3600 | sí | 10 | 1,0 | 8160016 | P05, P07, P09, P10 | 05-escenarios |
 | R-E06-D01 | Hoja recreada sin texto | documento | 3840×2160 | 2429 | no | 30 | 0,5 | 8160017 | P06, P11, P12, P15, P16 | 05-escenarios |
 | R-E06-D02 | Mesa de madera con tintero | fondo | 2880×1620 | 2429 | no | 90 | 0,1 | 8160018 | P06, P11, P12, P15, P16 | 05-escenarios |
 | R-E06-D03 | Mano anónima con pluma | capa | 2048×1024 | 704 | sí | 20 | 0,8 | 8160019 | P06, P11 | 05-escenarios |
@@ -43,9 +43,9 @@
 | R-E08-L2 | Edificios de la plaza actual | capa | 3200×1800 | 2281 | sí | 60 | 0,35 | 8160024 | P14 | 05-escenarios |
 | R-E08-L3 | Suelo y árboles de la plaza actual | capa | 3200×1800 | 2281 | sí | 20 | 0,7 | 8160025 | P14 | 05-escenarios |
 | R-C01-A | Hoja de modelo del niño (referencia, no se anima) | personaje | 3072×2048 | 1536 | no | 0 | 0,0 | 8160026 | referencia | 04-personajes |
-| R-C01-B | Niño tres cuartos de espalda, cuerpo completo | personaje | 2048×3072 | 840 | sí | 25 | 0,6 | 8160027 | P07 | 04-personajes |
-| R-C01-D | Cabeza y hombros tres cuartos, rostro interpretativo parcialmente iluminado | personaje | 2048×2048 | 1080 | sí | 25 | 0,6 | 8160028 | P09 | 04-personajes |
-| R-C01-E | Manos apretadas | personaje | 2048×1024 | 720 | sí | 20 | 0,7 | 8160029 | P09 | 04-personajes |
+| R-C01-B | Niño tres cuartos de espalda, cuerpo completo | personaje | 2048×3072 | 672 | sí | 25 | 0,6 | 8160027 | P07 | 04-personajes |
+| R-C01-D | Cabeza y hombros tres cuartos, rostro interpretativo parcialmente iluminado | personaje | 2048×2048 | 984 | sí | 25 | 0,6 | 8160028 | P09 | 04-personajes |
+| R-C01-E | Manos apretadas | personaje | 2048×1024 | 984 | sí | 20 | 0,7 | 8160029 | P09 | 04-personajes |
 | R-C02-A | Hoja de modelo del padre (referencia) | personaje | 3072×2048 | 1536 | no | 0 | 0,0 | 8160030 | referencia | 04-personajes |
 | R-C02-B | Hombre adulto de espaldas en contraluz | personaje | 2048×3072 | 874 | sí | 25 | 0,6 | 8160031 | P05 | 04-personajes |
 | R-C03-A | Siluetas de autoridades junto a la puerta | personaje | 3072×2048 | 1484 | sí | 35 | 0,55 | 8160032 | P04, P08 | 04-personajes |

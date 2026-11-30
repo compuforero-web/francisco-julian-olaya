@@ -78,6 +78,12 @@ def colocar(r, im, zoom, pan, W=1920, H=1080):
     cw = r["cubre_px"] * zoom
     ch = cw * im.height / im.width
     im = im.resize((max(1, round(cw)), max(1, round(ch))), Image.LANCZOS)
+    fs = r.get("fundido_superior_pct")
+    if fs:  # difumina el borde superior plano de la pieza (equivale a la máscara de EscenaE05.tsx)
+        rampa = Image.linear_gradient("L").resize((im.width, max(1, round(im.height * fs))))
+        mask = Image.new("L", im.size, 255); mask.paste(rampa, (0, 0))
+        a = im.getchannel("A"); from PIL import ImageChops
+        im.putalpha(ImageChops.multiply(a, mask))
     ax, ay = r.get("anclaje_pct", [50, 50])
     cx = W / 2 + (ax / 100 * W - W / 2) * zoom - pan / 100 * W * r["parallax"]
     cy = H / 2 + (ay / 100 * H - H / 2) * zoom

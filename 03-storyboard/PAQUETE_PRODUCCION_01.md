@@ -18,11 +18,11 @@ Criterios provisionales aprobados por dirección (Orden 009): paleta (`estilo.js
 |---|---|---|---|---|---|---|
 | R-C01-A | Hoja de modelo del niño (referencia, no se anima) | 3072×2048 | 1536 | RGB opaco | `R-C01-A.png` | 04-personajes |
 | R-E05-L1 | Interior de casa humilde (fondo) | 3200×1800 | 2535 | RGB opaco | `R-E05-L1.png` | 05-escenarios |
-| R-E05-L2 | Mesa y objetos domésticos | 3200×1800 | 2535 | RGBA | `R-E05-L2.png` | 05-escenarios |
-| R-E05-L3 | Marco de puerta de primer plano | 3840×2160 | 2765 | RGBA | `R-E05-L3.png` | 05-escenarios |
-| R-C01-B | Niño tres cuartos de espalda, cuerpo completo | 2048×3072 | 840 | RGBA | `R-C01-B.png` | 04-personajes |
-| R-C01-D | Cabeza y hombros tres cuartos, rostro interpretativo parcialmente iluminado | 2048×2048 | 1080 | RGBA | `R-C01-D.png` | 04-personajes |
-| R-C01-E | Manos apretadas | 2048×1024 | 720 | RGBA | `R-C01-E.png` | 04-personajes |
+| R-E05-L2 | Mesa y objetos domésticos | 3200×1800 | 1320 | RGBA | `R-E05-L2.png` | 05-escenarios |
+| R-E05-L3 | Marco de puerta de primer plano | 3840×2160 | 3600 | RGBA | `R-E05-L3.png` | 05-escenarios |
+| R-C01-B | Niño tres cuartos de espalda, cuerpo completo | 2048×3072 | 672 | RGBA | `R-C01-B.png` | 04-personajes |
+| R-C01-D | Cabeza y hombros tres cuartos, rostro interpretativo parcialmente iluminado | 2048×2048 | 984 | RGBA | `R-C01-D.png` | 04-personajes |
+| R-C01-E | Manos apretadas | 2048×1024 | 984 | RGBA | `R-C01-E.png` | 04-personajes |
 
 Reglas: PNG 8 bits sRGB; misma relación de aspecto que el objetivo (±1 %); si la herramienta entrega menos píxeles, se puede **ampliar con una herramienta gratuita y local** (registrándolo) siempre que el ancho final llegue al mínimo. Alfa real preferido; si la herramienta no lo ofrece, generar sobre **fondo plano `#FF00FF`** sin ese color en el sujeto y recortar. Bordes sin halo.
 
@@ -94,11 +94,11 @@ Anclaje (centro de la pieza sobre el lienzo de 1920×1080, en % ancho/alto) y ta
 | Recurso | Anclaje | Ancho sobre el lienzo (px) |
 |---|---|---|
 | R-E05-L1 | 50 %, 50 % | 2112 |
-| R-E05-L2 | 50 %, 50 % | 2112 |
-| R-E05-L3 | 50 %, 50 % | 2304 |
-| R-C01-B | 45 %, 62 % | 700 |
-| R-C01-D | 50 %, 50 % | 900 |
-| R-C01-E | 50 %, 82 % | 600 |
+| R-E05-L2 | 68.65 %, 63.89 % | 1100 |
+| R-E05-L3 | 50 %, 50 % | 3000 |
+| R-C01-B | 37.68 %, 55.74 % | 560 |
+| R-C01-D | 50.0 %, 63.89 % | 820 |
+| R-C01-E | 50.0 %, 93.06 % | 820 |
 
 Reglas de integración:
 - Las capas viven en Drive (`fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya`), no en GitHub; se descargan con `tools/drive.sh bajar` y se referencian por `staticFile` en la composición.

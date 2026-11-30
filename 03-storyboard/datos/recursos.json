@@ -342,11 +342,19 @@
    "ancho": 3200,
    "alto": 1800,
    "alfa": true,
-   "borde": true,
+   "borde": false,
    "parallax": 0.5,
    "z": 40,
-   "cubre_px": 2112,
-   "sujeto": "rustic wooden table with a single lit candle in a clay holder and a clay cup, simple stool, transparent background"
+   "cubre_px": 1100,
+   "sujeto": "rustic wooden table with a single lit candle in a clay holder and a clay cup, simple stool, transparent background",
+   "anclaje_pct": [
+    68.65,
+    63.89
+   ],
+   "vela_img": [
+    0.484,
+    0.22
+   ]
   },
   {
    "id": "R-E05-L3",
@@ -359,7 +367,7 @@
    "borde": true,
    "parallax": 1.0,
    "z": 10,
-   "cubre_px": 2304,
+   "cubre_px": 3000,
    "sujeto": "dark rough wooden door frame and edge of an open door in the foreground, night blue darkness, transparent center"
   },
   {
@@ -518,11 +526,11 @@
    "borde": false,
    "parallax": 0.6,
    "z": 25,
-   "cubre_px": 700,
+   "cubre_px": 560,
    "sujeto": "12-year-old rural boy seen three-quarter from behind, face partly turned toward the candle so only a stylized hint of cheek and jaw is visible, undyed cotton shirt, rough wool poncho, rolled trousers, candle light from the side, transparent background",
    "anclaje_pct": [
-    45,
-    62
+    37.68,
+    55.74
    ]
   },
   {
@@ -536,11 +544,11 @@
    "borde": false,
    "parallax": 0.6,
    "z": 25,
-   "cubre_px": 900,
+   "cubre_px": 820,
    "sujeto": "head and shoulders of a 12-year-old rural boy in three-quarter view, stylized painterly face partially lit with a few expressive features (firm closed mouth, one eye catching the candlelight), straw hat brim shading the upper face, candle rim light, interpretive illustration and not a likeness, transparent background",
    "anclaje_pct": [
-    50,
-    50
+    50.0,
+    63.89
    ]
   },
   {
@@ -554,12 +562,13 @@
    "borde": false,
    "parallax": 0.7,
    "z": 20,
-   "cubre_px": 600,
+   "cubre_px": 820,
    "sujeto": "a boy's clasped small hands tightly together, undyed cotton sleeves, candle rim light, transparent background",
    "anclaje_pct": [
-    50,
-    82
-   ]
+    50.0,
+    93.06
+   ],
+   "fundido_superior_pct": 0.18
   },
   {
    "id": "R-C02-A",

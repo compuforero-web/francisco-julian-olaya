@@ -33,7 +33,8 @@
       50,
       50
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     },
     {
      "id": "R-E05-L2",
@@ -41,13 +42,14 @@
      "tipo": "capa",
      "z": 40,
      "parallax": 0.5,
-     "cubre_px": 2112,
+     "cubre_px": 1100,
      "aspecto": 1.77778,
      "anclaje": [
-      50,
-      50
+      68.65,
+      63.89
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     },
     {
      "id": "R-C01-B",
@@ -55,13 +57,14 @@
      "tipo": "personaje",
      "z": 25,
      "parallax": 0.6,
-     "cubre_px": 700,
+     "cubre_px": 560,
      "aspecto": 0.66667,
      "anclaje": [
-      45,
-      62
+      37.68,
+      55.74
      ],
-     "respira": true
+     "respira": true,
+     "fundido_superior": 0
     },
     {
      "id": "R-E05-L3",
@@ -69,18 +72,24 @@
      "tipo": "capa",
      "z": 10,
      "parallax": 1.0,
-     "cubre_px": 2304,
+     "cubre_px": 3000,
      "aspecto": 1.77778,
      "anclaje": [
       50,
       50
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     }
    ],
    "vela": {
-    "x": 78,
-    "y": 58
+    "x": 68,
+    "y": 46
+   },
+   "vela_ancla": {
+    "capa": "R-E05-L2",
+    "fx": 0.484,
+    "fy": 0.22
    },
    "subtitulo": "Según el informe de Daniel Arias Argáez, su hijo Francisco Julián tenía apenas doce años.",
    "rotulo": "",
@@ -117,7 +126,8 @@
       50,
       50
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     },
     {
      "id": "R-C01-D",
@@ -125,13 +135,14 @@
      "tipo": "personaje",
      "z": 25,
      "parallax": 0.6,
-     "cubre_px": 900,
+     "cubre_px": 820,
      "aspecto": 1.0,
      "anclaje": [
-      50,
-      50
+      50.0,
+      63.89
      ],
-     "respira": true
+     "respira": true,
+     "fundido_superior": 0
     },
     {
      "id": "R-C01-E",
@@ -139,13 +150,14 @@
      "tipo": "personaje",
      "z": 20,
      "parallax": 0.7,
-     "cubre_px": 600,
+     "cubre_px": 820,
      "aspecto": 2.0,
      "anclaje": [
-      50,
-      82
+      50.0,
+      93.06
      ],
-     "respira": true
+     "respira": true,
+     "fundido_superior": 0.18
     },
     {
      "id": "R-E05-L3",
@@ -153,19 +165,21 @@
      "tipo": "capa",
      "z": 10,
      "parallax": 1.0,
-     "cubre_px": 2304,
+     "cubre_px": 3000,
      "aspecto": 1.77778,
      "anclaje": [
       50,
       50
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     }
    ],
    "vela": {
-    "x": 82,
-    "y": 40
+    "x": 86,
+    "y": 52
    },
+   "vela_ancla": null,
    "subtitulo": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato.",
    "rotulo": "",
    "etiquetaIa": "Recreación histórica con apoyo de IA",
@@ -201,7 +215,8 @@
       50,
       50
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     },
     {
      "id": "R-E05-L2",
@@ -209,13 +224,14 @@
      "tipo": "capa",
      "z": 40,
      "parallax": 0.5,
-     "cubre_px": 2112,
+     "cubre_px": 1100,
      "aspecto": 1.77778,
      "anclaje": [
-      50,
-      50
+      68.65,
+      63.89
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     },
     {
      "id": "R-E05-L3",
@@ -223,18 +239,24 @@
      "tipo": "capa",
      "z": 10,
      "parallax": 1.0,
-     "cubre_px": 2304,
+     "cubre_px": 3000,
      "aspecto": 1.77778,
      "anclaje": [
       50,
       50
      ],
-     "respira": false
+     "respira": false,
+     "fundido_superior": 0
     }
    ],
    "vela": {
-    "x": 78,
-    "y": 58
+    "x": 68,
+    "y": 46
+   },
+   "vela_ancla": {
+    "capa": "R-E05-L2",
+    "fx": 0.484,
+    "fy": 0.22
    },
    "subtitulo": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato.",
    "rotulo": "según ese relato · D. Arias Argáez, 1934",

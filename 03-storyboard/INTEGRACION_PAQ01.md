@@ -1,6 +1,6 @@
 # Integración del PAQ-01 y escenas P07, P09 y P10 — Orden 010
 
-**Estado:** composición y procedimiento **listos**; **el ZIP real no se pudo obtener desde esta sesión** (ver §1), por lo que **no hay render con el arte real**. Todo lo que se probó se hizo con imágenes **sintéticas** rotuladas «PRUEBA SINTÉTICA · NO ES ARTE REAL». El PAQ-01 es un **candidato técnico, no arte final**.
+**Actualización (Orden 011):** el ZIP real **sí se obtuvo** por fragmentos con el conector autorizado, se verificó y se integró; el resultado real, los defectos y los ajustes están en `03-storyboard/INTEGRACION_PAQ01_REAL.md`. Las §1 y §5 describen la situación y las pruebas sintéticas de la Orden 010 y se conservan como historial. El PAQ-01 es un **candidato técnico, no arte final**.
 
 ## 1. Impedimento de acceso a Google Drive
 | Dato | Valor |
