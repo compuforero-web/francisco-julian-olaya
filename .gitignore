@@ -34,6 +34,7 @@ rclone.conf
 !09-auditoria/animatic/*.png
 !03-storyboard/esquemas/*.png
 !09-auditoria/escenas-sinteticas/*.png
+!09-auditoria/escenas-reales/*.jpg
 # Temporales
 .DS_Store
 tmp/

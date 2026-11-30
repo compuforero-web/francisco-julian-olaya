@@ -140,10 +140,12 @@ def analizar(plano, sb, rc, carpeta):
             if vis == 0:
                 continue
             tapado = 0
-            if i + 1 < len(masks):
+            # las piezas del mismo personaje (p. ej. manos sobre cabeza y hombros) se superponen a propósito
+            cercanas = [masks[k] for k in range(i + 1, len(masks)) if not (r.get("personaje") and capas[k].get("personaje") == r.get("personaje"))]
+            if cercanas:
                 from PIL import ImageChops
-                cerca = masks[i + 1]
-                for m in masks[i + 2:]:
+                cerca = cercanas[0]
+                for m in cercanas[1:]:
                     cerca = ImageChops.lighter(cerca, m)
                 inter = ImageChops.multiply(masks[i].point(lambda v: 255 if v > 128 else 0), cerca.point(lambda v: 255 if v > 200 else 0))
                 tapado = inter.histogram()[255] / vis

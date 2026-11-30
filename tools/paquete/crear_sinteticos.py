@@ -34,7 +34,7 @@ def main():
                 d.ellipse([w * 0.40, h * 0.08, w * 0.60, h * 0.22], fill=(50, 36, 26, 255)); d.polygon([(w * 0.30, h * 0.25), (w * 0.70, h * 0.25), (w * 0.78, h * 0.86), (w * 0.22, h * 0.86)], fill=(90, 62, 40, 255))
                 d.rectangle([w * 0.30, h * 0.86, w * 0.70, h * 0.93], fill=(60, 44, 30, 255))
             elif rid == "R-C01-D":
-                d.ellipse([w * 0.30, h * 0.10, w * 0.70, h * 0.60], fill=(70, 50, 36, 255)); d.rectangle([w * 0.15, h * 0.62, w * 0.85, h * 0.95], fill=(90, 62, 40, 255))
+                d.ellipse([w * 0.35, h * 0.10, w * 0.65, h * 0.60], fill=(70, 50, 36, 255)); d.rectangle([w * 0.25, h * 0.62, w * 0.75, h * 0.95], fill=(90, 62, 40, 255))
             elif rid == "R-C01-E":
                 d.ellipse([w * 0.30, h * 0.20, w * 0.70, h * 0.80], fill=(150, 110, 80, 255))
             d.text((w * 0.5, h * 0.5), "SINTÉTICO", font=fuente(max(24, w // 18)), fill=(255, 255, 0, 255), anchor="mm")

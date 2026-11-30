@@ -96,9 +96,20 @@
       "drive_file_id": "1zqqbAwA24rkl1uQrpX9V2YK9_jVa_uUr",
       "sha256": "df168b0a1a036b46def90441bb6c4284056921be150060b5033bf0ffb9a8a4dd",
       "bytes": 37345304,
-      "estado": "declarado_en_orden_010_no_descargado_ni_verificado_por_claude",
+      "estado": "descargado_por_fragmentos_y_verificado_por_claude_orden_011",
       "aprobado_por_direccion": false,
-      "nota": "Acceso a Drive bloqueado en la sesión de Claude (proxy 403); procedimiento local en 03-storyboard/INTEGRACION_PAQ01.md. El hash y el tamaño proceden de la orden."
+      "nota": "Orden 011: cinco fragmentos descargados con el conector autorizado, hashes individuales y SHA-256 total coincidentes. No aprobado como arte final. Originales sin alterar; copias corregidas en trabajo/ con hash nuevo (09-auditoria/paq01-real/correcciones.json).",
+      "carpeta_fragmentos_drive": "GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/PAQ-01-transferencia (ID 1ZIiUHS5W4BU7a7azLxiNawYQ3GxCNPPJ)",
+      "correcciones_locales": {
+        "R-C01-B": {
+          "sha256_original": "e2e9faaa573e683913b07bdd84197b9e633f2ceafac892b41c97dbc3c75b594d",
+          "sha256_corregido": "251f6de580cd427167cbe3095ab180640d62ff42efdedaaac3e40d9740f4ef8c"
+        },
+        "R-C01-D": {
+          "sha256_original": "0b2110f48e771f54e9a9864d5e372420b54b2c7dfda64b46cb5a718a85db6a14",
+          "sha256_corregido": "07fac19a8028b8ef0a2e1f2c09159b94754d31e32c4a28b0e8dc80e987d331ac"
+        }
+      }
     }
   ]
 }
