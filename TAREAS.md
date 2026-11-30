@@ -68,5 +68,15 @@
 - [ ] Subir a Drive lo aprobado y registrar SHA-256 con `aprobado_por_direccion`
 - [ ] **Productor:** autorización de la voz de referencia y licencias exactas de Chatterbox; objetivo ≥ 8/10
 
+## Orden 010 — Integración del PAQ-01 y escenas P07, P09, P10
+- [x] Sincronizar `main`; leer la orden; comprobar acceso a Drive (bloqueado: proxy 403, sin rclone; no se eludió)
+- [x] Procedimiento local reproducible y seguro de integración (`tools/paquete/integrar_paq01.py`)
+- [x] Análisis de composición y anclajes (`verificar_paquete.py --analizar`); regla anti-duplicado de cuerpo y manos
+- [x] Composición Remotion `EscenaP07`, `EscenaP09`, `EscenaP10` (sintéticas, rotuladas); 162 pruebas, 0 fallos
+- [ ] **Productor / dirección:** hacer llegar el ZIP a un equipo que ejecute el procedimiento (o autorizar un medio de recepción aquí) y confirmar SHA-256 `df168b0a…a4dd`
+- [ ] **Dirección:** revisar pies de R-C01-B, identidad de C01, mesa/marco/manos, posición de la vela y anclajes con el arte real
+- [ ] Corregir borde de R-C01-D (alfa 45) con `--corregir-bordes` y registrar el hash nuevo; subir a Drive solo con aprobación
+- [ ] Decidir si P09 lleva la mesa (L2) y ver la etiqueta de 60 px sobre el arte real
+
 ## Fases siguientes (sin iniciar; esperan dirección)
 01 investigación · 02 guion · 03 storyboard · 04 personajes · 05 escenarios · 06 audio · 07 animación · 08 render · 09 auditoría · 10 entrega

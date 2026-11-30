@@ -38,6 +38,9 @@
 | D-034 | 2026-11-29 | Paleta, capas y etiqueta de IA aprobadas como criterios provisionales. Las 144 pruebas no equivalen a verificación artística | Orden 009 | Director |
 | D-035 | 2026-11-29 | Primer paquete de arte PAQ-01 (C01 y E05, 7 recursos): ChatGPT/dirección genera y aprueba; Claude entrega especificaciones, integración y verificador técnico (`verificar_paquete.py`); sin servicios, sin RunPod | Orden 009 | Director |
 | D-036 | 2026-11-29 | Locución: objetivo ≥ 8/10 (antes 7); no se clona la voz de un tercero sin autorización; si procede, voz predeterminada autorizada; sin instalar en servidor ni RunPod | Orden 009 | Director |
+| D-037 | 2026-11-30 | Acceso a Drive bloqueado en la sesión de Claude (proxy 403, sin rclone): no se elude ni se piden tokens; el PAQ-01 real no se descargó ni se verificó. Procedimiento local reproducible en `03-storyboard/INTEGRACION_PAQ01.md` | Orden 010 | Director (instrucción de la orden) |
+| D-038 | 2026-11-30 | Escenas P07, P09 y P10 en Remotion (`EscenaE05`), con datos derivados del storyboard; probadas solo con imágenes sintéticas rotuladas, sin afirmar render real. Los PNG llegan con `--public-dir` y nunca entran en Git | Orden 010 | Claude; pendiente de revisión de dirección |
+| D-039 | 2026-11-30 | Correcciones de borde (p. ej. alfa 45 en R-C01-D) solo en copias de `trabajo/` con hash nuevo registrado; el original no se altera. Un plano no puede mezclar el cuerpo completo (B) con cabeza o manos (D, E) | Orden 010 | Director |
 
 ## Licencia
 Ver `00-direccion/LICENCIAS.md` (texto verificado de Remotion 4.0.547).
