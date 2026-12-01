@@ -1,0 +1,16 @@
+Perfil: final · 08-render/animatic-v04-ajustado-provisional.mp4
+OK    exactamente un flujo de video (1)
+OK    codec de video H.264 (h264)
+OK    formato de píxel yuv420p (yuv420p)
+OK    resolución 1920x1080 (1920x1080)
+OK    24 fps constantes (r_frame_rate = avg_frame_rate) (r=24/1, avg=24/1)
+OK    1440 fotogramas (1440)
+OK    duración de video 60 s ±0.05 s (60.000 s)
+OK    paso entre fotogramas = 1/24 s ±1 ms (desviación máx 0.001 ms)
+OK    codec de audio AAC (aac)
+OK    audio a 48 kHz (48000 Hz)
+OK    audio de 1 o 2 canales (2)
+OK    duración de audio 60 s ±0.05 s (60.000 s)
+OK    desfase audio/video ≤ 0.05 s (0.000 s)
+OK    decodificación completa sin errores 
+RESULTADO: APROBADO

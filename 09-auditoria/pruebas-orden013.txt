@@ -1,0 +1,204 @@
+=== B. Verificador de render ===
+--- positivas
+PASS  prueba: video sin audio (render de la fase 00) (rc=0)
+PASS  prueba: video con audio AAC 48 kHz (rc=0)
+PASS  final: 60 s, 1440 fotogramas, AAC 48 kHz estéreo (rc=0)
+PASS  final: audio mono aprobado con advertencia (rc=0)
+--- negativas
+PASS  final: rechaza video sin audio (rc=1)
+PASS  final: rechaza el render de prueba de 5 s (rc=1)
+PASS  final: rechaza audio a 44,1 kHz (rc=1)
+PASS  final: rechaza 30 fps (1800 fotogramas) (rc=1)
+PASS  final: rechaza duración de 59 s (rc=1)
+PASS  final: rechaza 1280x720 (rc=1)
+PASS  final: rechaza yuv444p (rc=1)
+PASS  final: rechaza dos flujos de audio (rc=1)
+PASS  final: rechaza audio 2 s más corto (desfase) (rc=1)
+PASS  prueba: rechaza 1280x720 (rc=1)
+PASS  prueba: rechaza fotogramas a ritmo variable (rc=1)
+PASS  prueba: rechaza archivo con errores de decodificación (rc=1)
+PASS  rechaza archivo que no es video (rc=1)
+PASS  rechaza archivo inexistente (rc=1)
+PASS  rechaza perfil desconocido (rc=1)
+PASS  rechaza uso sin perfil (rc=1)
+
+=== A. Drive seguro (almacén simulado) ===
+--- positivas
+PASS  registrar voz.wav (rc=0)
+PASS  registrar clip.mp4 (rc=0)
+PASS  registrar ref.png (rc=0)
+PASS  subir 06-audio (rc=0)
+PASS  el almacén recibió voz.wav
+PASS  formato no permitido (nota.txt, .gitkeep) no se subió
+PASS  subir 08-render y 04-personajes (con barra final) (rc=0)
+PASS  listar 06-audio (rc=0)
+PASS  listar muestra voz.wav
+PASS  bajar 06-audio en proyecto limpio (SHA-256 verificado) (rc=0)
+PASS  archivo bajado idéntico al original
+PASS  bajar de nuevo es idempotente (rc=0)
+--- negativas: rutas y enlaces
+PASS  rechaza ruta absoluta /etc (rc=1)
+PASS  rechaza ruta absoluta dentro del proyecto (rc=1)
+PASS  rechaza '..' (rc=1)
+PASS  rechaza '08-render/../.git' (rc=1)
+PASS  rechaza 'x/../06-audio' (rc=1)
+PASS  rechaza barra invertida (rc=1)
+PASS  rechaza carpeta no autorizada 00-direccion (rc=1)
+PASS  rechaza carpeta vacía (rc=1)
+PASS  rechaza registrar ruta absoluta (rc=1)
+PASS  rechaza registrar con '..' (rc=1)
+PASS  rechaza enlace simbólico a archivo fuera del proyecto (rc=1)
+PASS  rechaza registrar un enlace simbólico (rc=1)
+PASS  rechaza enlace simbólico a carpeta (rc=1)
+PASS  rechaza carpeta autorizada que es enlace simbólico (rc=1)
+--- negativas: manifiesto y SHA-256
+PASS  rechaza subir archivo no registrado (rc=1)
+PASS  rechaza subir con SHA-256 local alterado (rc=3)
+PASS  rechaza bajar contenido alterado en el almacén (SHA-256) (rc=3)
+PASS  no materializó el archivo alterado
+PASS  no quedan temporales de descarga
+PASS  bajar ignora .sh/.exe y enlaces simbólicos del almacén (rc=0)
+PASS  no se materializaron .sh, .exe ni el enlace
+PASS  sí se bajó el archivo legítimo
+PASS  rechaza bajar archivo no registrado (no se aplica nada: se valida todo antes) (rc=1)
+PASS  no se materializó nada por el rechazo
+--- negativas: recursos aprobados
+PASS  rechaza sobrescribir en Drive un recurso aprobado (rc=1)
+PASS  permite sobrescribir con autorización del director (rc=0)
+PASS  rechaza bajar sobre archivo local distinto de recurso aprobado (rc=1)
+PASS  el archivo local aprobado quedó intacto
+PASS  permite bajar sobre aprobado con autorización (rc=0)
+PASS  rechaza registrar nuevo SHA de recurso aprobado sin autorización (rc=1)
+--- negativas: herramientas
+PASS  sin rclone ni almacén simulado: falla con código 2 (rc=2)
+
+=== Regresión Orden 004 ===
+--- 1. Escapes por enlaces en rutas de destino que aún no existen
+PASS  el almacén recibió la ruta anidada
+PASS  rechaza destino: 'sub' es enlace a carpeta existente (sin 'deep') (rc=1)
+PASS  no se escribió nada fuera del proyecto (enlace a carpeta existente)
+PASS  rechaza destino: 'sub' es enlace colgante (rc=1)
+PASS  no se creó la carpeta apuntada por el enlace colgante
+PASS  rechaza destino: enlace en un componente intermedio existente (rc=1)
+PASS  no se escribió nada fuera (componente intermedio)
+PASS  rechaza destino: un archivo ocupa el lugar de una carpeta (rc=1)
+PASS  acepta destino anidado legítimo que aún no existe (rc=0)
+PASS  el archivo anidado se materializó dentro del proyecto
+--- 2. Rclone.existe distingue 'no existe' de errores; 3. verificación tras subir
+PASS  estado inicial: local_pendiente_de_subir
+PASS  errores de AUTENTICACIÓN al comprobar existencia detienen la escritura (rc=2) (rc=2)
+PASS  con error de autenticación no se subió nada
+PASS  error de CONEXIÓN detiene la escritura (rc=2) (rc=2)
+PASS  error de PERMISOS detiene la escritura (rc=2) (rc=2)
+PASS  tras los errores no se subió nada
+PASS  tras los errores el manifiesto sigue sin marcar como subido
+PASS  archivo inexistente (rclone código 3) se trata como 'no existe' y sube (rc=0) (rc=0)
+PASS  subida real con rclone simulado: archivo remoto presente
+PASS  manifiesto: a.wav estado = subido_verificado
+PASS  manifiesto: a.wav sha256_remoto_verificado = True
+PASS  recurso aprobado que ya existe en Drive se detecta y se rechaza (rc=1) (rc=1)
+PASS  copia remota corrupta: la subida falla por SHA-256 (rc=3) (rc=3)
+PASS  copia remota corrupta: el manifiesto NO se marca como verificado
+PASS  copia remota corrupta: sha256_remoto_verificado sigue False
+PASS  bajar con rclone simulado verifica y materializa (rc=0) (rc=0)
+PASS  bajar con rclone simulado: archivos presentes
+PASS  al cambiar el hash, registrar restablece el estado de verificación
+
+=== Orden 007: Piper (servidor simulado), Drive real (autoensayo) y tiempos del animatic ===
+--- Piper: flujo completo con voces y piper SIMULADOS (valida el script, no las voces)
+PASS  Piper: descarga, hashes, fichas y síntesis (rc=0) (rc=0)
+PASS  Piper: informe JSON y Markdown generados
+PASS  Piper: 13 WAV por voz (7 bloques + 6 frases de pronunciación)
+PASS  Piper: las dos fichas de licencia coinciden con lo declarado
+PASS  Piper: detecta desborde del epílogo en el hueco literal y no en P1
+PASS  Piper: hash esperado distinto → rc=3 (rc=3)
+PASS  Piper: reutilizar los hashes obtenidos → rc=0 (rc=0)
+PASS  Piper: ficha que no menciona la licencia declarada → rc=3 (rc=3)
+PASS  Piper: origen inalcanzable → rc=2 (no se rodea) (rc=2)
+--- Drive real: autoensayo del script contra rclone SIMULADO (no es Google Drive)
+PASS  drive_real.sh con rclone simulado correcto (rc=0) (rc=0)
+PASS  drive_real.sh: 16 pasaron, 0 fallaron
+PASS  drive_real.sh: borró el subárbol desechable
+PASS  drive_real.sh con errores de autenticación simulados no aprueba (rc=1) (rc=1)
+PASS  drive_real.sh con copia remota corrupta no aprueba (rc=1) (rc=1)
+PASS  drive_real.sh sin rclone: falla con rc=2 (rc=2)
+--- Animatic: lógica de tiempos (desbordes y huecos) con audios sintéticos
+PASS  animatic literal: genera datos y audio (rc=0) (rc=0)
+PASS  animatic literal: 2 avisos (voz que rebasa + voz tardía)
+PASS  animatic literal: la voz de m2 espera a la anterior (7,3 s)
+PASS  animatic: la pista de audio dura 20 s, estéreo 48 kHz
+PASS  animatic ajustado: sin avisos (rc=0) (rc=0)
+PASS  animatic ajustado: 0 avisos
+PASS  animatic: huecos discontinuos se rechazan (rc=1) (rc=1)
+PASS  animatic: variante ajustado sin --ajuste se rechaza (rc=1)
+
+=== D. Storyboard y recursos visuales (Orden 008) ===
+PASS  storyboard: datos del repositorio válidos (rc=0) (rc=0)
+PASS  storyboard: genera documentos y esquema (rc=0) (rc=0)
+PASS  storyboard: hoja de esquema PNG creada
+PASS  storyboard: los cuatro documentos derivados del repositorio están al día
+PASS  storyboard: hueco entre planos se rechaza (rc=1) (rc=1)
+PASS  storyboard: total distinto de 1440 se rechaza (rc=1) (rc=1)
+PASS  storyboard: recurso inexistente se rechaza (rc=1) (rc=1)
+PASS  storyboard: etiqueta de IA ausente en una recreación se rechaza (rc=1) (rc=1)
+PASS  storyboard: zoom fuera de reglas se rechaza (rc=1) (rc=1)
+PASS  recursos: capa que mostraría bordes se rechaza (rc=1) (rc=1)
+PASS  recursos: densidad insuficiente para el zoom se rechaza (rc=1) (rc=1)
+PASS  recursos: prompt con violencia se rechaza (rc=1) (rc=1)
+PASS  recursos: prompt con retrato de persona real se rechaza (rc=1) (rc=1)
+PASS  estilo: contraste insuficiente de la etiqueta se rechaza (rc=1) (rc=1)
+PASS  estilo: etiqueta de 30 px se rechaza (rc=1) (rc=1)
+PASS  Orden 009: identidad errónea en P12 (padre en el registro) se rechaza (rc=1) (rc=1)
+PASS  Orden 009: b7 sin «realista» (no literal de V04) se rechaza (rc=1) (rc=1)
+PASS  Orden 009: P16 con «discrepan» en plural se rechaza (rc=1) (rc=1)
+PASS  Orden 009: P17 con fundido de entrada se rechaza (rc=1) (rc=1)
+PASS  Orden 009: rango sin atribuir al «registro realista» se rechaza (rc=1) (rc=1)
+PASS  paquete PAQ-01 sintético supera la verificación técnica (rc=0) (rc=0)
+PASS  paquete: el registro tiene 7 recursos con SHA-256 y sin aprobar
+PASS  paquete: previsualización de P07 (rc=0) (rc=0)
+PASS  paquete: la previsualización existe
+PASS  paquete: falta un recurso se rechaza (rc=1) (rc=1)
+PASS  paquete: ancho inferior al mínimo se rechaza (rc=1) (rc=1)
+PASS  paquete: personaje sin alfa (fondo sin recortar) se rechaza (rc=1) (rc=1)
+PASS  paquete: capa con alfa totalmente opaca se rechaza (rc=1) (rc=1)
+PASS  Orden 010: cuerpo completo junto con cabeza/manos (duplicado) se rechaza (rc=1) (rc=1)
+PASS  Orden 010: props de las escenas P07/P09/P10 al día con el storyboard (rc=0) (rc=0)
+--- Integración local del PAQ-01 (Orden 010) con imágenes sintéticas ---
+PASS  integración: ZIP correcto con su hash (rc=0) (rc=0)
+PASS  integración: original/ y trabajo/ extraídos con los 7 PNG
+PASS  integración: hash distinto del esperado se rechaza sin extraer (rc=2) (rc=2)
+PASS  integración: nada extraído tras rechazo por hash
+PASS  integración: ZIP con «..» (zip-slip) se rechaza (rc=2) (rc=2)
+PASS  integración: nada escapó del destino (evil.png no existe)
+PASS  integración: archivo inesperado en el ZIP se rechaza (rc=2) (rc=2)
+PASS  integración: destino dentro del repositorio se rechaza (rc=2) (rc=2)
+PASS  integración: alfa 45 en esquina se detecta y la verificación técnica falla (rc=1) (rc=1)
+PASS  integración: --corregir-bordes repara y supera la verificación (rc=0) (rc=0)
+PASS  integración: el original conserva alfa 45 y la copia corregida 0
+PASS  integración: correcciones.json registra hash original y nuevo distintos
+PASS  composición P07 (sintética): sin solapamientos incoherentes (rc=0) (rc=0)
+PASS  composición P09 (sintética): sin solapamientos incoherentes (rc=0) (rc=0)
+PASS  composición P10 (sintética): sin solapamientos incoherentes (rc=0) (rc=0)
+PASS  composición P07: marco opaco que tapa al niño se detecta (rc=1) (rc=1)
+PASS  storyboard: tras restaurar vuelve a ser válido (rc=0) (rc=0)
+PASS  drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh
+
+=== O. Orden 013: movimiento orgánico y perfil muestra013 ===
+PASS  perfil muestra013: 720p, 246 f, 24 fps, sin audio se aprueba (rc=0) (rc=0)
+PASS  perfil muestra013: 1080p se rechaza (rc=1) (rc=1)
+PASS  perfil muestra013: con audio se rechaza (rc=1) (rc=1)
+PASS  perfil muestra013: 30 fps se rechaza (rc=1) (rc=1)
+PASS  perfil muestra013: 9 s (216 f) se rechaza (rc=1) (rc=1)
+PASS  perfil muestra013: yuv444p se rechaza (rc=1) (rc=1)
+PASS  perfil final NO se relaja: la muestra de 10,25 s a 720p se rechaza (rc=1) (rc=1)
+PASS  perfil prueba NO se relaja: la muestra a 720p se rechaza (rc=1) (rc=1)
+PASS  movimiento 013: límites, continuidad, determinismo, anclajes y cobertura (rc=0) (rc=0)
+PASS  movimiento 013: giro de cabeza de 3° se rechaza (rc=1) (rc=1)
+PASS  movimiento 013: pies que se mueven se rechazan (rc=1) (rc=1)
+PASS  movimiento 013: ruido no determinista se rechaza (rc=1) (rc=1)
+PASS  movimiento 013: parpadeo brusco de la llama se rechaza (rc=1) (rc=1)
+PASS  movimiento 013: cámara de 40 px se rechaza (rc=1) (rc=1)
+PASS  movimiento 013: tórax que se ensancha 3 % se rechaza (rc=1) (rc=1)
+PASS  props 013 al día respecto al generador
+
+RESUMEN: 178 pasaron, 0 fallaron

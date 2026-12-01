@@ -18,7 +18,7 @@ MANIFIESTO = os.path.join(RAIZ, "MANIFIESTO_ASSETS.json")
 CARPETAS = ("04-personajes", "05-escenarios", "06-audio", "08-render", "10-entrega")
 EXTENSIONES = {".mp4", ".mov", ".wav", ".mp3", ".aac", ".flac", ".png", ".jpg", ".jpeg", ".webp"}
 REMOTE = os.environ.get("FJO_REMOTE", "fjo-drive")
-RAIZ_DRIVE = os.environ.get("FJO_RAIZ", "GLOBALT_ROBOTICS/francisco-julian-olaya")
+RAIZ_DRIVE = os.environ.get("FJO_RAIZ", "GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya")
 
 
 class Rechazo(Exception):

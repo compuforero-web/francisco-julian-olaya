@@ -4,6 +4,7 @@
 Uso: tools/verificar_render.sh --perfil prueba|final <archivo.mp4> [--duracion S]
 Perfiles:
   prueba  video H.264 yuv420p 1920x1080 24 fps constantes; duración por defecto 5 s; audio OPCIONAL.
+  muestra013  H.264 yuv420p 1280x720 24 fps constantes, 10,25 s = 246 fotogramas, SIN flujo de audio (muestra comparativa, orden 013).
   final   igual, exactamente 60 s = 1440 fotogramas, y EXACTAMENTE un flujo de audio AAC a 48 kHz (1-2 canales).
 Tolerancias (ver 00-direccion/VERIFICACION.md): duración de video y de audio ±0,05 s;
 desfase audio/video ±0,05 s; paso entre fotogramas ±1 ms respecto a 1/24 s; errores de decodificación: ninguno.
@@ -16,7 +17,9 @@ TOL_DURACION = 0.05
 TOL_DESFASE = 0.05
 TOL_PASO = 0.001
 PERFILES = {"prueba": {"duracion": 5.0, "audio_obligatorio": False},
-            "final": {"duracion": 60.0, "audio_obligatorio": True}}
+            "final": {"duracion": 60.0, "audio_obligatorio": True},
+            # Orden 013: muestra de movimiento 720p de 10,25 s (246 f), SIN audio. Perfil propio; no relaja prueba ni final.
+            "muestra013": {"duracion": 10.25, "audio_obligatorio": False, "sin_audio": True, "ancho": 1280, "alto": 720}}
 resultados = []
 
 
@@ -70,6 +73,7 @@ def main(argv):
         return 1
     p = PERFILES[perfil]
     duracion = dur if (dur and perfil == "prueba") else p["duracion"]
+    ANCHO_P, ALTO_P = p.get("ancho", ANCHO), p.get("alto", ALTO)
     frames_esperados = round(duracion * FPS)
     print(f"Perfil: {perfil} · {ruta}")
 
@@ -86,7 +90,7 @@ def main(argv):
     fmt = info.get("format", {})
     chk("codec de video H.264", v.get("codec_name") == "h264", f"({v.get('codec_name')})")
     chk("formato de píxel yuv420p", v.get("pix_fmt") == "yuv420p", f"({v.get('pix_fmt')})")
-    chk(f"resolución {ANCHO}x{ALTO}", (v.get("width"), v.get("height")) == (ANCHO, ALTO), f"({v.get('width')}x{v.get('height')})")
+    chk(f"resolución {ANCHO_P}x{ALTO_P}", (v.get("width"), v.get("height")) == (ANCHO_P, ALTO_P), f"({v.get('width')}x{v.get('height')})")
     r, avg = fraccion(v.get("r_frame_rate")), fraccion(v.get("avg_frame_rate"))
     chk(f"{FPS} fps constantes (r_frame_rate = avg_frame_rate)", abs(r - FPS) < 1e-6 and abs(avg - FPS) < 1e-3,
         f"(r={v.get('r_frame_rate')}, avg={v.get('avg_frame_rate')})")
@@ -108,7 +112,9 @@ def main(argv):
     # Audio
     if len(a) > 1:
         chk("a lo sumo un flujo de audio", False, f"({len(a)})")
-    if a:
+    if p.get("sin_audio"):
+        chk("sin flujo de audio (perfil muestra013)", not a, f"({len(a)} flujos)")
+    elif a:
         au = a[0]
         chk("codec de audio AAC", au.get("codec_name") == "aac", f"({au.get('codec_name')})")
         chk("audio a 48 kHz", au.get("sample_rate") == "48000", f"({au.get('sample_rate')} Hz)")
@@ -119,7 +125,7 @@ def main(argv):
         da = num(au.get("duration"), num(fmt.get("duration")))
         chk(f"duración de audio {duracion:g} s ±{TOL_DURACION} s", abs(da - duracion) <= TOL_DURACION, f"({da:.3f} s)")
         chk(f"desfase audio/video ≤ {TOL_DESFASE} s", abs(da - dv) <= TOL_DESFASE, f"({abs(da - dv):.3f} s)")
-    elif p["audio_obligatorio"]:
+    elif p["audio_obligatorio"] and not p.get("sin_audio"):
         chk("audio AAC presente (obligatorio en perfil final)", False, "(sin flujo de audio)")
     else:
         advertencia("sin audio", "permitido en el perfil prueba")

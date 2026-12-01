@@ -21,9 +21,11 @@
   "nota_sha256": "El hash identifica el archivo generado, no el resultado de volver a renderizar en otro entorno (no hay garantía de hashes idénticos entre plataformas).",
   "drive": {
     "remote_rclone": "fjo-drive",
-    "carpeta_raiz": "GLOBALT_ROBOTICS/francisco-julian-olaya",
+    "carpeta_raiz": "GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya",
     "carpeta_id": null,
-    "estado": "pendiente_de_configurar_por_edwin"
+    "estado": "verificado_por_productor_16_de_16_no_reproducido_por_claude",
+    "ruta_aprobada": "fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya",
+    "nota": "Orden 008: ruta unificada en tools/drive.py, drive_real.sh y DRIVE.md. Prueba real reportada por el productor (16/16, ida y vuelta idéntica, subárbol limpiado). Claude no tiene acceso a Drive ni repitió la prueba."
   },
   "assets": [
     {
@@ -45,6 +47,68 @@
         "metodo": "Inspección técnica y visual independiente realizada por la dirección (según la Orden 004)",
         "sha256_aprobado": "6f2b45cff8f55ec34db1884996916d6382482cef273a0544f8d7db7c7deff9e4",
         "registro": "09-auditoria/AUDITORIA_DIRECTOR_FASE00.md"
+      }
+    },
+    {
+      "id": "06-audio-prueba-locucion-provisional-espeak-150ppm",
+      "fase": "01",
+      "ruta_local": "06-audio/prueba-locucion-provisional-espeak-150ppm.wav",
+      "ruta_drive": "06-audio/prueba-locucion-provisional-espeak-150ppm.wav",
+      "sha256": "839b4b70897538e08b7d1e8bf27e960f127a5a1150b76fff7772c8497a86744f",
+      "bytes": 5760078,
+      "estado": "local_temporal_no_subido",
+      "tipo": "locucion_provisional_temporizacion",
+      "aprobado_por_direccion": false,
+      "sobrescritura_autorizada": false,
+      "nota": "Voz robótica eSpeak NG (es-la) solo para medir duración; NO es voz final ni se aprueba. Archivo efímero del entorno de Claude; se ofrece como descarga. Parámetros: 06-audio/medicion_locucion.json OBSOLETA: corresponde al texto de la propuesta V03; V04 la sustituye.",
+      "sha256_remoto_verificado": false
+    },
+    {
+      "id": "08-render-animatic-v04-literal-provisional",
+      "fase": "01",
+      "ruta_local": "08-render/animatic-v04-literal-provisional.mp4",
+      "ruta_drive": "08-render/animatic-v04-literal-provisional.mp4",
+      "sha256": "295f1f49e28c1fc00e1982eac5bb56d7fbfd93d6f67f33beeacb0a31d2062aa0",
+      "bytes": 2932455,
+      "estado": "local_temporal_no_subido",
+      "tipo": "animatic_provisional",
+      "aprobado_por_direccion": false,
+      "sobrescritura_autorizada": false,
+      "nota": "Animatic de 60 s con formas y tarjetas (sin recursos históricos finales) y voz eSpeak solo de temporización. Verificado con perfil final. Efímero en el entorno de Claude; se ofrece como descarga. Datos: 07-animacion/src/datos/"
+    },
+    {
+      "id": "08-render-animatic-v04-ajustado-provisional",
+      "fase": "01",
+      "ruta_local": "08-render/animatic-v04-ajustado-provisional.mp4",
+      "ruta_drive": "08-render/animatic-v04-ajustado-provisional.mp4",
+      "sha256": "231f4eef1c89146afb3a2ba7d5ab342b1337fbc1215047352670d6e3d107e780",
+      "bytes": 2953090,
+      "estado": "local_temporal_no_subido",
+      "tipo": "animatic_provisional",
+      "aprobado_por_direccion": false,
+      "sobrescritura_autorizada": false,
+      "nota": "Animatic de 60 s con formas y tarjetas (sin recursos históricos finales) y voz eSpeak solo de temporización. Verificado con perfil final. Efímero en el entorno de Claude; se ofrece como descarga. Datos: 07-animacion/src/datos/"
+    },
+    {
+      "id": "paq-01-integracion-zip",
+      "descripcion": "ZIP del PAQ-01 (siete PNG, registro.json, LEEME) generado por ChatGPT; candidato técnico, no arte final",
+      "ruta_drive": "fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/PAQ-01_integracion.zip",
+      "drive_file_id": "1zqqbAwA24rkl1uQrpX9V2YK9_jVa_uUr",
+      "sha256": "df168b0a1a036b46def90441bb6c4284056921be150060b5033bf0ffb9a8a4dd",
+      "bytes": 37345304,
+      "estado": "descargado_por_fragmentos_y_verificado_por_claude_orden_011",
+      "aprobado_por_direccion": false,
+      "nota": "Orden 011: cinco fragmentos descargados con el conector autorizado, hashes individuales y SHA-256 total coincidentes. No aprobado como arte final. Originales sin alterar; copias corregidas en trabajo/ con hash nuevo (09-auditoria/paq01-real/correcciones.json).",
+      "carpeta_fragmentos_drive": "GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/PAQ-01-transferencia (ID 1ZIiUHS5W4BU7a7azLxiNawYQ3GxCNPPJ)",
+      "correcciones_locales": {
+        "R-C01-B": {
+          "sha256_original": "e2e9faaa573e683913b07bdd84197b9e633f2ceafac892b41c97dbc3c75b594d",
+          "sha256_corregido": "251f6de580cd427167cbe3095ab180640d62ff42efdedaaac3e40d9740f4ef8c"
+        },
+        "R-C01-D": {
+          "sha256_original": "0b2110f48e771f54e9a9864d5e372420b54b2c7dfda64b46cb5a718a85db6a14",
+          "sha256_corregido": "07fac19a8028b8ef0a2e1f2c09159b94754d31e32c4a28b0e8dc80e987d331ac"
+        }
       }
     }
   ]

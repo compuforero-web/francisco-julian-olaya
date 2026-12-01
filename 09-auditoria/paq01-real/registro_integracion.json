@@ -1,0 +1,84 @@
+{
+ "zip_sha256": "df168b0a1a036b46def90441bb6c4284056921be150060b5033bf0ffb9a8a4dd",
+ "zip_bytes": 37345304,
+ "avisos": [
+  "R-E05-L2: 1725 píxeles de alfa residual (≤ 64) en la franja del borde",
+  "R-E05-L3: 5369 píxeles de alfa residual (≤ 64) en la franja del borde",
+  "R-C01-B: 655 píxeles de alfa residual (≤ 64) en la franja del borde",
+  "R-C01-D: alfa 45 en la esquina inf. izq.",
+  "R-C01-D: 915 píxeles de alfa residual (≤ 64) en la franja del borde"
+ ],
+ "recursos": [
+  {
+   "id": "R-C01-A",
+   "fallos": [],
+   "ancho": 3072,
+   "alto": 2048,
+   "modo": "RGB",
+   "transparente_pct": 0.0,
+   "bytes": 8638139,
+   "sha256": "0685adbefa536f9669049f88c9854b71afd9d9d7f8fa9d02e2eeef84d2372fe8"
+  },
+  {
+   "id": "R-E05-L1",
+   "fallos": [],
+   "ancho": 3200,
+   "alto": 1800,
+   "modo": "RGB",
+   "transparente_pct": 0.0,
+   "bytes": 7100756,
+   "sha256": "38077aeaf13f0b626ab41539447da730a6d1157413ebd7e7fc2f996421b6b98a"
+  },
+  {
+   "id": "R-E05-L2",
+   "fallos": [],
+   "ancho": 3200,
+   "alto": 1800,
+   "modo": "RGBA",
+   "transparente_pct": 48.1,
+   "bytes": 5023415,
+   "sha256": "b7b4844d658a7ab1b941d607a80571cbdd1dd0f0efc9f8036269f0b2a878331b"
+  },
+  {
+   "id": "R-E05-L3",
+   "fallos": [],
+   "ancho": 3840,
+   "alto": 2160,
+   "modo": "RGBA",
+   "transparente_pct": 62.8,
+   "bytes": 5158120,
+   "sha256": "f4ca81cdddfee817b1d2ff278562fe4412884aceaf0d13c107dd4fc36cdc5e45"
+  },
+  {
+   "id": "R-C01-B",
+   "fallos": [],
+   "ancho": 2048,
+   "alto": 3072,
+   "modo": "RGBA",
+   "transparente_pct": 70.9,
+   "bytes": 3484134,
+   "sha256": "251f6de580cd427167cbe3095ab180640d62ff42efdedaaac3e40d9740f4ef8c"
+  },
+  {
+   "id": "R-C01-D",
+   "fallos": [],
+   "ancho": 2048,
+   "alto": 2048,
+   "modo": "RGBA",
+   "transparente_pct": 32.9,
+   "bytes": 5077414,
+   "sha256": "07fac19a8028b8ef0a2e1f2c09159b94754d31e32c4a28b0e8dc80e987d331ac"
+  },
+  {
+   "id": "R-C01-E",
+   "fallos": [],
+   "ancho": 2048,
+   "alto": 1024,
+   "modo": "RGBA",
+   "transparente_pct": 31.4,
+   "bytes": 2948712,
+   "sha256": "be9b3435bb37dc22f98712452d180b932c2df66758d9683969d31bbc9a09493a"
+  }
+ ],
+ "nota": "Verificación técnica; no es aprobación artística."
+}

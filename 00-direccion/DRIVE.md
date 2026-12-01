@@ -4,7 +4,7 @@
 GitHub guarda código y documentos. Todo archivo multimedia va a Drive (excluido por `.gitignore`) y se registra en `MANIFIESTO_ASSETS.json` con ruta, SHA-256 y estado.
 
 ## Estructura en Drive
-`GLOBALT_ROBOTICS/francisco-julian-olaya/` con las carpetas autorizadas: `04-personajes`, `05-escenarios`, `06-audio`, `08-render`, `10-entrega`.
+`GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/` con las carpetas autorizadas: `04-personajes`, `05-escenarios`, `06-audio`, `08-render`, `10-entrega`.
 
 ## Controles de seguridad de `tools/drive.sh` (Orden 003)
 | Control | Comportamiento |
@@ -40,3 +40,6 @@ tools/drive.sh bajar 06-audio
 
 ## Estado de las pruebas
 Los controles se probaron con un **almacén simulado** (`FJO_ALMACEN_SIMULADO=<directorio>`) y con un **rclone simulado** (script que imita códigos de salida y errores de autenticación, conexión y permisos; no es Google Drive). rclone no está instalado en el entorno de Claude. **La prueba real con Google Drive sigue PENDIENTE de integración externa (Edwin).** Pruebas: `tools/pruebas/ejecutar_pruebas.sh`; informes: `09-auditoria/pruebas-orden003.txt` (63) y `09-auditoria/pruebas-orden004.txt` (91).
+
+## Estado de la prueba real (Orden 008)
+El productor reportó la prueba real con `fjo-drive`: 16 de 16 comprobaciones, ida y vuelta idéntica y limpieza del subárbol. **Claude no tiene acceso a Drive y no la repitió.** Ruta aprobada y unificada en el código: `fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya` (antes `GLOBALT_ROBOTICS/francisco-julian-olaya`, que ya no se usa). Solo se tocó la configuración de este proyecto; ningún otro remoto.

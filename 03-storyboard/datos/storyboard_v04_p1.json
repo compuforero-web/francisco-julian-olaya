@@ -1,0 +1,724 @@
+{
+ "version": 1,
+ "orden": "008",
+ "guion": "02-guion/GUION_V04.md (intacto)",
+ "montaje": "P1 provisional (D-023, aprobado por dirección como montaje provisional en AUDITORIA_DIRECCION_007): historia 0–44 s, epílogo 44–54 s, créditos 54–60 s",
+ "fps": 24,
+ "total_fotogramas": 1440,
+ "cortes_s": [
+  0,
+  5,
+  14.75,
+  22.5,
+  30.75,
+  40.25,
+  44,
+  54,
+  60
+ ],
+ "bloques": [
+  {
+   "id": "b1",
+   "inicio_s": 0,
+   "fin_s": 5,
+   "texto": "¿Por qué La Mesa recuerda a un niño de hace más de dos siglos?"
+  },
+  {
+   "id": "b2",
+   "inicio_s": 5,
+   "fin_s": 14.75,
+   "texto": "En 1816, la Reconquista española perseguía a los patriotas. Entre ellos, José Antonio Olaya."
+  },
+  {
+   "id": "b3",
+   "inicio_s": 14.75,
+   "fin_s": 22.5,
+   "texto": "Según el informe de Daniel Arias Argáez, su hijo Francisco Julián tenía apenas doce años."
+  },
+  {
+   "id": "b4",
+   "inicio_s": 22.5,
+   "fin_s": 30.75,
+   "texto": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato."
+  },
+  {
+   "id": "b5",
+   "inicio_s": 30.75,
+   "fin_s": 40.25,
+   "texto": "Un registro realista consigna la ejecución de Olaya y Andrés Quijano el siete de octubre de 1816."
+  },
+  {
+   "id": "b6",
+   "inicio_s": 40.25,
+   "fin_s": 44,
+   "texto": "Hoy, La Mesa conserva su memoria."
+  },
+  {
+   "id": "b7",
+   "inicio_s": 44,
+   "fin_s": 54,
+   "texto": "El registro realista lo presenta como teniente. Su trayectoria militar y la fecha exacta de su muerte siguen en discusión."
+  },
+  {
+   "id": "b8",
+   "inicio_s": 54,
+   "fin_s": 60,
+   "texto": "Tarjeta sin locución: FUENTES HISTÓRICAS / Academia Colombiana de Historia (Boletines 222 y 248) / Banco de la República / Alcaldía de La Mesa / Una producción de GLOBALT EU."
+  }
+ ],
+ "planos": [
+  {
+   "id": "P01",
+   "bloque": "b1",
+   "f0": 0,
+   "f1": 48,
+   "plano": "Plano general",
+   "angulo": "Normal, ligeramente elevado",
+   "escenario": "E01",
+   "personajes": [],
+   "capas": [
+    "R-E01-L1",
+    "R-E01-L2",
+    "R-E01-L3",
+    "R-E01-L4"
+   ],
+   "accion": "Amanecer con bruma sobre una ladera andina; a lo lejos, tejados de un pueblo sin identificar un edificio concreto.",
+   "camara": {
+    "movimiento": "Empuje lento hacia el pueblo",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan_x_pct": [
+     0,
+     2
+    ]
+   },
+   "luz": "Amanecer frío, bruma azul; contraluz suave",
+   "entrada": {
+    "tipo": "Fundido desde negro",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b1)",
+   "composicion": "paisaje",
+   "continuidad": "Establece la paleta fría de la mañana, que reaparece en P13 y P14.",
+   "prudencia": "No se afirma que el pueblo mostrado sea La Mesa en 1816."
+  },
+  {
+   "id": "P02",
+   "bloque": "b1",
+   "f0": 48,
+   "f1": 120,
+   "plano": "Plano general",
+   "angulo": "Normal",
+   "escenario": "E02",
+   "personajes": [],
+   "capas": [
+    "R-E02-L1",
+    "R-E02-L2",
+    "R-E02-L3",
+    "R-E02-L4"
+   ],
+   "accion": "Calle de pueblo genérica de la época, vacía; la luz pasa de fría a ocre cálido para sugerir el paso de más de dos siglos.",
+   "camara": {
+    "movimiento": "Traslación lateral lenta con paralaje",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "pan_x_pct": [
+     -2,
+     2
+    ]
+   },
+   "luz": "Transición de amanecer frío a ocre",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b1)",
+   "composicion": "plaza",
+   "continuidad": "Calle sin personas, preparada para la persecución de b2.",
+   "prudencia": "Arquitectura genérica; sin escudos, banderas ni letreros."
+  },
+  {
+   "id": "P03",
+   "bloque": "b2",
+   "f0": 120,
+   "f1": 192,
+   "plano": "Plano general",
+   "angulo": "Normal",
+   "escenario": "E03",
+   "personajes": [
+    "C03"
+   ],
+   "capas": [
+    "R-E03-L1",
+    "R-E03-L2",
+    "R-E03-L3",
+    "R-C03-B"
+   ],
+   "accion": "Camino rural al crepúsculo; jinetes anónimos en siluetas lejanas avanzan. Rótulo tipográfico «1816».",
+   "camara": {
+    "movimiento": "Traslación lenta a la izquierda",
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "pan_x_pct": [
+     0,
+     -4
+    ]
+   },
+   "luz": "Crepúsculo ocre y azul",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "«1816» (rótulo tipográfico por código) + subtítulo",
+   "composicion": "camino",
+   "continuidad": "Siluetas C03 sin uniforme detallado; misma paleta de crepúsculo que P04.",
+   "prudencia": "Sin banderas, uniformes ni emblemas; la «Reconquista» se sugiere solo por la presencia de jinetes anónimos."
+  },
+  {
+   "id": "P04",
+   "bloque": "b2",
+   "f0": 192,
+   "f1": 282,
+   "plano": "Plano medio",
+   "angulo": "Normal",
+   "escenario": "E04",
+   "personajes": [
+    "C03"
+   ],
+   "capas": [
+    "R-E04-L1",
+    "R-E04-L2",
+    "R-C03-A"
+   ],
+   "accion": "Noche. Sombras alargadas de antorchas pasan sobre un muro de adobe; sin rostros ni armas visibles.",
+   "camara": {
+    "movimiento": "Traslación lenta a la derecha",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "pan_x_pct": [
+     0,
+     3
+    ]
+   },
+   "luz": "Antorchas (efecto por código) sobre azul noche",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b2)",
+   "composicion": "siluetas",
+   "continuidad": "Muro y puerta de E04 reaparecen en P08.",
+   "prudencia": "La persecución se muestra solo con sombras; no se identifica lugar. Noche, vivienda y vestuario son ambientación interpretativa, no hechos."
+  },
+  {
+   "id": "P05",
+   "bloque": "b2",
+   "f0": 282,
+   "f1": 354,
+   "plano": "Plano medio",
+   "angulo": "Normal, desde dentro de la casa",
+   "escenario": "E05",
+   "personajes": [
+    "C02"
+   ],
+   "capas": [
+    "R-E05-L1",
+    "R-E05-L2",
+    "R-E05-L3",
+    "R-C02-B"
+   ],
+   "accion": "Un hombre adulto, de espaldas y en contraluz, en el umbral de una casa humilde iluminada por una vela. Rótulo opcional «José Antonio Olaya».",
+   "camara": {
+    "movimiento": "Empuje lento hacia el umbral",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "pan_x_pct": [
+     0,
+     0
+    ]
+   },
+   "luz": "Vela cálida contra azul noche",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Rótulo opcional «José Antonio Olaya» (pendiente de aprobación) + subtítulo",
+   "composicion": "umbral",
+   "continuidad": "C02 siempre de espaldas o en contraluz; mismo umbral que P07, P09 y P10.",
+   "prudencia": "Edad y aspecto del padre no constan en fuentes: figura adulta genérica; sin rango ni armas. Noche, vivienda y vestuario son ambientación interpretativa, no hechos."
+  },
+  {
+   "id": "P06",
+   "bloque": "b3",
+   "f0": 354,
+   "f1": 426,
+   "plano": "Plano detalle",
+   "angulo": "Cenital",
+   "escenario": "E06",
+   "personajes": [
+    "C04"
+   ],
+   "capas": [
+    "R-E06-D02",
+    "R-E06-D01",
+    "R-E06-D03"
+   ],
+   "accion": "Hoja recreada (líneas sin texto legible) sobre una mesa; una mano anónima desliza la hoja. Rótulo de atribución «Informe de Daniel Arias Argáez (1934)».",
+   "camara": {
+    "movimiento": "Empuje lento",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "pan_x_pct": [
+     0,
+     2
+    ]
+   },
+   "luz": "Luz lateral de ventana, cálida",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Rótulo de atribución (H02) + subtítulo",
+   "composicion": "documento",
+   "continuidad": "Mesa y papel de E06 repetidos en P11, P12, P15 y P16.",
+   "prudencia": "La hoja es una recreación sin texto; no reproduce el boletín. Si se usa el facsímil real, se retira la etiqueta de IA en ese plano y se requieren derechos y aprobación."
+  },
+  {
+   "id": "P07",
+   "bloque": "b3",
+   "f0": 426,
+   "f1": 540,
+   "plano": "Plano medio",
+   "angulo": "Ligeramente bajo, tres cuartos de espalda",
+   "escenario": "E05",
+   "personajes": [
+    "C01"
+   ],
+   "capas": [
+    "R-E05-L1",
+    "R-E05-L2",
+    "R-C01-B",
+    "R-E05-L3"
+   ],
+   "accion": "Niño de doce años (recreación interpretativa), tres cuartos de espalda, mira hacia la puerta; la vela lo ilumina por un costado y el rostro queda en sombra.",
+   "camara": {
+    "movimiento": "Acercamiento lento",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "pan_x_pct": [
+     0,
+     0
+    ]
+   },
+   "luz": "Vela lateral; rostro en sombra",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b3)",
+   "composicion": "nino",
+   "continuidad": "Vestuario C01 fijo (ficha 04-personajes); misma vela y puerta que P05.",
+   "prudencia": "«Apenas doce años» es atribución de Arias (H02): el plano no afirma rasgos ni rostro auténtico. Noche, vivienda y vestuario son ambientación interpretativa, no hechos."
+  },
+  {
+   "id": "P08",
+   "bloque": "b4",
+   "f0": 540,
+   "f1": 606,
+   "plano": "Plano medio",
+   "angulo": "Normal",
+   "escenario": "E04",
+   "personajes": [
+    "C03"
+   ],
+   "capas": [
+    "R-E04-L1",
+    "R-E04-L2",
+    "R-C03-A"
+   ],
+   "accion": "Siluetas anónimas de autoridades junto a la puerta; luz de antorcha en el muro; nada de armas ni violencia.",
+   "camara": {
+    "movimiento": "Traslación lenta a la izquierda",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "pan_x_pct": [
+     0,
+     -3
+    ]
+   },
+   "luz": "Antorchas sobre azul noche",
+   "entrada": {
+    "tipo": "Corte seco",
+    "fotogramas": 0
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b4)",
+   "composicion": "siluetas",
+   "continuidad": "Misma puerta y muro que P04; autoridades siempre fuera de la casa.",
+   "prudencia": "Sin presencia materna ni de otros familiares. Noche, vivienda y vestuario son ambientación interpretativa, no hechos."
+  },
+  {
+   "id": "P09",
+   "bloque": "b4",
+   "f0": 606,
+   "f1": 690,
+   "plano": "Primer plano",
+   "angulo": "Nivel de los ojos, tres cuartos",
+   "escenario": "E05",
+   "personajes": [
+    "C01"
+   ],
+   "capas": [
+    "R-E05-L1",
+    "R-C01-D",
+    "R-C01-E",
+    "R-E05-L3"
+   ],
+   "accion": "Primer plano del niño con la mandíbula firme y las manos apretadas; el gesto se lee como silencio, sin diálogo.",
+   "camara": {
+    "movimiento": "Acercamiento muy lento",
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "pan_x_pct": [
+     0,
+     0
+    ]
+   },
+   "luz": "Vela lateral; sombra sobre los ojos",
+   "entrada": {
+    "tipo": "Corte seco",
+    "fotogramas": 0
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b4)",
+   "composicion": "nino",
+   "continuidad": "Mismas ropa y vela que P07.",
+   "prudencia": "No se inventan palabras ni gestos de desafío específicos; «se negó» se narra por locución. Noche, vivienda y vestuario son ambientación interpretativa, no hechos."
+  },
+  {
+   "id": "P10",
+   "bloque": "b4",
+   "f0": 690,
+   "f1": 738,
+   "plano": "Plano general interior",
+   "angulo": "Normal",
+   "escenario": "E05",
+   "personajes": [],
+   "capas": [
+    "R-E05-L1",
+    "R-E05-L2",
+    "R-E05-L3"
+   ],
+   "accion": "Habitación vacía; la vela se agita. Rótulo «según ese relato» con la atribución «D. Arias Argáez, 1934».",
+   "camara": {
+    "movimiento": "Retroceso visual lento por paralaje",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "pan_x_pct": [
+     0,
+     2
+    ]
+   },
+   "luz": "Vela que se agita",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Rótulo «según ese relato» (H02) + subtítulo",
+   "composicion": "umbral",
+   "continuidad": "Cierra la secuencia de E05; la vela vuelve a quedar fija.",
+   "prudencia": "No se muestra ni se sugiere el escondite: el relato no lo precisa. Noche, vivienda y vestuario son ambientación interpretativa, no hechos."
+  },
+  {
+   "id": "P11",
+   "bloque": "b5",
+   "f0": 738,
+   "f1": 822,
+   "plano": "Plano detalle",
+   "angulo": "Cenital",
+   "escenario": "E06",
+   "personajes": [
+    "C04"
+   ],
+   "capas": [
+    "R-E06-D02",
+    "R-E06-D01",
+    "R-E06-D03"
+   ],
+   "accion": "Registro recreado (líneas sin texto); la mano anónima de un escribano pasa la pluma. Rótulo «Registro realista, Santafé, 1816».",
+   "camara": {
+    "movimiento": "Empuje lento",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "pan_x_pct": [
+     0,
+     -2
+    ]
+   },
+   "luz": "Ventana lateral, cálida",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Rótulo de fuente (H01) + subtítulo",
+   "composicion": "documento",
+   "continuidad": "Misma mesa y papel que P06.",
+   "prudencia": "Recreación sin texto; no es el facsímil de BHA 222 p. 465."
+  },
+  {
+   "id": "P12",
+   "bloque": "b5",
+   "f0": 822,
+   "f1": 906,
+   "plano": "Plano detalle",
+   "angulo": "Frontal al papel",
+   "escenario": "E06",
+   "personajes": [],
+   "capas": [
+    "R-E06-D02",
+    "R-E06-D01"
+   ],
+   "accion": "Sobre el papel se escriben, en tipografía por código, «Francisco Julián Olaya · Andrés Quijano» y «7 de octubre de 1816», con sobriedad.",
+   "camara": {
+    "movimiento": "Acercamiento lento",
+    "zoom": [
+     1.05,
+     1.15
+    ],
+    "pan_x_pct": [
+     0,
+     0
+    ]
+   },
+   "luz": "Ventana lateral, cálida",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Nombres y fecha del registro realista (H01; el padre no figura como ejecutado en este registro) + subtítulo",
+   "composicion": "titulo",
+   "continuidad": "El papel de P11 recibe el texto sin cambiar de encuadre.",
+   "prudencia": "Identidad corregida (Orden 009): el registro nombra a Francisco Julián Olaya y a Andrés Quijano. La fecha es «registrada»: la discrepancia se trata en P16. No se muestra la ejecución."
+  },
+  {
+   "id": "P13",
+   "bloque": "b5",
+   "f0": 906,
+   "f1": 966,
+   "plano": "Plano general",
+   "angulo": "Normal",
+   "escenario": "E07",
+   "personajes": [],
+   "capas": [
+    "R-E07-L1",
+    "R-E07-L2",
+    "R-E07-L3"
+   ],
+   "accion": "Plaza vacía al amanecer, sin personas ni objetos de ejecución: elipsis respetuosa.",
+   "camara": {
+    "movimiento": "Traslación lenta a la izquierda",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "pan_x_pct": [
+     0,
+     -3
+    ]
+   },
+   "luz": "Amanecer frío con bruma",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b5)",
+   "composicion": "plaza",
+   "continuidad": "Reutiliza la paleta fría de P01.",
+   "prudencia": "No se afirma el lugar de la ejecución; sin horca, tropas ni sangre."
+  },
+  {
+   "id": "P14",
+   "bloque": "b6",
+   "f0": 966,
+   "f1": 1056,
+   "plano": "Plano general",
+   "angulo": "Normal",
+   "escenario": "E08",
+   "personajes": [
+    "C05"
+   ],
+   "capas": [
+    "R-E08-L1",
+    "R-E08-L2",
+    "R-E08-L3",
+    "R-C05-A"
+   ],
+   "accion": "Plaza contemporánea, tarde cálida, personas actuales en siluetas; sin monumento concreto hasta verificarlo.",
+   "camara": {
+    "movimiento": "Traslación lenta con paralaje",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "pan_x_pct": [
+     0,
+     3
+    ]
+   },
+   "luz": "Tarde dorada",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 18
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Subtítulo de la locución (V04, b6)",
+   "composicion": "plaza_hoy",
+   "continuidad": "Única escena en tiempo presente: paleta más cálida y saturada.",
+   "prudencia": "H04 reconoce a ambos y menciona la plaza principal; no se afirma qué monumento existe."
+  },
+  {
+   "id": "P15",
+   "bloque": "b7",
+   "f0": 1056,
+   "f1": 1152,
+   "plano": "Plano detalle",
+   "angulo": "Cenital",
+   "escenario": "E06",
+   "personajes": [],
+   "capas": [
+    "R-E06-D02",
+    "R-E06-D01"
+   ],
+   "accion": "Documento recreado con una línea resaltada tipográficamente: «teniente», atribuida al registro realista.",
+   "camara": {
+    "movimiento": "Empuje lento",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan_x_pct": [
+     0,
+     0
+    ]
+   },
+   "luz": "Ventana lateral, cálida",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 18
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Rótulo «Rango atribuido por el registro realista» (H01) + subtítulo",
+   "composicion": "documento",
+   "continuidad": "Estética de epílogo documental: encuadres fijos y sobrios.",
+   "prudencia": "El rango es una imputación realista, no un hecho corroborado (dictamen)."
+  },
+  {
+   "id": "P16",
+   "bloque": "b7",
+   "f0": 1152,
+   "f1": 1296,
+   "plano": "Plano detalle",
+   "angulo": "Cenital",
+   "escenario": "E06",
+   "personajes": [],
+   "capas": [
+    "R-E06-D02",
+    "R-E06-D01"
+   ],
+   "accion": "Dos hojas superpuestas: «Fecha registrada: 7 de octubre de 1816» y «La fecha exacta sigue en estudio», con un signo de interrogación tipográfico.",
+   "camara": {
+    "movimiento": "Traslación muy lenta",
+    "zoom": [
+     1.05,
+     1.1
+    ],
+    "pan_x_pct": [
+     0,
+     2
+    ]
+   },
+   "luz": "Ventana lateral, más fría",
+   "entrada": {
+    "tipo": "Fundido encadenado",
+    "fotogramas": 12
+   },
+   "etiqueta_ia": true,
+   "texto_pantalla": "Rótulos «Fecha registrada» y «La fecha exacta sigue en estudio» (H01, H02) + subtítulo",
+   "composicion": "documento",
+   "continuidad": "Cierra la secuencia documental; sin salida a negro: la tarjeta entra con corte seco.",
+   "prudencia": "Solo consta una contradicción interna en Arias (H02): no se habla de fuentes en plural. No se resuelve la discrepancia por conjetura (dictamen)."
+  },
+  {
+   "id": "P17",
+   "bloque": "b8",
+   "f0": 1296,
+   "f1": 1440,
+   "plano": "Tarjeta",
+   "angulo": "Frontal",
+   "escenario": "E09",
+   "personajes": [],
+   "capas": [],
+   "accion": "Tarjeta de fuentes y crédito «Una producción de GLOBALT EU», sin locución, generada por código. Seis segundos completos (144 f) legibles, sin fundidos.",
+   "camara": {
+    "movimiento": "Estática",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "pan_x_pct": [
+     0,
+     0
+    ]
+   },
+   "luz": "Fondo negro cálido",
+   "entrada": {
+    "tipo": "Corte seco (tarjeta legible desde el primer fotograma)",
+    "fotogramas": 0
+   },
+   "etiqueta_ia": false,
+   "texto_pantalla": "FUENTES HISTÓRICAS / Academia Colombiana de Historia (Boletines 222 y 248) / Banco de la República / Alcaldía de La Mesa / Una producción de GLOBALT EU",
+   "composicion": "tarjeta",
+   "continuidad": "Tipografía y tamaños de la variante A (D-021): fuentes ≥ 58 px, crédito ≥ 84 px.",
+   "prudencia": "La etiqueta de IA se oculta aquí por decisión de dirección; GLOBALT_ROBOTICS no aparece."
+  }
+ ],
+ "notas_orden_009": [
+  "Identidad en P12 corregida: el registro (H01) lleva «Francisco Julián Olaya · Andrés Quijano»; el padre no figura como ejecutado en ese registro.",
+  "Texto de b7 literal de GUION_V04.md (incluye «realista»).",
+  "Noche, vivienda y vestuario son ambientación interpretativa, no hechos documentados."
+ ],
+ "ambientacion_interpretativa": "La noche, la vivienda humilde, el vestuario y los objetos son ambientación interpretativa (supuestos V-01…V-08), no hechos documentados; ningún rótulo ni locución los afirma."
+}

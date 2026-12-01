@@ -1,0 +1,538 @@
+{
+ "metodo": "Duración real de la síntesis eSpeak NG (mespeak 2.0.2, voz es-la, variante m3, tono 40) a 130, 150 y 175 ppm + estimación por sílabas (4,5 y 5 sil/s). La voz es robótica: mide temporización, no calidad. Un locutor humano puede diferir.",
+ "pausa_entre_segmentos_s": 0.5,
+ "iteraciones": {
+  "1_texto_inicial_150ppm": [
+   {
+    "id": "p1",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 25,
+    "hueco_s": 6,
+    "dur_s": 5.64,
+    "encaja": false,
+    "sobra_s": 0.36,
+    "est_5sil_s": 5.0,
+    "est_4_5sil_s": 5.56
+   },
+   {
+    "id": "p2",
+    "grupo": "principal",
+    "palabras": 17,
+    "silabas": 48,
+    "hueco_s": 10,
+    "dur_s": 10.6,
+    "encaja": false,
+    "sobra_s": -0.6,
+    "est_5sil_s": 9.6,
+    "est_4_5sil_s": 10.67
+   },
+   {
+    "id": "p3",
+    "grupo": "principal",
+    "palabras": 20,
+    "silabas": 40,
+    "hueco_s": 8,
+    "dur_s": 9.69,
+    "encaja": false,
+    "sobra_s": -1.69,
+    "est_5sil_s": 8.0,
+    "est_4_5sil_s": 8.89
+   },
+   {
+    "id": "p4",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 31,
+    "hueco_s": 8,
+    "dur_s": 7.0,
+    "encaja": true,
+    "sobra_s": 1.0,
+    "est_5sil_s": 6.2,
+    "est_4_5sil_s": 6.89
+   },
+   {
+    "id": "p5",
+    "grupo": "principal",
+    "palabras": 24,
+    "silabas": 58,
+    "hueco_s": 10,
+    "dur_s": 12.08,
+    "encaja": false,
+    "sobra_s": -2.08,
+    "est_5sil_s": 11.6,
+    "est_4_5sil_s": 12.89
+   },
+   {
+    "id": "p6",
+    "grupo": "principal",
+    "palabras": 5,
+    "silabas": 8,
+    "hueco_s": 4,
+    "dur_s": 2.33,
+    "encaja": true,
+    "sobra_s": 1.67,
+    "est_5sil_s": 1.6,
+    "est_4_5sil_s": 1.78
+   },
+   {
+    "id": "eC",
+    "grupo": "epilogo_c",
+    "palabras": 21,
+    "silabas": 46,
+    "hueco_s": 8.0,
+    "dur_s": 9.93,
+    "encaja": false,
+    "sobra_s": -1.93,
+    "est_5sil_s": 9.2,
+    "est_4_5sil_s": 10.22
+   }
+  ],
+  "2_texto_final_130ppm": [
+   {
+    "id": "p1",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 25,
+    "hueco_s": 6,
+    "dur_s": 6.57,
+    "encaja": false,
+    "sobra_s": -0.57,
+    "est_5sil_s": 5.0,
+    "est_4_5sil_s": 5.56
+   },
+   {
+    "id": "p2",
+    "grupo": "principal",
+    "palabras": 14,
+    "silabas": 40,
+    "hueco_s": 10,
+    "dur_s": 10.65,
+    "encaja": false,
+    "sobra_s": -0.65,
+    "est_5sil_s": 8.0,
+    "est_4_5sil_s": 8.89
+   },
+   {
+    "id": "p3",
+    "grupo": "principal",
+    "palabras": 14,
+    "silabas": 29,
+    "hueco_s": 8,
+    "dur_s": 8.22,
+    "encaja": false,
+    "sobra_s": -0.22,
+    "est_5sil_s": 5.8,
+    "est_4_5sil_s": 6.44
+   },
+   {
+    "id": "p4",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 31,
+    "hueco_s": 8,
+    "dur_s": 8.17,
+    "encaja": false,
+    "sobra_s": -0.17,
+    "est_5sil_s": 6.2,
+    "est_4_5sil_s": 6.89
+   },
+   {
+    "id": "p5",
+    "grupo": "principal",
+    "palabras": 18,
+    "silabas": 43,
+    "hueco_s": 10,
+    "dur_s": 10.95,
+    "encaja": false,
+    "sobra_s": -0.95,
+    "est_5sil_s": 8.6,
+    "est_4_5sil_s": 9.56
+   },
+   {
+    "id": "p6",
+    "grupo": "principal",
+    "palabras": 5,
+    "silabas": 8,
+    "hueco_s": 4,
+    "dur_s": 2.73,
+    "encaja": true,
+    "sobra_s": 1.27,
+    "est_5sil_s": 1.6,
+    "est_4_5sil_s": 1.78
+   },
+   {
+    "id": "eA",
+    "grupo": "epilogo_a",
+    "palabras": 16,
+    "silabas": 43,
+    "hueco_s": 8.0,
+    "dur_s": 10.88,
+    "encaja": false,
+    "sobra_s": -2.88,
+    "est_5sil_s": 8.6,
+    "est_4_5sil_s": 9.56
+   },
+   {
+    "id": "eB",
+    "grupo": "epilogo_b",
+    "palabras": 12,
+    "silabas": 21,
+    "hueco_s": 8.0,
+    "dur_s": 5.66,
+    "encaja": true,
+    "sobra_s": 2.34,
+    "est_5sil_s": 4.2,
+    "est_4_5sil_s": 4.67
+   },
+   {
+    "id": "eC",
+    "grupo": "epilogo_c",
+    "palabras": 16,
+    "silabas": 39,
+    "hueco_s": 8.0,
+    "dur_s": 9.38,
+    "encaja": false,
+    "sobra_s": -1.38,
+    "est_5sil_s": 7.8,
+    "est_4_5sil_s": 8.67
+   }
+  ],
+  "2_texto_final_150ppm": [
+   {
+    "id": "p1",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 25,
+    "hueco_s": 6,
+    "dur_s": 5.64,
+    "encaja": false,
+    "sobra_s": 0.36,
+    "est_5sil_s": 5.0,
+    "est_4_5sil_s": 5.56
+   },
+   {
+    "id": "p2",
+    "grupo": "principal",
+    "palabras": 14,
+    "silabas": 40,
+    "hueco_s": 10,
+    "dur_s": 9.19,
+    "encaja": true,
+    "sobra_s": 0.81,
+    "est_5sil_s": 8.0,
+    "est_4_5sil_s": 8.89
+   },
+   {
+    "id": "p3",
+    "grupo": "principal",
+    "palabras": 14,
+    "silabas": 29,
+    "hueco_s": 8,
+    "dur_s": 7.04,
+    "encaja": true,
+    "sobra_s": 0.96,
+    "est_5sil_s": 5.8,
+    "est_4_5sil_s": 6.44
+   },
+   {
+    "id": "p4",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 31,
+    "hueco_s": 8,
+    "dur_s": 7.0,
+    "encaja": true,
+    "sobra_s": 1.0,
+    "est_5sil_s": 6.2,
+    "est_4_5sil_s": 6.89
+   },
+   {
+    "id": "p5",
+    "grupo": "principal",
+    "palabras": 18,
+    "silabas": 43,
+    "hueco_s": 10,
+    "dur_s": 9.47,
+    "encaja": true,
+    "sobra_s": 0.53,
+    "est_5sil_s": 8.6,
+    "est_4_5sil_s": 9.56
+   },
+   {
+    "id": "p6",
+    "grupo": "principal",
+    "palabras": 5,
+    "silabas": 8,
+    "hueco_s": 4,
+    "dur_s": 2.33,
+    "encaja": true,
+    "sobra_s": 1.67,
+    "est_5sil_s": 1.6,
+    "est_4_5sil_s": 1.78
+   },
+   {
+    "id": "eA",
+    "grupo": "epilogo_a",
+    "palabras": 16,
+    "silabas": 43,
+    "hueco_s": 8.0,
+    "dur_s": 9.42,
+    "encaja": false,
+    "sobra_s": -1.42,
+    "est_5sil_s": 8.6,
+    "est_4_5sil_s": 9.56
+   },
+   {
+    "id": "eB",
+    "grupo": "epilogo_b",
+    "palabras": 12,
+    "silabas": 21,
+    "hueco_s": 8.0,
+    "dur_s": 4.86,
+    "encaja": true,
+    "sobra_s": 3.14,
+    "est_5sil_s": 4.2,
+    "est_4_5sil_s": 4.67
+   },
+   {
+    "id": "eC",
+    "grupo": "epilogo_c",
+    "palabras": 16,
+    "silabas": 39,
+    "hueco_s": 8.0,
+    "dur_s": 8.05,
+    "encaja": false,
+    "sobra_s": -0.05,
+    "est_5sil_s": 7.8,
+    "est_4_5sil_s": 8.67
+   }
+  ],
+  "2_texto_final_175ppm": [
+   {
+    "id": "p1",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 25,
+    "hueco_s": 6,
+    "dur_s": 4.74,
+    "encaja": true,
+    "sobra_s": 1.26,
+    "est_5sil_s": 5.0,
+    "est_4_5sil_s": 5.56
+   },
+   {
+    "id": "p2",
+    "grupo": "principal",
+    "palabras": 14,
+    "silabas": 40,
+    "hueco_s": 10,
+    "dur_s": 7.74,
+    "encaja": true,
+    "sobra_s": 2.26,
+    "est_5sil_s": 8.0,
+    "est_4_5sil_s": 8.89
+   },
+   {
+    "id": "p3",
+    "grupo": "principal",
+    "palabras": 14,
+    "silabas": 29,
+    "hueco_s": 8,
+    "dur_s": 5.93,
+    "encaja": true,
+    "sobra_s": 2.07,
+    "est_5sil_s": 5.8,
+    "est_4_5sil_s": 6.44
+   },
+   {
+    "id": "p4",
+    "grupo": "principal",
+    "palabras": 16,
+    "silabas": 31,
+    "hueco_s": 8,
+    "dur_s": 5.87,
+    "encaja": true,
+    "sobra_s": 2.13,
+    "est_5sil_s": 6.2,
+    "est_4_5sil_s": 6.89
+   },
+   {
+    "id": "p5",
+    "grupo": "principal",
+    "palabras": 18,
+    "silabas": 43,
+    "hueco_s": 10,
+    "dur_s": 8.0,
+    "encaja": true,
+    "sobra_s": 2.0,
+    "est_5sil_s": 8.6,
+    "est_4_5sil_s": 9.56
+   },
+   {
+    "id": "p6",
+    "grupo": "principal",
+    "palabras": 5,
+    "silabas": 8,
+    "hueco_s": 4,
+    "dur_s": 1.95,
+    "encaja": true,
+    "sobra_s": 2.05,
+    "est_5sil_s": 1.6,
+    "est_4_5sil_s": 1.78
+   },
+   {
+    "id": "eA",
+    "grupo": "epilogo_a",
+    "palabras": 16,
+    "silabas": 43,
+    "hueco_s": 8.0,
+    "dur_s": 8.09,
+    "encaja": false,
+    "sobra_s": -0.09,
+    "est_5sil_s": 8.6,
+    "est_4_5sil_s": 9.56
+   },
+   {
+    "id": "eB",
+    "grupo": "epilogo_b",
+    "palabras": 12,
+    "silabas": 21,
+    "hueco_s": 8.0,
+    "dur_s": 4.19,
+    "encaja": true,
+    "sobra_s": 3.81,
+    "est_5sil_s": 4.2,
+    "est_4_5sil_s": 4.67
+   },
+   {
+    "id": "eC",
+    "grupo": "epilogo_c",
+    "palabras": 16,
+    "silabas": 39,
+    "hueco_s": 8.0,
+    "dur_s": 6.86,
+    "encaja": true,
+    "sobra_s": 1.14,
+    "est_5sil_s": 7.8,
+    "est_4_5sil_s": 8.67
+   }
+  ]
+ },
+ "resumen": {
+  "1_texto_inicial_150ppm": {
+   "principal_sin_pausas_s": 47.34,
+   "principal_con_5_pausas_s": 49.84,
+   "palabras_principal": 98,
+   "silabas_principal": 210,
+   "epilogo_s": {
+    "eC": 9.93
+   }
+  },
+  "2_texto_final_130ppm": {
+   "principal_sin_pausas_s": 47.29,
+   "principal_con_5_pausas_s": 49.79,
+   "palabras_principal": 83,
+   "silabas_principal": 176,
+   "epilogo_s": {
+    "eA": 10.88,
+    "eB": 5.66,
+    "eC": 9.38
+   }
+  },
+  "2_texto_final_150ppm": {
+   "principal_sin_pausas_s": 40.67,
+   "principal_con_5_pausas_s": 43.17,
+   "palabras_principal": 83,
+   "silabas_principal": 176,
+   "epilogo_s": {
+    "eA": 9.42,
+    "eB": 4.86,
+    "eC": 8.05
+   }
+  },
+  "2_texto_final_175ppm": {
+   "principal_sin_pausas_s": 34.23,
+   "principal_con_5_pausas_s": 36.73,
+   "palabras_principal": 83,
+   "silabas_principal": 176,
+   "epilogo_s": {
+    "eA": 8.09,
+    "eB": 4.19,
+    "eC": 6.86
+   }
+  }
+ },
+ "pista_final": {
+  "archivo": "06-audio/prueba-locucion-provisional-espeak-150ppm.wav (no se sube a Git; ver MANIFIESTO_ASSETS.json)",
+  "formato": "WAV PCM 16 bit, 48 kHz, mono, 60.000 s",
+  "parametros": {
+   "motor": "mespeak 2.0.2 (eSpeak NG)",
+   "voz": "es-la",
+   "variante": "m3",
+   "velocidad_ppm": 150,
+   "tono": 40,
+   "ganancia_dB": -4,
+   "epilogo": "C"
+  },
+  "pico_dB": -4.0,
+  "volumen_medio_dB": -26.9,
+  "tramos_con_voz_s": [
+   [
+    0.0,
+    5.24
+   ],
+   [
+    6.03,
+    11.75
+   ],
+   [
+    12.14,
+    14.77
+   ],
+   [
+    16.01,
+    22.63
+   ],
+   [
+    24.01,
+    27.04
+   ],
+   [
+    27.43,
+    30.6
+   ],
+   [
+    32.0,
+    41.07
+   ],
+   [
+    42.0,
+    43.93
+   ],
+   [
+    46.0,
+    50.82
+   ],
+   [
+    51.21,
+    53.66
+   ]
+  ],
+  "ultimo_tramo_con_voz_termina_s": 53.66,
+  "silencio_final_s": 6.34
+ },
+ "conclusion": {
+  "historia_150ppm_con_pausas_s": 43.17,
+  "holgura_historia_150ppm_s": 2.83,
+  "epilogo_C_s_a_130_150_175": [
+   9.38,
+   8.05,
+   6.86
+  ],
+  "historia_130ppm_con_pausas_s": 49.79,
+  "historia_175ppm_con_pausas_s": 36.73,
+  "punto_de_equilibrio_ppm_equivalentes": 140,
+  "nota": "Si el locutor real es más lento que el punto de equilibrio, la historia no cabe en 46 s y hay que recortar texto. Medir con la grabación real."
+ }
+}

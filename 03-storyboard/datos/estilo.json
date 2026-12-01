@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "orden": "008",
+ "estado": "propuesta_pendiente_de_aprobacion_de_direccion",
+ "tecnica": "Animación cinematográfica híbrida 2.5D (D-008): capas con profundidad, paralaje y cámara virtual; efectos (niebla, polvo, luz de vela, grano) generados por código en Remotion, no como imágenes de IA.",
+ "estilo_visual": "Ilustración pictórica sobria, de luz natural o de vela, texturas de papel y óleo suave, sin fotorrealismo de personas. Los rostros nunca se muestran nítidos: contraluz, tres cuartos de espalda o sombra, para no afirmar ningún rostro auténtico.",
+ "paleta": {
+  "papel_viejo": "#E8DCC0",
+  "sepia_oscuro": "#3B2A1E",
+  "tierra_ocre": "#A8794B",
+  "verde_monte": "#4F5E3F",
+  "azul_noche": "#1C2A3F",
+  "azul_bruma": "#7C93A8",
+  "luz_de_vela": "#E9A64B",
+  "rojo_teja": "#8A3F2B",
+  "gris_humo": "#5E5A55",
+  "blanco_calido": "#F6F1E4",
+  "negro_calido": "#14100C"
+ },
+ "pares_de_contraste": [
+  {
+   "uso": "Etiqueta de recreación con IA (texto sobre banda)",
+   "texto": "blanco_calido",
+   "fondo": "negro_calido",
+   "minimo": 7.0
+  },
+  {
+   "uso": "Subtítulo sobre banda oscura",
+   "texto": "blanco_calido",
+   "fondo": "azul_noche",
+   "minimo": 7.0
+  },
+  {
+   "uso": "Texto de documento sobre papel",
+   "texto": "sepia_oscuro",
+   "fondo": "papel_viejo",
+   "minimo": 7.0
+  },
+  {
+   "uso": "Tarjeta final: texto sobre fondo",
+   "texto": "blanco_calido",
+   "fondo": "negro_calido",
+   "minimo": 7.0
+  }
+ ],
+ "etiqueta_ia": {
+  "texto": "Recreación histórica con apoyo de IA",
+  "tamano_px_1080p": 44,
+  "minimo_orientativo_px": 40,
+  "maximo_orientativo_px": 48,
+  "posicion": "esquina superior derecha, una línea, fondo discreto (margen 96 px derecho y 54 px superior); no cubre ojos, boca ni manos",
+  "visible_en": "planos de recreación (P01–P16)",
+  "oculta_en": "tarjeta de fuentes y créditos (P17) y sobre cualquier facsímil auténtico",
+  "fuente_decision": "Orden 012 (D-043) y Orden 013: 40–48 px orientativos, una línea, comprobada a 360p; sustituye el criterio anterior de 58–64 px inferior derecha (AUDITORIA_DIRECCION_007.md, D-021)"
+ },
+ "camara": {
+  "zoom_min": 1.0,
+  "zoom_max": 1.2,
+  "pan_max_pct": 6.0,
+  "easing": "easeInOutSine",
+  "reglas": [
+   "Solo zoom de acercamiento (≥ 1,00) para no revelar bordes de capa.",
+   "Sin cámara en mano ni sacudidas: tono sobrio.",
+   "Un solo movimiento principal por plano.",
+   "Desplazamiento de cada capa = recorrido de cámara × factor de paralaje de la capa."
+  ]
+ },
+ "ancho_lienzo_px": 1920,
+ "alto_lienzo_px": 1080,
+ "prompt_global": "historical illustration, painterly matte style, muted earthy palette (ochre, sepia, moss green, night blue), soft natural or candle light, subtle paper and oil-paint texture, restrained and respectful tone, early 19th century Andean New Granada setting, no real-person likeness",
+ "negativo_global": "photorealistic face, identifiable real person, portrait of a named person, explicit violence, blood, wounds, weapons being fired, execution scene, gore, torture, text, letters, watermark, signature, logo, modern objects, anachronistic clothing, heraldic emblems, flags with invented symbols, military insignia with invented details, nudity, caricature, anime, cartoon, 3d render look, extra fingers, deformed hands",
+ "reglas_prudencia": [
+  "Ningún rostro es retrato auténtico: se presenta como recreación interpretativa.",
+  "No se representa la ejecución ni violencia; se usan elementos simbólicos o fuera de campo.",
+  "No se muestran la madre ni otros familiares (sin respaldo; dictamen de dirección).",
+  "No se inventan rangos, hazañas, últimas palabras ni torturas.",
+  "Documentos recreados sin texto legible: solo líneas; el facsímil auténtico solo se usa con derechos y aprobación.",
+  "Autoridades realistas solo como siluetas anónimas, sin uniformes ni emblemas detallados hasta que haya fuente iconográfica verificada.",
+  "No confundir con José Olaya, el peruano."
+ ]
+}

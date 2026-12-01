@@ -1,0 +1,54 @@
+{
+  "descripcion": "Guion V04 (aprobado narrativamente por dirección; tiempos provisionales). Fuente de verdad de textos y huecos para el animatic y las mediciones de locución. No modifica GUION_V04.md.",
+  "segmentos": [
+    {
+      "id": "b1",
+      "grupo": "principal",
+      "inicio_s": 0,
+      "fin_s": 5,
+      "texto": "¿Por qué La Mesa recuerda a un niño de hace más de dos siglos?"
+    },
+    {
+      "id": "b2",
+      "grupo": "principal",
+      "inicio_s": 5,
+      "fin_s": 13,
+      "texto": "En 1816, la Reconquista española perseguía a los patriotas. Entre ellos, José Antonio Olaya."
+    },
+    {
+      "id": "b3",
+      "grupo": "principal",
+      "inicio_s": 13,
+      "fin_s": 22,
+      "texto": "Según el informe de Daniel Arias Argáez, su hijo Francisco Julián tenía apenas doce años."
+    },
+    {
+      "id": "b4",
+      "grupo": "principal",
+      "inicio_s": 22,
+      "fin_s": 32,
+      "texto": "Las autoridades buscaban a su padre. El niño se negó a revelar su escondite, según ese relato."
+    },
+    {
+      "id": "b5",
+      "grupo": "principal",
+      "inicio_s": 32,
+      "fin_s": 42,
+      "texto": "Un registro realista consigna la ejecución de Olaya y Andrés Quijano el siete de octubre de 1816."
+    },
+    {
+      "id": "b6",
+      "grupo": "principal",
+      "inicio_s": 42,
+      "fin_s": 46,
+      "texto": "Hoy, La Mesa conserva su memoria."
+    },
+    {
+      "id": "b7",
+      "grupo": "epilogo",
+      "inicio_s": 46,
+      "fin_s": 54,
+      "texto": "El registro realista lo presenta como teniente. Su trayectoria militar y la fecha exacta de su muerte siguen en discusión."
+    }
+  ]
+}

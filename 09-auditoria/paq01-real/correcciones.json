@@ -1,0 +1,19 @@
+{
+ "nota": "El original no se altera; las copias corregidas viven en trabajo/",
+ "correcciones": [
+  {
+   "id": "R-C01-B",
+   "pixeles_corregidos": 655,
+   "sha256_original": "e2e9faaa573e683913b07bdd84197b9e633f2ceafac892b41c97dbc3c75b594d",
+   "sha256_corregido": "251f6de580cd427167cbe3095ab180640d62ff42efdedaaac3e40d9740f4ef8c",
+   "regla": "alfa ≤ 64 en franja de 2 % → 0"
+  },
+  {
+   "id": "R-C01-D",
+   "pixeles_corregidos": 915,
+   "sha256_original": "0b2110f48e771f54e9a9864d5e372420b54b2c7dfda64b46cb5a718a85db6a14",
+   "sha256_corregido": "07fac19a8028b8ef0a2e1f2c09159b94754d31e32c4a28b0e8dc80e987d331ac",
+   "regla": "alfa ≤ 64 en franja de 2 % → 0"
+  }
+ ]
+}

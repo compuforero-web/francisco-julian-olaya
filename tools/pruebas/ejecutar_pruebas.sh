@@ -202,33 +202,7 @@ esperar "acepta destino anidado legítimo que aún no existe" 0 DD "$D5" bajar 0
 cond "el archivo anidado se materializó dentro del proyecto" test -f "$D5/08-render/sub/deep/x.mp4"
 
 echo "--- 2. Rclone.existe distingue 'no existe' de errores; 3. verificación tras subir"
-mkdir -p "$T/bin"; cat > "$T/bin/rclone" <<'STUB'
-#!/usr/bin/env bash
-# rclone SIMULADO para pruebas (no es Google Drive): remote fjo-drive: -> $STUB_DIR
-cmd="$1"; shift
-loc() { echo "$STUB_DIR/${1#fjo-drive:}"; }
-case "$cmd" in
-  listremotes) echo "fjo-drive:" ;;
-  lsf)
-    case "$STUB_MODE" in
-      auth) echo "Failed to create file system: couldn't login: invalid_grant" >&2; exit 1 ;;
-      conexion) echo "dial tcp: lookup www.googleapis.com: no such host" >&2; exit 7 ;;
-      permisos) echo "googleapi: Error 403: insufficientPermissions" >&2; exit 1 ;;
-    esac
-    args=(); for a in "$@"; do case "$a" in -*) ;; *) args+=("$a") ;; esac; done
-    d="$(loc "${args[0]}")"; [ -d "$d" ] || { echo "directory not found" >&2; exit 3; }
-    ( cd "$d" && find . -type f | sed 's|^\./||' ) ;;
-  copyto)
-    src="$1"; dst="$2"
-    case "$src" in
-      fjo-drive:*) cp "$(loc "$src")" "$dst" ;;
-      *) mkdir -p "$(dirname "$(loc "$dst")")"; cp "$src" "$(loc "$dst")"
-         if [ "$STUB_MODE" = corrompe ]; then echo X >> "$(loc "$dst")"; fi ;;
-    esac ;;
-esac
-exit 0
-STUB
-chmod +x "$T/bin/rclone"
+mkdir -p "$T/bin"; cp "$REPO/tools/pruebas/rclone_simulado.sh" "$T/bin/rclone"; chmod +x "$T/bin/rclone"
 E="$T/E"; mkproj "$E"; head -c 800 /dev/urandom > "$E/06-audio/a.wav"; head -c 800 /dev/urandom > "$E/06-audio/b.wav"
 DR() { local modo="$1"; shift; ( cd "$E" && env PATH="$T/bin:$PATH" STUB_DIR="$T/drive_stub" STUB_MODE="$modo" tools/drive.sh "$@" ); }
 ( cd "$E" && tools/drive.sh registrar 06-audio/a.wav && tools/drive.sh registrar 06-audio/b.wav ) >/dev/null
@@ -247,7 +221,7 @@ esperar "error de PERMISOS detiene la escritura (rc=2)" 2 DR permisos subir 06-a
 cond "tras los errores no se subió nada" bash -c "[ -z \"\$(find '$T/drive_stub' -type f)\" ]"
 cond "tras los errores el manifiesto sigue sin marcar como subido" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
 esperar "archivo inexistente (rclone código 3) se trata como 'no existe' y sube (rc=0)" 0 DR ok subir 06-audio
-cond "subida real con rclone simulado: archivo remoto presente" test -f "$T/drive_stub/GLOBALT_ROBOTICS/francisco-julian-olaya/06-audio/a.wav"
+cond "subida real con rclone simulado: archivo remoto presente" test -f "$T/drive_stub/GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya/06-audio/a.wav"
 cond "manifiesto: a.wav estado = subido_verificado" test "$(mget "$M" 06-audio/a.wav estado)" = subido_verificado
 cond "manifiesto: a.wav sha256_remoto_verificado = True" test "$(mget "$M" 06-audio/a.wav sha256_remoto_verificado)" = True
 esperar "recurso aprobado que ya existe en Drive se detecta y se rechaza (rc=1)" 1 DR ok subir 06-audio
@@ -267,6 +241,234 @@ esperar "bajar con rclone simulado verifica y materializa (rc=0)" 0 DR ok bajar 
 cond "bajar con rclone simulado: archivos presentes" bash -c "[ -f '$E/06-audio/a.wav' ] && [ -f '$E/06-audio/b.wav' ]"
 echo contenido-nuevo >> "$E/06-audio/a.wav"; ( cd "$E" && tools/drive.sh registrar 06-audio/a.wav ) >/dev/null
 cond "al cambiar el hash, registrar restablece el estado de verificación" test "$(mget "$M" 06-audio/a.wav estado)" = local_pendiente_de_subir
+
+echo; echo "=== Orden 007: Piper (servidor simulado), Drive real (autoensayo) y tiempos del animatic ==="
+echo "--- Piper: flujo completo con voces y piper SIMULADOS (valida el script, no las voces)"
+MP="$T/mockpiper"
+for vz in "ald medium unlicense" "claude high apache-2.0"; do set -- $vz; mkdir -p "$MP/resolve/main/es/es_MX/$1/$2"
+  head -c 3000 /dev/urandom > "$MP/resolve/main/es/es_MX/$1/$2/es_MX-$1-$2.onnx"; echo '{"audio":{"sample_rate":22050}}' > "$MP/resolve/main/es/es_MX/$1/$2/es_MX-$1-$2.onnx.json"
+  printf "# Model card\nDataset license: %s\n" "$3" > "$MP/resolve/main/es/es_MX/$1/$2/MODEL_CARD"; done
+mkdir -p "$T/fakepiper/piper"; cat > "$T/fakepiper/piper/__main__.py" <<'FAKE'
+import sys, wave, argparse
+a = argparse.ArgumentParser(); a.add_argument("-m"); a.add_argument("-c"); a.add_argument("-f"); o = a.parse_args()
+t = sys.stdin.read(); n = int(22050 * max(1, len(t)) * 0.065)
+w = wave.open(o.f, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x00" * n); w.close()
+FAKE
+PP() { PYTHONPATH="$T/fakepiper" python3 -I "$REPO/tools/voces/probar_piper.py" "$@"; }
+esperar "Piper: descarga, hashes, fichas y síntesis (rc=0)" 0 PP --salida "$T/pp1" --base "file://$MP"
+cond "Piper: informe JSON y Markdown generados" bash -c "[ -f '$T/pp1/informe_piper.json' ] && [ -f '$T/pp1/informe_piper.md' ] && [ -f '$T/pp1/hashes_obtenidos.json' ]"
+cond "Piper: 13 WAV por voz (7 bloques + 6 frases de pronunciación)" bash -c "[ \$(ls '$T/pp1/audio' | grep -c 'es_MX-ald-medium') = 13 ]"
+cond "Piper: las dos fichas de licencia coinciden con lo declarado" python3 -c "
+import json,sys; d=json.load(open('$T/pp1/informe_piper.json')); sys.exit(0 if all(v['ficha']['coincide_con_lo_declarado'] for v in d['voces']) and not d['errores'] else 1)"
+cond "Piper: detecta desborde del epílogo en el hueco literal y no en P1" python3 -c "
+import json,sys; d=json.load(open('$T/pp1/informe_piper.json')); r=d['voces'][0]['sintesis']['resumen']; sys.exit(0 if 'b7' in r['desbordes_literal'] and 'b7' not in r['desbordes_P1'] else 1)"
+python3 - "$T/pp1/hashes_obtenidos.json" "$T/hex.json" <<'P'
+import json,sys; h=json.load(open(sys.argv[1])); h["es_MX-ald-medium"]["onnx"]="0"*64; json.dump(h,open(sys.argv[2],"w"))
+P
+esperar "Piper: hash esperado distinto → rc=3" 3 PP --salida "$T/pp2" --base "file://$MP" --hashes-esperados "$T/hex.json" --sin-sintesis
+esperar "Piper: reutilizar los hashes obtenidos → rc=0" 0 PP --salida "$T/pp3" --base "file://$MP" --hashes-esperados "$T/pp1/hashes_obtenidos.json" --sin-sintesis
+cp -r "$MP" "$T/mockpiper2"; printf "# Model card\nDataset license: mit\n" > "$T/mockpiper2/resolve/main/es/es_MX/claude/high/MODEL_CARD"
+esperar "Piper: ficha que no menciona la licencia declarada → rc=3" 3 PP --salida "$T/pp4" --base "file://$T/mockpiper2" --sin-sintesis
+esperar "Piper: origen inalcanzable → rc=2 (no se rodea)" 2 PP --salida "$T/pp5" --base "file://$T/no_existe" --sin-sintesis
+
+echo "--- Drive real: autoensayo del script contra rclone SIMULADO (no es Google Drive)"
+mkdir -p "$T/stub7"
+esperar "drive_real.sh con rclone simulado correcto (rc=0)" 0 env PATH="$T/bin:$PATH" STUB_DIR="$T/stub7" STUB_MODE=ok "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_ok.txt"
+cond "drive_real.sh: 16 pasaron, 0 fallaron" grep -q "RESUMEN: 16 pasaron, 0 fallaron" "$T/inf_ok.txt"
+cond "drive_real.sh: borró el subárbol desechable" bash -c "[ -z \"\$(find '$T/stub7' -type f)\" ]"
+esperar "drive_real.sh con errores de autenticación simulados no aprueba (rc=1)" 1 env PATH="$T/bin:$PATH" STUB_DIR="$T/stub7" STUB_MODE=auth "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_auth.txt"
+esperar "drive_real.sh con copia remota corrupta no aprueba (rc=1)" 1 env PATH="$T/bin:$PATH" STUB_DIR="$T/stub7" STUB_MODE=corrompe "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_corr.txt"
+esperar "drive_real.sh sin rclone: falla con rc=2" 2 env -i PATH="/usr/bin:/bin" HOME="$T" bash "$REPO/tools/pruebas/drive_real.sh" --si --informe "$T/inf_sin.txt"
+
+echo "--- Animatic: lógica de tiempos (desbordes y huecos) con audios sintéticos"
+AN="$T/an"; mkdir -p "$AN/w"
+ffmpeg -v error -y -f lavfi -i "sine=frequency=300:sample_rate=22050:duration=7" "$AN/w/m1.wav"
+ffmpeg -v error -y -f lavfi -i "sine=frequency=400:sample_rate=22050:duration=4" "$AN/w/m2.wav"
+cat > "$AN/g.json" <<'JSON'
+{"fps":24,"duracion_s":20,"etiqueta_ia":"IA","credito":"X","segmentos":[
+ {"id":"m1","nombre":"Uno","grupo":"principal","inicio_s":0,"fin_s":6,"texto":"uno","visual":""},
+ {"id":"m2","nombre":"Dos","grupo":"principal","inicio_s":6,"fin_s":12,"texto":"dos","visual":""},
+ {"id":"m3","nombre":"Tarjeta","grupo":"tarjeta","inicio_s":12,"fin_s":20,"texto":"","visual":""}]}
+JSON
+echo '{"huecos":{"m1":[0,7.5],"m2":[7.5,12],"m3":[12,20]}}' > "$AN/aj.json"
+echo '{"huecos":{"m1":[0,7.5],"m2":[8.0,12],"m3":[12,20]}}' > "$AN/aj_malo.json"
+PA() { python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --ajuste "$AN/aj.json" "$@"; }
+esperar "animatic literal: genera datos y audio (rc=0)" 0 PA --variante literal --props "$AN/lit.json" --audio "$AN/lit.wav"
+cond "animatic literal: 2 avisos (voz que rebasa + voz tardía)" python3 -c "
+import json,sys; d=json.load(open('$AN/lit.json')); sys.exit(0 if len(d['avisos'])==2 and abs(d['avisos'][0]['exceso_s']-1.0)<0.01 else 1)"
+cond "animatic literal: la voz de m2 espera a la anterior (7,3 s)" python3 -c "
+import json,sys; d=json.load(open('$AN/lit.json')); b={x['id']:x for x in d['bloques']}; sys.exit(0 if abs(b['m2']['voz_inicio_s']-7.3)<0.01 else 1)"
+cond "animatic: la pista de audio dura 20 s, estéreo 48 kHz" bash -c "[ \"\$(ffprobe -v error -show_entries stream=sample_rate,channels,duration -of csv=p=0 '$AN/lit.wav')\" = '48000,2,20.000000' ]"
+esperar "animatic ajustado: sin avisos (rc=0)" 0 PA --variante ajustado --props "$AN/ajd.json" --audio "$AN/ajd.wav"
+cond "animatic ajustado: 0 avisos" python3 -c "
+import json,sys; sys.exit(0 if len(json.load(open('$AN/ajd.json'))['avisos'])==0 else 1)"
+esperar "animatic: huecos discontinuos se rechazan (rc=1)" 1 python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --ajuste "$AN/aj_malo.json" --variante ajustado --props "$AN/x.json" --audio "$AN/x.wav"
+esperar "animatic: variante ajustado sin --ajuste se rechaza" 1 python3 -I "$REPO/tools/animatic/preparar_animatic.py" --guion "$AN/g.json" --wavs "$AN/w" --variante ajustado --props "$AN/y.json" --audio "$AN/y.wav"
+
+echo; echo "=== D. Storyboard y recursos visuales (Orden 008) ==="
+SB="$T/sb"; mkdir -p "$SB/tools/storyboard" "$SB/03-storyboard/datos" "$SB/03-storyboard/esquemas"
+mkdir -p "$SB/02-guion"; cp "$REPO/02-guion/GUION_V04.md" "$SB/02-guion/"; cp "$REPO"/tools/storyboard/*.py "$SB/tools/storyboard/"; mkdir -p "$SB/tools/paquete" "$SB/07-animacion/src/datos"; cp "$REPO"/tools/paquete/*.py "$SB/tools/paquete/"; cp "$REPO/07-animacion/src/datos/escenas_e05.props.json" "$SB/07-animacion/src/datos/"; cp "$REPO"/03-storyboard/datos/*.json "$SB/03-storyboard/datos/"
+GS() { python3 -I "$SB/tools/storyboard/generar_storyboard.py" "$@"; }
+MUT() {  # MUT archivo "codigo python que modifica d"  (restaura el original después)
+  cp "$SB/03-storyboard/datos/$1" "$SB/orig.json"
+  python3 -c "
+import json; f='$SB/03-storyboard/datos/$1'; d=json.load(open(f)); $2
+json.dump(d,open(f,'w'),ensure_ascii=False)"
+}
+REST() { cp "$SB/orig.json" "$SB/03-storyboard/datos/$1"; }
+esperar "storyboard: datos del repositorio válidos (rc=0)" 0 GS --comprobar
+esperar "storyboard: genera documentos y esquema (rc=0)" 0 GS
+cond "storyboard: hoja de esquema PNG creada" test -s "$SB/03-storyboard/esquemas/hoja_storyboard.png"
+cond "storyboard: los cuatro documentos derivados del repositorio están al día" bash -c "for f in STORYBOARD_V04_P1.md PROMPTS_RECURSOS.md LISTA_RECURSOS.md PAQUETE_PRODUCCION_01.md; do cmp -s '$SB/03-storyboard/'\$f '$REPO/03-storyboard/'\$f || exit 1; done"
+MUT storyboard_v04_p1.json "d['planos'][3]['f0']+=1"
+esperar "storyboard: hueco entre planos se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][-1]['f1']=1400"
+esperar "storyboard: total distinto de 1440 se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][0]['capas'].append('R-NO-EXISTE')"
+esperar "storyboard: recurso inexistente se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][0]['etiqueta_ia']=False"
+esperar "storyboard: etiqueta de IA ausente en una recreación se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][0]['camara']['zoom']=[1.0,1.6]"
+esperar "storyboard: zoom fuera de reglas se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT recursos.json "d['recursos'][0]['cubre_px']=1900"
+esperar "recursos: capa que mostraría bordes se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT recursos.json "d['recursos'][0]['ancho']=2000"
+esperar "recursos: densidad insuficiente para el zoom se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT recursos.json "d['recursos'][0]['sujeto']+=', bloody execution scene'"
+esperar "recursos: prompt con violencia se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT recursos.json "d['recursos'][4]['sujeto']+=', portrait of Francisco Olaya'"
+esperar "recursos: prompt con retrato de persona real se rechaza (rc=1)" 1 GS --comprobar; REST recursos.json
+MUT estilo.json "d['paleta']['blanco_calido']='#777777'"
+esperar "estilo: contraste insuficiente de la etiqueta se rechaza (rc=1)" 1 GS --comprobar; REST estilo.json
+MUT estilo.json "d['etiqueta_ia']['tamano_px_1080p']=30"
+esperar "estilo: etiqueta de 30 px se rechaza (rc=1)" 1 GS --comprobar; REST estilo.json
+MUT storyboard_v04_p1.json "d['planos'][11]['accion']=d['planos'][11]['accion'].replace('Francisco Julián Olaya','José Antonio Olaya')"
+esperar "Orden 009: identidad errónea en P12 (padre en el registro) se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['bloques'][6]['texto']=d['bloques'][6]['texto'].replace('registro realista','registro')"
+esperar "Orden 009: b7 sin «realista» (no literal de V04) se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][15]['accion']=d['planos'][15]['accion'].replace('La fecha exacta sigue en estudio','Fuentes secundarias discrepan')"
+esperar "Orden 009: P16 con «discrepan» en plural se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][16]['entrada']={'tipo':'Fundido desde negro','fotogramas':12}"
+esperar "Orden 009: P17 con fundido de entrada se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+MUT storyboard_v04_p1.json "d['planos'][14]['texto_pantalla']='Rango atribuido (H01) + subtítulo'; d['planos'][14]['accion']='Línea resaltada: teniente'"
+esperar "Orden 009: rango sin atribuir al «registro realista» se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+PQ="$T/paq"; mkdir -p "$PQ"
+python3 -I - "$SB" "$PQ" <<'PYEOF'
+import json, sys
+from PIL import Image, ImageDraw
+sb, out = sys.argv[1], sys.argv[2]
+rc = json.load(open(sb + "/03-storyboard/datos/recursos.json"))
+for r in rc["recursos"]:
+    if r["id"] not in rc["paquetes"][0]["recursos"]: continue
+    w, h = r["ancho"], r["alto"]
+    if r["alfa"]:
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).rectangle([w*0.3, h*0.3, w*0.7, h*0.9], fill=(120, 80, 50, 255))
+    else:
+        im = Image.new("RGB", (w, h), (40, 50, 70))
+    im.save(out + "/" + r["id"] + ".png")
+PYEOF
+VP() { python3 -I "$SB/tools/storyboard/verificar_paquete.py" --paquete PAQ-01 "$@"; }
+esperar "paquete PAQ-01 sintético supera la verificación técnica (rc=0)" 0 VP --carpeta "$PQ" --registro "$PQ/reg.json"
+cond "paquete: el registro tiene 7 recursos con SHA-256 y sin aprobar" python3 -c "
+import json,sys; d=json.load(open('$PQ/reg.json')); sys.exit(0 if len(d['recursos'])==7 and all(len(r['sha256'])==64 and r['aprobado_por_direccion'] is False for r in d['recursos']) else 1)"
+esperar "paquete: previsualización de P07 (rc=0)" 0 VP --carpeta "$PQ" --previsualizar P07 --salida "$PQ/p07.png"
+cond "paquete: la previsualización existe" test -s "$PQ/p07.png"
+rm "$PQ/R-E05-L1.png"
+esperar "paquete: falta un recurso se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+python3 -I -c "
+from PIL import Image; Image.new('RGB',(3200,1800),(40,50,70)).save('$PQ/R-E05-L1.png')
+Image.new('RGB',(1200,675),(40,50,70)).save('$PQ/R-E05-L1_pequeno.png')"
+cp "$PQ/R-E05-L1_pequeno.png" "$PQ/R-E05-L1.png"
+esperar "paquete: ancho inferior al mínimo se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+python3 -I -c "
+from PIL import Image; Image.new('RGB',(3200,1800),(40,50,70)).save('$PQ/R-E05-L1.png')
+Image.new('RGB',(2048,3072),(200,0,200)).save('$PQ/R-C01-B.png')"
+esperar "paquete: personaje sin alfa (fondo sin recortar) se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+python3 -I -c "
+from PIL import Image; Image.new('RGBA',(3200,1800),(40,50,70,255)).save('$PQ/R-E05-L2.png')"
+esperar "paquete: capa con alfa totalmente opaca se rechaza (rc=1)" 1 VP --carpeta "$PQ"
+MUT storyboard_v04_p1.json "d['planos'][8]['capas'].append('R-C01-B')"
+esperar "Orden 010: cuerpo completo junto con cabeza/manos (duplicado) se rechaza (rc=1)" 1 GS --comprobar; REST storyboard_v04_p1.json
+esperar "Orden 010: props de las escenas P07/P09/P10 al día con el storyboard (rc=0)" 0 python3 -I "$REPO/tools/storyboard/generar_props_escenas.py" --comprobar
+echo "--- Integración local del PAQ-01 (Orden 010) con imágenes sintéticas ---"
+SY="$T/syn"; python3 -I "$SB/tools/paquete/crear_sinteticos.py" --salida "$SY" >/dev/null
+mkzip() {  # mkzip salida.zip dir [extra_nombre extra_contenido]
+  python3 -I - "$@" <<'PYEOF'
+import sys, os, zipfile, json, hashlib
+out, d = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(out, "w") as z:
+    reg = []
+    for f in sorted(os.listdir(d)):
+        z.write(os.path.join(d, f), "PAQ-01/" + f); reg.append({"id": f[:-4], "sha256": hashlib.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()})
+    z.writestr("PAQ-01/registro.json", json.dumps({"recursos": reg})); z.writestr("PAQ-01/LEEME.txt", "x")
+    if len(sys.argv) > 3: z.writestr(sys.argv[3], sys.argv[4])
+PYEOF
+}
+mkzip "$T/ok.zip" "$SY"; HOK="$(sha256sum "$T/ok.zip" | cut -d' ' -f1)"
+IN() { python3 -I "$SB/tools/paquete/integrar_paq01.py" "$@"; }
+esperar "integración: ZIP correcto con su hash (rc=0)" 0 IN --zip "$T/ok.zip" --destino "$T/out1" --sha256 "$HOK"
+cond "integración: original/ y trabajo/ extraídos con los 7 PNG" bash -c "[ \$(ls '$T/out1/PAQ-01/original'/R-*.png | wc -l) = 7 ] && [ \$(ls '$T/out1/PAQ-01/trabajo'/R-*.png | wc -l) = 7 ]"
+esperar "integración: hash distinto del esperado se rechaza sin extraer (rc=2)" 2 IN --zip "$T/ok.zip" --destino "$T/out2" --sha256 "$(printf 0%.0s $(seq 64))"
+cond "integración: nada extraído tras rechazo por hash" test ! -e "$T/out2/PAQ-01/original"
+mkzip "$T/slip.zip" "$SY" "PAQ-01/../evil.png" "x"; HS="$(sha256sum "$T/slip.zip" | cut -d' ' -f1)"
+esperar "integración: ZIP con «..» (zip-slip) se rechaza (rc=2)" 2 IN --zip "$T/slip.zip" --destino "$T/out3" --sha256 "$HS"
+cond "integración: nada escapó del destino (evil.png no existe)" bash -c "! find '$T' -name evil.png | grep -q ."
+mkzip "$T/extra.zip" "$SY" "PAQ-01/script.sh" "x"; HE="$(sha256sum "$T/extra.zip" | cut -d' ' -f1)"
+esperar "integración: archivo inesperado en el ZIP se rechaza (rc=2)" 2 IN --zip "$T/extra.zip" --destino "$T/out4" --sha256 "$HE"
+esperar "integración: destino dentro del repositorio se rechaza (rc=2)" 2 IN --zip "$T/ok.zip" --destino "$SB/dentro" --sha256 "$HOK"
+SY2="$T/syn2"; cp -r "$SY" "$SY2"
+python3 -I - "$SY2" <<'PYEOF'
+import sys
+from PIL import Image
+r = sys.argv[1] + "/R-C01-D.png"; im = Image.open(r).convert("RGBA"); im.putpixel((0, im.height - 1), (90, 62, 40, 45)); im.save(r)
+PYEOF
+mkzip "$T/borde.zip" "$SY2"; HB="$(sha256sum "$T/borde.zip" | cut -d' ' -f1)"
+esperar "integración: alfa 45 en esquina se detecta y la verificación técnica falla (rc=1)" 1 IN --zip "$T/borde.zip" --destino "$T/out5" --sha256 "$HB"
+esperar "integración: --corregir-bordes repara y supera la verificación (rc=0)" 0 IN --zip "$T/borde.zip" --destino "$T/out6" --sha256 "$HB" --corregir-bordes
+cond "integración: el original conserva alfa 45 y la copia corregida 0" python3 -I -c "
+from PIL import Image
+o=Image.open('$T/out6/PAQ-01/original/R-C01-D.png').convert('RGBA'); t=Image.open('$T/out6/PAQ-01/trabajo/R-C01-D.png').convert('RGBA')
+import sys; sys.exit(0 if o.getpixel((0,o.height-1))[3]==45 and t.getpixel((0,t.height-1))[3]==0 else 1)"
+cond "integración: correcciones.json registra hash original y nuevo distintos" python3 -I -c "
+import json,sys; c=json.load(open('$T/out6/PAQ-01/correcciones.json'))['correcciones']; sys.exit(0 if len(c)==1 and c[0]['id']=='R-C01-D' and c[0]['sha256_original']!=c[0]['sha256_corregido'] else 1)"
+for P in P07 P09 P10; do esperar "composición $P (sintética): sin solapamientos incoherentes (rc=0)" 0 python3 -I "$SB/tools/storyboard/verificar_paquete.py" --paquete PAQ-01 --carpeta "$SY" --analizar $P; done
+SY3="$T/syn3"; cp -r "$SY" "$SY3"; python3 -I -c "
+from PIL import Image; Image.new('RGBA',(3840,2160),(30,20,10,255)).save('$SY3/R-E05-L3.png')"
+esperar "composición P07: marco opaco que tapa al niño se detecta (rc=1)" 1 python3 -I "$SB/tools/storyboard/verificar_paquete.py" --paquete PAQ-01 --carpeta "$SY3" --analizar P07
+esperar "storyboard: tras restaurar vuelve a ser válido (rc=0)" 0 GS --comprobar
+cond "drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh" bash -c "grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/drive.py' && grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/pruebas/drive_real.sh' && ! grep -q 'GLOBALT_ROBOTICS/francisco-julian-olaya' '$REPO/tools/drive.py' '$REPO/tools/pruebas/drive_real.sh'  '$REPO/MANIFIESTO_ASSETS.json'"
+
+echo; echo "=== O. Orden 013: movimiento orgánico y perfil muestra013 ==="
+VR="$REPO/tools/verificar_render.py"
+mk "$T/m013_ok.mp4" 10.25 24 1280x720 yuv420p none
+esperar "perfil muestra013: 720p, 246 f, 24 fps, sin audio se aprueba (rc=0)" 0 python3 -I "$VR" --perfil muestra013 "$T/m013_ok.mp4"
+mk "$T/m013_1080.mp4" 10.25 24 1920x1080 yuv420p none
+esperar "perfil muestra013: 1080p se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_1080.mp4"
+mk "$T/m013_audio.mp4" 10.25 24 1280x720 yuv420p 48000
+esperar "perfil muestra013: con audio se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_audio.mp4"
+mk "$T/m013_30.mp4" 10.25 30 1280x720 yuv420p none
+esperar "perfil muestra013: 30 fps se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_30.mp4"
+mk "$T/m013_corto.mp4" 9 24 1280x720 yuv420p none
+esperar "perfil muestra013: 9 s (216 f) se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_corto.mp4"
+mk "$T/m013_444.mp4" 10.25 24 1280x720 yuv444p none
+esperar "perfil muestra013: yuv444p se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_444.mp4"
+esperar "perfil final NO se relaja: la muestra de 10,25 s a 720p se rechaza (rc=1)" 1 V --perfil final "$T/m013_ok.mp4"
+esperar "perfil prueba NO se relaja: la muestra a 720p se rechaza (rc=1)" 1 V --perfil prueba "$T/m013_ok.mp4"
+MOV="$T/mov"; mkdir -p "$MOV"; echo '{"type":"module"}' > "$MOV/package.json"
+(cd "$REPO/07-animacion" && node_modules/.bin/tsc src/movimiento.ts --outDir "$MOV" --module es2020 --target es2020 --skipLibCheck --noResolve --lib es2020 --types node) >/dev/null 2>&1
+VM="$REPO/tools/animacion/verificar_movimiento.mjs"; PR="$REPO/07-animacion/src/datos/escenas_e05.props.json"
+esperar "movimiento 013: límites, continuidad, determinismo, anclajes y cobertura (rc=0)" 0 node "$VM" --mov "$MOV/movimiento.js" --props "$PR"
+mutar() {  # mutar nombre sed-expr -> crea $T/mut_nombre/movimiento.js con una alteración
+  mkdir -p "$T/mut_$1"; echo '{"type":"module"}' > "$T/mut_$1/package.json"; sed -E "$2" "$MOV/movimiento.js" > "$T/mut_$1/movimiento.js"
+  cmp -s "$MOV/movimiento.js" "$T/mut_$1/movimiento.js" && return 1; return 0
+}
+mutar giro 's/0\.26 \* Math\.sin/3.0 * Math.sin/' && esperar "movimiento 013: giro de cabeza de 3° se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_giro/movimiento.js" --props "$PR"
+mutar pies 's/smooth\(0\.93, 0\.18, y\)/smooth(1.5, 0.18, y)/' && esperar "movimiento 013: pies que se mueven se rechazan (rc=1)" 1 node "$VM" --mov "$T/mut_pies/movimiento.js" --props "$PR"
+mutar azar 's/semilla \* 1\.7/Math.random() * 1.7/' && esperar "movimiento 013: ruido no determinista se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_azar/movimiento.js" --props "$PR"
+mutar llama 's/\[2\.2, 3\.7, 5\.6\]/[11, 11.5, 11.9]/' && esperar "movimiento 013: parpadeo brusco de la llama se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_llama/movimiento.js" --props "$PR"
+mutar camara 's/x: 9 \*/x: 40 */' && esperar "movimiento 013: cámara de 40 px se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_camara/movimiento.js" --props "$PR"
+mutar escala 's/0\.0065 \* r/0.03 * r/' && esperar "movimiento 013: tórax que se ensancha 3 % se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_escala/movimiento.js" --props "$PR"
+cond "props 013 al día respecto al generador" python3 -I "$REPO/tools/storyboard/generar_props_escenas.py" --comprobar
 
 echo; echo "RESUMEN: $PASS pasaron, $FAIL fallaron"
 [ "$FAIL" = 0 ]
