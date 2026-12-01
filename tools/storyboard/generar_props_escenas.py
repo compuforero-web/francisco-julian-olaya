@@ -65,6 +65,30 @@ def variantes_012(esc, est):
     return out
 
 
+# Orden 013 (movimiento orgánico): mismos planos y duraciones que 012; cada capa recibe un modo de movimiento local.
+# La llama de la vela es una pieza propia (R-E05-llama.png, derivada por tools/animacion/derivados_013.py) sobre una mesa
+# sin llama (R-E05-L2-sinllama.png). La caja y el pivote salen de llama.json (medidos sobre el arte real).
+LLAMA = {"archivo": "R-E05-llama.png", "caja_frac": [0.4584375, 0.17555555555555555, 0.510625, 0.3383333333333333],
+         "pivote_frac": [0.5, 0.96], "capa": "R-E05-L2"}
+
+
+def variantes_013(v12):
+    out = {}
+    for pid in ("P07", "P09a", "P09b", "P10"):
+        e = copy.deepcopy(v12[pid]); e["orden"] = "013"; e["semilla_cam"] = {"P07": 1.0, "P09a": 2.0, "P09b": 3.0, "P10": 4.0}[pid]
+        for c in e["capas"]:
+            if c["id"] == "R-E05-L2":
+                c["archivo"] = "R-E05-L2-sinllama.png"; c["mov"] = "mesa_llama"
+            elif c["id"] == "R-C01-B": c["mov"] = "tiras_B"
+            elif c["id"] == "R-C01-D": c["mov"] = "D_compuesto"
+            elif c["id"] == "R-C01-E": c["mov"] = "manos_E"; c["cubre_px"] = 2600; c["anclaje"] = [50.0, 50.0]; c["fundido_superior"] = 0.30
+            c["respira"] = False
+        e["llama"] = dict(LLAMA, semilla={"P07": 1, "P10": 5}.get(pid, 1)) if any(c["id"] == "R-E05-L2" for c in e["capas"]) else None
+        e["luz_vela"] = 0.30
+        out[pid] = e
+    return out
+
+
 def construir():
     sb, rc, est = cargar("storyboard_v04_p1.json"), cargar("recursos.json"), cargar("estilo.json")
     recs = {r["id"]: r for r in rc["recursos"]}; bl = {b["id"]: b for b in sb["bloques"]}
@@ -85,6 +109,7 @@ def construir():
                                "subtitulo": bl[SUBTITULO[pid]]["texto"], "rotulo": ROTULO.get(pid, ""), "etiquetaIa": est["etiqueta_ia"]["texto"],
                                "tamanoEtiquetaPx": est["etiqueta_ia"]["tamano_px_1080p"], "sintetico": False}
     out["escenas_012"] = variantes_012(out["escenas"], est)
+    out["escenas_013"] = variantes_013(out["escenas_012"])
     out["orden"] = "012"
     return out
 

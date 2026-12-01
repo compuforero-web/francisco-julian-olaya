@@ -144,8 +144,8 @@ def validar(est, sb, rc, guion=None):
         c = contraste(est["paleta"][par["texto"]], est["paleta"][par["fondo"]])
         if c < par["minimo"]:
             err.append(f"contraste {par['uso']}: {c:.1f} < {par['minimo']}")
-    if est["etiqueta_ia"]["tamano_px_1080p"] < 58 or est["etiqueta_ia"]["tamano_px_1080p"] > 64:
-        err.append("la etiqueta de IA debe medir 58–64 px a 1080p")
+    if est["etiqueta_ia"]["tamano_px_1080p"] < 40 or est["etiqueta_ia"]["tamano_px_1080p"] > 48:
+        err.append("la etiqueta de IA debe medir 40–48 px a 1080p (orden 012, D-043)")
     return err
 
 
@@ -195,7 +195,7 @@ def md_storyboard(est, sb, rc):
               f"| Luz | {p['luz']} |",
               f"| Entrada | {p['entrada']['tipo']}" + (f" ({p['entrada']['fotogramas']} f)" if p['entrada']['fotogramas'] else "") + " |",
               f"| En pantalla | {p['texto_pantalla']} |",
-              f"| Etiqueta de IA | {'visible (60 px)' if p['etiqueta_ia'] else 'oculta'} |",
+              f"| Etiqueta de IA | {('visible (' + str(est['etiqueta_ia']['tamano_px_1080p']) + ' px, esquina superior)') if p['etiqueta_ia'] else 'oculta'} |",
               f"| Continuidad | {p['continuidad']} |",
               f"| Prudencia histórica | {p['prudencia']} |",
               ""]
@@ -316,7 +316,7 @@ def md_paquete(est, sb, rc):
     L += ["",
           "Reglas de integración:",
           "- Las capas viven en Drive (`fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya`), no en GitHub; se descargan con `tools/drive.sh bajar` y se referencian por `staticFile` en la composición.",
-          "- Efectos por código, no en las imágenes: vela y parpadeo, bruma, polvo, grano, viñeta, etiqueta de IA (60 px), rótulos y subtítulos.",
+          "- Efectos por código, no en las imágenes: vela y parpadeo, bruma, polvo, grano, viñeta, etiqueta de IA (44 px, esquina superior derecha), rótulos y subtítulos.",
           "- Animación de C01: respiración ≤ 6 px, leve giro de cabeza y paralaje; sin sincronía labial. Cabeza (D), cuerpo (B) y manos (E) se mueven por separado; el punto de unión de cabeza y cuerpo debe quedar tapado por el cuello de la ruana.",
           "- Continuidad: vela a la derecha, misma puerta y mismo vestuario que la hoja aprobada.", "",
           "## 6. Verificación técnica y previsualización",
@@ -409,7 +409,7 @@ def hoja(est, sb, ruta):
         hoja_img.paste(im, (x, y))
         d0.rectangle([x - 1, y - 1, x + W, y + H], outline=P["tierra_ocre"])
         d0.text((x + 6, y + 6), p["id"], font=fb(20), fill=P["blanco_calido"] if c not in ("documento", "titulo") else P["negro_calido"])
-        if p["etiqueta_ia"]: d0.text((x + W - 62, y + H - 20), "IA 60px", font=f(11), fill=P["blanco_calido"])
+        if p["etiqueta_ia"]: d0.text((x + W - 62, y + H - 20), "IA 44px", font=f(11), fill=P["blanco_calido"])
         cam = p["camara"]
         d0.text((x, y + H + 4), f"f{p['f0']}–{p['f1']} · {p['plano']}", font=fb(13), fill=P["blanco_calido"])
         d0.text((x, y + H + 24), f"{cam['movimiento'][:46]}", font=f(12), fill=P["papel_viejo"])

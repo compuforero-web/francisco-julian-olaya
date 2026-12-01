@@ -1,0 +1,12 @@
+{
+ "orden": "013",
+ "entradas": {
+  "R-C01-D.png": "07fac19a8028b8ef0a2e1f2c09159b94754d31e32c4a28b0e8dc80e987d331ac",
+  "R-E05-L2.png": "b7b4844d658a7ab1b941d607a80571cbdd1dd0f0efc9f8036269f0b2a878331b"
+ },
+ "salidas": {
+  "R-E05-L2-sinllama.png": "7a45840187a2e9f9a34bbfcd9e3e22e8d5c9368ab38781e02d4fea9fc3963921",
+  "R-E05-llama.png": "11db666cf149e6f37a2c6f2ffb6cd8688b5c8331ecb15c7de37edfc35661ff18",
+  "llama.json": "e015bff5db79ef7503f19e94c2d781de0560bf42d7045192eeedddd991b1113a"
+ }
+}

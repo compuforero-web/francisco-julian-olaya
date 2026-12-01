@@ -22,7 +22,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Amanecer frío, bruma azul; contraluz suave |
 | Entrada | Fundido desde negro (12 f) |
 | En pantalla | Subtítulo de la locución (V04, b1) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Establece la paleta fría de la mañana, que reaparece en P13 y P14. |
 | Prudencia histórica | No se afirma que el pueblo mostrado sea La Mesa en 1816. |
 
@@ -38,7 +38,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Transición de amanecer frío a ocre |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Subtítulo de la locución (V04, b1) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Calle sin personas, preparada para la persecución de b2. |
 | Prudencia histórica | Arquitectura genérica; sin escudos, banderas ni letreros. |
 
@@ -58,7 +58,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Crepúsculo ocre y azul |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | «1816» (rótulo tipográfico por código) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Siluetas C03 sin uniforme detallado; misma paleta de crepúsculo que P04. |
 | Prudencia histórica | Sin banderas, uniformes ni emblemas; la «Reconquista» se sugiere solo por la presencia de jinetes anónimos. |
 
@@ -74,7 +74,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Antorchas (efecto por código) sobre azul noche |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Subtítulo de la locución (V04, b2) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Muro y puerta de E04 reaparecen en P08. |
 | Prudencia histórica | La persecución se muestra solo con sombras; no se identifica lugar. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
@@ -90,7 +90,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Vela cálida contra azul noche |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Rótulo opcional «José Antonio Olaya» (pendiente de aprobación) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | C02 siempre de espaldas o en contraluz; mismo umbral que P07, P09 y P10. |
 | Prudencia histórica | Edad y aspecto del padre no constan en fuentes: figura adulta genérica; sin rango ni armas. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
@@ -110,7 +110,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Luz lateral de ventana, cálida |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Rótulo de atribución (H02) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Mesa y papel de E06 repetidos en P11, P12, P15 y P16. |
 | Prudencia histórica | La hoja es una recreación sin texto; no reproduce el boletín. Si se usa el facsímil real, se retira la etiqueta de IA en ese plano y se requieren derechos y aprobación. |
 
@@ -126,7 +126,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Vela lateral; rostro en sombra |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Subtítulo de la locución (V04, b3) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Vestuario C01 fijo (ficha 04-personajes); misma vela y puerta que P05. |
 | Prudencia histórica | «Apenas doce años» es atribución de Arias (H02): el plano no afirma rasgos ni rostro auténtico. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
@@ -146,7 +146,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Antorchas sobre azul noche |
 | Entrada | Corte seco |
 | En pantalla | Subtítulo de la locución (V04, b4) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Misma puerta y muro que P04; autoridades siempre fuera de la casa. |
 | Prudencia histórica | Sin presencia materna ni de otros familiares. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
@@ -162,7 +162,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Vela lateral; sombra sobre los ojos |
 | Entrada | Corte seco |
 | En pantalla | Subtítulo de la locución (V04, b4) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Mismas ropa y vela que P07. |
 | Prudencia histórica | No se inventan palabras ni gestos de desafío específicos; «se negó» se narra por locución. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
@@ -178,7 +178,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Vela que se agita |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Rótulo «según ese relato» (H02) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Cierra la secuencia de E05; la vela vuelve a quedar fija. |
 | Prudencia histórica | No se muestra ni se sugiere el escondite: el relato no lo precisa. Noche, vivienda y vestuario son ambientación interpretativa, no hechos. |
 
@@ -198,7 +198,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Ventana lateral, cálida |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Rótulo de fuente (H01) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Misma mesa y papel que P06. |
 | Prudencia histórica | Recreación sin texto; no es el facsímil de BHA 222 p. 465. |
 
@@ -214,7 +214,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Ventana lateral, cálida |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Nombres y fecha del registro realista (H01; el padre no figura como ejecutado en este registro) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | El papel de P11 recibe el texto sin cambiar de encuadre. |
 | Prudencia histórica | Identidad corregida (Orden 009): el registro nombra a Francisco Julián Olaya y a Andrés Quijano. La fecha es «registrada»: la discrepancia se trata en P16. No se muestra la ejecución. |
 
@@ -230,7 +230,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Amanecer frío con bruma |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Subtítulo de la locución (V04, b5) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Reutiliza la paleta fría de P01. |
 | Prudencia histórica | No se afirma el lugar de la ejecución; sin horca, tropas ni sangre. |
 
@@ -250,7 +250,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Tarde dorada |
 | Entrada | Fundido encadenado (18 f) |
 | En pantalla | Subtítulo de la locución (V04, b6) |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Única escena en tiempo presente: paleta más cálida y saturada. |
 | Prudencia histórica | H04 reconoce a ambos y menciona la plaza principal; no se afirma qué monumento existe. |
 
@@ -270,7 +270,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Ventana lateral, cálida |
 | Entrada | Fundido encadenado (18 f) |
 | En pantalla | Rótulo «Rango atribuido por el registro realista» (H01) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Estética de epílogo documental: encuadres fijos y sobrios. |
 | Prudencia histórica | El rango es una imputación realista, no un hecho corroborado (dictamen). |
 
@@ -286,7 +286,7 @@ Total: **1440 fotogramas** a 24 fps = 60 s · 1920×1080 · cortes P1: 0, 5, 14,
 | Luz | Ventana lateral, más fría |
 | Entrada | Fundido encadenado (12 f) |
 | En pantalla | Rótulos «Fecha registrada» y «La fecha exacta sigue en estudio» (H01, H02) + subtítulo |
-| Etiqueta de IA | visible (60 px) |
+| Etiqueta de IA | visible (44 px, esquina superior) |
 | Continuidad | Cierra la secuencia documental; sin salida a negro: la tarjeta entra con corte seco. |
 | Prudencia histórica | Solo consta una contradicción interna en Arias (H02): no se habla de fuentes en plural. No se resuelve la discrepancia por conjetura (dictamen). |
 

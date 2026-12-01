@@ -5,6 +5,7 @@ import {TarjetaFinalPrueba} from './TarjetaFinalPrueba';
 import {AnimaticV04, AnimaticProps} from './AnimaticV04';
 import literal from './datos/animatic_v04_literal.props.json';
 import {EscenaE05, EscenaE05Props} from './EscenaE05';
+import {EscenaE05V13, Escena13Props} from './EscenaE05V13';
 import escenas from './datos/escenas_e05.props.json';
 
 const ORDEN_012 = ['P07', 'P09a', 'P09b', 'P10'] as const;
@@ -17,6 +18,19 @@ const Muestra012: React.FC = () => (
     {ORDEN_012.map((id) => (
       <Series.Sequence key={id} durationInFrames={e012(id).fotogramas}>
         <EscenaE05 {...e012(id)} nota_muestra={NOTA_MUESTRA} />
+      </Series.Sequence>
+    ))}
+  </Series>
+);
+
+const e013 = (id: string) => (escenas.escenas_013 as unknown as Record<string, Escena13Props>)[id];
+const TOTAL_013 = ORDEN_012.reduce((a, id) => a + e013(id).fotogramas, 0);   // 246 f = 10,25 s, igual que Muestra012
+const NOTA_013 = 'Selección de planos no contiguos · sin locución definitiva · prototipo de movimiento';
+const Muestra013: React.FC = () => (
+  <Series>
+    {ORDEN_012.map((id) => (
+      <Series.Sequence key={id} durationInFrames={e013(id).fotogramas}>
+        <EscenaE05V13 {...e013(id)} nota_muestra={NOTA_013} />
       </Series.Sequence>
     ))}
   </Series>
@@ -43,6 +57,11 @@ export const Root: React.FC = () => (
       <Composition key={id} id={'Escena012' + id} component={EscenaE05} durationInFrames={e012(id).fotogramas}
         fps={24} width={1920} height={1080} defaultProps={e012(id)} />
     ))}
+    {ORDEN_012.map((id) => (
+      <Composition key={id} id={'Escena013' + id} component={EscenaE05V13} durationInFrames={e013(id).fotogramas}
+        fps={24} width={1920} height={1080} defaultProps={e013(id)} />
+    ))}
+    <Composition id="Muestra013" component={Muestra013} durationInFrames={TOTAL_013} fps={24} width={1920} height={1080} />
     <Composition id="Muestra012" component={Muestra012} durationInFrames={TOTAL_012} fps={24} width={1920} height={1080} />
   </>
 );

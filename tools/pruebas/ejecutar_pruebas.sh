@@ -438,5 +438,37 @@ esperar "composición P07: marco opaco que tapa al niño se detecta (rc=1)" 1 py
 esperar "storyboard: tras restaurar vuelve a ser válido (rc=0)" 0 GS --comprobar
 cond "drive: ruta unificada GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya en drive.py y drive_real.sh" bash -c "grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/drive.py' && grep -q 'GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya' '$REPO/tools/pruebas/drive_real.sh' && ! grep -q 'GLOBALT_ROBOTICS/francisco-julian-olaya' '$REPO/tools/drive.py' '$REPO/tools/pruebas/drive_real.sh'  '$REPO/MANIFIESTO_ASSETS.json'"
 
+echo; echo "=== O. Orden 013: movimiento orgánico y perfil muestra013 ==="
+VR="$REPO/tools/verificar_render.py"
+mk "$T/m013_ok.mp4" 10.25 24 1280x720 yuv420p none
+esperar "perfil muestra013: 720p, 246 f, 24 fps, sin audio se aprueba (rc=0)" 0 python3 -I "$VR" --perfil muestra013 "$T/m013_ok.mp4"
+mk "$T/m013_1080.mp4" 10.25 24 1920x1080 yuv420p none
+esperar "perfil muestra013: 1080p se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_1080.mp4"
+mk "$T/m013_audio.mp4" 10.25 24 1280x720 yuv420p 48000
+esperar "perfil muestra013: con audio se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_audio.mp4"
+mk "$T/m013_30.mp4" 10.25 30 1280x720 yuv420p none
+esperar "perfil muestra013: 30 fps se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_30.mp4"
+mk "$T/m013_corto.mp4" 9 24 1280x720 yuv420p none
+esperar "perfil muestra013: 9 s (216 f) se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_corto.mp4"
+mk "$T/m013_444.mp4" 10.25 24 1280x720 yuv444p none
+esperar "perfil muestra013: yuv444p se rechaza (rc=1)" 1 python3 -I "$VR" --perfil muestra013 "$T/m013_444.mp4"
+esperar "perfil final NO se relaja: la muestra de 10,25 s a 720p se rechaza (rc=1)" 1 V --perfil final "$T/m013_ok.mp4"
+esperar "perfil prueba NO se relaja: la muestra a 720p se rechaza (rc=1)" 1 V --perfil prueba "$T/m013_ok.mp4"
+MOV="$T/mov"; mkdir -p "$MOV"; echo '{"type":"module"}' > "$MOV/package.json"
+(cd "$REPO/07-animacion" && node_modules/.bin/tsc src/movimiento.ts --outDir "$MOV" --module es2020 --target es2020 --skipLibCheck --noResolve --lib es2020 --types node) >/dev/null 2>&1
+VM="$REPO/tools/animacion/verificar_movimiento.mjs"; PR="$REPO/07-animacion/src/datos/escenas_e05.props.json"
+esperar "movimiento 013: límites, continuidad, determinismo, anclajes y cobertura (rc=0)" 0 node "$VM" --mov "$MOV/movimiento.js" --props "$PR"
+mutar() {  # mutar nombre sed-expr -> crea $T/mut_nombre/movimiento.js con una alteración
+  mkdir -p "$T/mut_$1"; echo '{"type":"module"}' > "$T/mut_$1/package.json"; sed -E "$2" "$MOV/movimiento.js" > "$T/mut_$1/movimiento.js"
+  cmp -s "$MOV/movimiento.js" "$T/mut_$1/movimiento.js" && return 1; return 0
+}
+mutar giro 's/0\.26 \* Math\.sin/3.0 * Math.sin/' && esperar "movimiento 013: giro de cabeza de 3° se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_giro/movimiento.js" --props "$PR"
+mutar pies 's/smooth\(0\.93, 0\.18, y\)/smooth(1.5, 0.18, y)/' && esperar "movimiento 013: pies que se mueven se rechazan (rc=1)" 1 node "$VM" --mov "$T/mut_pies/movimiento.js" --props "$PR"
+mutar azar 's/semilla \* 1\.7/Math.random() * 1.7/' && esperar "movimiento 013: ruido no determinista se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_azar/movimiento.js" --props "$PR"
+mutar llama 's/\[2\.2, 3\.7, 5\.6\]/[11, 11.5, 11.9]/' && esperar "movimiento 013: parpadeo brusco de la llama se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_llama/movimiento.js" --props "$PR"
+mutar camara 's/x: 9 \*/x: 40 */' && esperar "movimiento 013: cámara de 40 px se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_camara/movimiento.js" --props "$PR"
+mutar escala 's/0\.0065 \* r/0.03 * r/' && esperar "movimiento 013: tórax que se ensancha 3 % se rechaza (rc=1)" 1 node "$VM" --mov "$T/mut_escala/movimiento.js" --props "$PR"
+cond "props 013 al día respecto al generador" python3 -I "$REPO/tools/storyboard/generar_props_escenas.py" --comprobar
+
 echo; echo "RESUMEN: $PASS pasaron, $FAIL fallaron"
 [ "$FAIL" = 0 ]

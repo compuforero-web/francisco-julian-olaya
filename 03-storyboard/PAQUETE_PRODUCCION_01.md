@@ -102,7 +102,7 @@ Anclaje (centro de la pieza sobre el lienzo de 1920×1080, en % ancho/alto) y ta
 
 Reglas de integración:
 - Las capas viven en Drive (`fjo-drive:GLOBALT-AUDIOVISUAL/Francisco-Julian-Olaya`), no en GitHub; se descargan con `tools/drive.sh bajar` y se referencian por `staticFile` en la composición.
-- Efectos por código, no en las imágenes: vela y parpadeo, bruma, polvo, grano, viñeta, etiqueta de IA (60 px), rótulos y subtítulos.
+- Efectos por código, no en las imágenes: vela y parpadeo, bruma, polvo, grano, viñeta, etiqueta de IA (44 px, esquina superior derecha), rótulos y subtítulos.
 - Animación de C01: respiración ≤ 6 px, leve giro de cabeza y paralaje; sin sincronía labial. Cabeza (D), cuerpo (B) y manos (E) se mueven por separado; el punto de unión de cabeza y cuerpo debe quedar tapado por el cuello de la ruana.
 - Continuidad: vela a la derecha, misma puerta y mismo vestuario que la hoja aprobada.
 
