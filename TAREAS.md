@@ -95,3 +95,12 @@
 - [ ] **Director:** confirmar etiqueta (44 px arriba) y alinear `estilo.json`/storyboard; sincronía de subtítulos con locución
 - [ ] Canal para llevar MP4 a Drive sin pasar el binario por el contexto
 - [ ] No iniciar otros paquetes hasta revisar la muestra
+
+## Orden 013 — Movimiento orgánico
+- [x] Auditoría del movimiento de 012, prototipo 013, perfil `muestra013`, pruebas, hojas de contacto, métricas 012 vs 013, informes 013 y actual
+- [x] `estilo.json` y storyboard alineados con la orden 012 (etiqueta 44 px arriba)
+- [ ] **Director:** evaluar `muestra_013_720p.mp4` frente a la 012; decidir si el movimiento local basta
+- [ ] **Director:** decidir si se generan piezas separadas (párpados abiertos/cerrados, pupilas, mechones, dedos, manga) para un rig 2D local, o se acepta el techo actual
+- [ ] Investigar la causa de los fotogramas corruptos con render en paralelo
+- [ ] No iniciar otros paquetes hasta revisar la muestra 013
+
